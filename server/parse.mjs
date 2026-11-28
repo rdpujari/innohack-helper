@@ -117,8 +117,21 @@ function send(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+// Other websites open in the same browser must not be able to use this server
+// (and spend the owner's API credits). Only this page, on this laptop, may call it.
+const ALLOWED_HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
+const ALLOWED_ORIGINS = new Set([`http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`]);
+
+function allowed(req) {
+  if (!ALLOWED_HOSTS.has(req.headers.host)) return false;
+  if (req.method === "GET") return true;
+  const type = String(req.headers["content-type"] || "").split(";")[0].trim();
+  return ALLOWED_ORIGINS.has(req.headers.origin) && type === "application/json";
+}
+
 const server = http.createServer(async (req, res) => {
   try {
+    if (!allowed(req)) return send(res, 403, { error: "Not allowed" });
     if (req.method === "GET" && req.url === "/api/status") return send(res, 200, { ai: Boolean(process.env.ANTHROPIC_API_KEY), model: MODEL });
     if (req.method === "POST" && req.url === "/api/read") return send(res, 200, await readDocuments(await body(req)));
     if (req.method === "POST" && req.url === "/api/complaint") return send(res, 200, { text: await draftComplaint(await body(req)) });
