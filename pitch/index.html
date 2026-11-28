@@ -43,9 +43,9 @@ body.cursor { cursor: default; }
 /* 1. cold open: a receipt prints while the hook lands */
 #s1 { background: radial-gradient(ellipse 60% 80% at 72% 30%, #2a1f14 0%, #0d0b09 55%, #050404 100%); perspective: 1800px; }
 #s1 .copy { position: absolute; left: 120px; top: 0; bottom: 0; width: 980px; display: flex; flex-direction: column; justify-content: center; }
-#s1 .brand { font: 700 24px Mono; color: var(--dim); letter-spacing: .04em; }
-#s1 .brand b { color: var(--ink); }
-#s1 .hook { font: 800 100px/1.02 Unb; letter-spacing: -.015em; margin-top: 40px; }
+#s1 .logo { position: absolute; left: 120px; top: 72px; display: flex; align-items: center; gap: 16px; font: 800 30px Unb; letter-spacing: -.01em; color: var(--ink); }
+#s1 .logo i { display: grid; place-items: center; width: 48px; height: 48px; background: var(--ink); color: #0b0a09; font: 700 26px Mono; font-style: normal; border-radius: 6px; }
+#s1 .hook { font: 800 100px/1.02 Unb; letter-spacing: -.015em; margin-top: 0; }
 #s1 .hook em { font: italic 400 1.08em News; color: var(--red); letter-spacing: 0; }
 #s1 .sub { font: italic 400 38px/1.35 News; color: #cfc8ba; margin-top: 44px; }
 #s1 .roll { position: absolute; left: 1200px; top: 150px; width: 520px; height: 1000px; transform: rotateX(16deg) rotateZ(-5deg); transform-origin: 50% 0; }
@@ -180,8 +180,8 @@ body.cursor { cursor: default; }
 
   <!-- 1 -->
   <section class="slide" id="s1" data-steps="0" data-at="0">
+    <div class="logo"><i>N</i>Nachgezählt</div>
     <div class="copy">
-      <div class="brand"><b>Nachgezählt</b> · Team Parkour · #INNOHACK 2026</div>
       <div class="hook">What if your<br />café pays for<br />butter that<br /><em>never came?</em></div>
       <div class="sub">Would anyone notice? The invoice looks fine.</div>
     </div>
