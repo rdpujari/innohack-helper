@@ -3,38 +3,68 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quote helper</title>
+    <title>Nachgezählt: check supplier invoices before you pay</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main>
-      <h1>Quote helper</h1>
-      <p class="lead">A painting quote in ten seconds, by the owner's own rules.</p>
+    <main class="wide">
+      <h1>Nachgezählt</h1>
+      <p class="lead">Order, delivery note and invoice side by side. Before you pay, see if the supplier billed what you ordered and got.</p>
 
-      <form id="form">
-        <label>Wall area in m²
-          <input id="areaM2" type="number" min="0" step="0.5" value="40" required />
-        </label>
-        <label>Coats of paint
-          <input id="coats" type="number" min="1" step="1" value="2" required />
-        </label>
-        <label>Distance to the customer in km
-          <input id="distanceKm" type="number" min="0" step="1" value="5" required />
-        </label>
-        <button type="submit">Work out the quote</button>
-      </form>
+      <section class="step">
+        <h2><span class="n">1</span> Inbox</h2>
+        <div class="demos" id="demos"></div>
+        <div class="docs">
+          <label>Order (WhatsApp message or phone note)
+            <textarea id="orderText" rows="6"></textarea>
+          </label>
+          <label>Delivery note (text, or a photo below)
+            <textarea id="deliveryText" rows="6"></textarea>
+            <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp" />
+          </label>
+          <label>Invoice
+            <textarea id="invoiceText" rows="6"></textarea>
+          </label>
+        </div>
+        <button id="read" type="button">Read with Claude</button>
+        <p id="aiNote" class="note"></p>
+        <ul id="readNotes" class="note"></ul>
+      </section>
 
-      <section id="result" aria-live="polite" hidden>
-        <table>
-          <tbody>
-            <tr><th scope="row">Labour</th><td id="labour"></td></tr>
-            <tr><th scope="row">Travel</th><td id="travel"></td></tr>
-            <tr><th scope="row">Net</th><td id="net"></td></tr>
-            <tr><th scope="row">VAT 19%</th><td id="vat"></td></tr>
-            <tr class="total"><th scope="row">Total</th><td id="gross"></td></tr>
-          </tbody>
-        </table>
-        <p id="note" class="note" hidden>The minimum order of 150.00 € net was applied.</p>
+      <section class="step">
+        <h2><span class="n">2</span> Confirm the lines</h2>
+        <p class="note">Check what was read. Fix any number before the check runs. An empty field means the document does not say it.</p>
+        <div class="scroll">
+          <table id="lines">
+            <thead>
+              <tr>
+                <th>Item</th><th>Ordered</th><th>Unit</th><th>Agreed €</th>
+                <th>Delivered</th><th>Unit</th><th>Billed</th><th>Unit</th><th>Billed €</th><th>VAT</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button id="addLine" type="button" class="quiet">Add a line</button>
+        <div class="totals">
+          <label>Invoice net € <input id="net" type="number" step="0.01" min="0" /></label>
+          <label>Invoice VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
+          <label>Invoice total € <input id="gross" type="number" step="0.01" min="0" /></label>
+        </div>
+        <button id="check" type="button">Check the invoice</button>
+      </section>
+
+      <section class="step" id="resultStep" hidden>
+        <h2><span class="n">3</span> Result</h2>
+        <p id="verdict" class="verdict" aria-live="polite"></p>
+        <ul id="findings"></ul>
+        <h3>Message to the supplier</h3>
+        <textarea id="complaint" rows="9"></textarea>
+        <div class="row">
+          <button id="writeAi" type="button" class="quiet">Write it with Claude (German)</button>
+          <button id="copy" type="button" class="quiet">Copy</button>
+        </div>
+        <p class="note">Nothing is sent from here. You read it and send it yourself.</p>
       </section>
 
       <p id="error" class="error" role="alert" hidden></p>

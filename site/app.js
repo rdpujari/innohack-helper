@@ -1,28 +1,206 @@
-import { quote } from "./quote.js";
+import { check, findings } from "./match.js";
+import { DEMOS } from "./demo.js";
 
-const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 const byId = (id) => document.getElementById(id);
+const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+const FIELDS = [
+  ["item", "text"], ["orderedQty", "num"], ["orderUnit", "text"], ["agreedPrice", "num"],
+  ["deliveredQty", "num"], ["deliveryUnit", "text"], ["billedQty", "num"], ["invoiceUnit", "text"],
+  ["billedPrice", "num"], ["vatRate", "num"],
+];
+let current = { supplier: "", invoiceNumber: "" };
+let aiOnline = false;
 
-byId("form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const error = byId("error");
-  const result = byId("result");
-  error.hidden = true;
+function showError(message) {
+  const el = byId("error");
+  el.textContent = message;
+  el.hidden = !message;
+}
 
-  try {
-    const q = quote({
-      areaM2: Number(byId("areaM2").value),
-      coats: Number(byId("coats").value),
-      distanceKm: Number(byId("distanceKm").value),
-    });
-    for (const key of ["labour", "travel", "net", "vat", "gross"]) {
-      byId(key).textContent = euro.format(q[key]);
-    }
-    byId("note").hidden = !q.minimumApplied;
-    result.hidden = false;
-  } catch (problem) {
-    result.hidden = true;
-    error.textContent = problem.message;
-    error.hidden = false;
+function addRow(line = {}) {
+  const tr = document.createElement("tr");
+  for (const [key, kind] of FIELDS) {
+    const td = document.createElement("td");
+    const input = document.createElement("input");
+    input.dataset.key = key;
+    input.type = kind === "num" ? "number" : "text";
+    if (kind === "num") { input.step = "any"; input.min = "0"; }
+    input.value = line[key] ?? "";
+    input.setAttribute("aria-label", key);
+    td.append(input);
+    tr.append(td);
   }
-});
+  const td = document.createElement("td");
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "quiet small";
+  remove.textContent = "×";
+  remove.setAttribute("aria-label", "Remove line");
+  remove.addEventListener("click", () => tr.remove());
+  td.append(remove);
+  tr.append(td);
+  byId("lines").tBodies[0].append(tr);
+}
+
+function setLines(lines, invoice) {
+  byId("lines").tBodies[0].replaceChildren();
+  lines.forEach(addRow);
+  for (const key of ["net", "vat", "gross"]) byId(key).value = invoice?.[key] ?? "";
+  byId("resultStep").hidden = true;
+}
+
+function readLines() {
+  return [...byId("lines").tBodies[0].rows].map((tr) => {
+    const line = {};
+    for (const input of tr.querySelectorAll("input")) {
+      const kind = FIELDS.find(([k]) => k === input.dataset.key)[1];
+      const raw = input.value.trim();
+      line[input.dataset.key] = kind === "num" ? (raw === "" ? null : Number(raw)) : raw || null;
+    }
+    return line;
+  });
+}
+
+function loadDemo(demo) {
+  current = { supplier: demo.supplier, invoiceNumber: demo.invoiceNumber };
+  byId("orderText").value = demo.orderText;
+  byId("deliveryText").value = demo.deliveryText;
+  byId("invoiceText").value = demo.invoiceText;
+  byId("deliveryImage").value = "";
+  byId("readNotes").replaceChildren();
+  setLines(demo.lines, demo.invoice);
+  showError("");
+}
+
+function template(found) {
+  const who = current.supplier ? `Sehr geehrte Damen und Herren der ${current.supplier},` : "Sehr geehrte Damen und Herren,";
+  const ref = current.invoiceNumber ? `Ihrer Rechnung ${current.invoiceNumber}` : "Ihrer letzten Rechnung";
+  return [
+    who,
+    "",
+    `beim Abgleich ${ref} mit unserer Bestellung und dem Lieferschein ist uns Folgendes aufgefallen:`,
+    ...found.map((f) => `- ${f.textDe}`),
+    "",
+    "Bitte senden Sie uns eine korrigierte Rechnung. Vielen Dank.",
+    "",
+    "Mit freundlichen Grüßen",
+  ].join("\n");
+}
+
+function runCheck() {
+  showError("");
+  try {
+    const input = {
+      lines: readLines(),
+      invoice: { net: Number(byId("net").value), vat: Number(byId("vat").value), gross: Number(byId("gross").value) },
+    };
+    const result = check(input);
+    const found = findings(input);
+    const verdict = byId("verdict");
+    verdict.className = `verdict ${result.status.replace(/ /g, "-")}`;
+    verdict.textContent =
+      result.status === "overcharged" ? `${euro.format(result.overcharge)} too much on this invoice.`
+      : result.status === "invoice maths wrong" ? "The invoice does not add up. Check the totals and VAT."
+      : result.status === "check by hand" ? `${result.linesToCheckByHand} line(s) cannot be compared. Check them by hand.`
+      : "This invoice matches the order and the delivery note.";
+    const list = byId("findings");
+    list.replaceChildren(...found.map((f) => Object.assign(document.createElement("li"), { textContent: f.text })));
+    if (!result.invoiceMathsOk) list.append(Object.assign(document.createElement("li"), { textContent: "The lines, VAT and total on the invoice do not add up." }));
+    const complaintNeeded = result.status === "overcharged" || result.status === "invoice maths wrong";
+    byId("complaint").value = complaintNeeded ? template(found) : "";
+    byId("writeAi").hidden = !aiOnline || !complaintNeeded;
+    byId("resultStep").hidden = false;
+    byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (problem) {
+    showError(problem.message);
+  }
+}
+
+function fileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("The photo could not be opened."));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function post(url, data) {
+  const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error || `Request failed (${res.status})`);
+  return json;
+}
+
+async function readWithClaude() {
+  showError("");
+  const button = byId("read");
+  button.disabled = true;
+  button.textContent = "Claude is reading…";
+  try {
+    const file = byId("deliveryImage").files[0];
+    const reading = await post("/api/read", {
+      orderText: byId("orderText").value,
+      deliveryText: byId("deliveryText").value,
+      deliveryImage: file ? await fileAsDataUrl(file) : null,
+      invoiceText: byId("invoiceText").value,
+    });
+    current = { supplier: reading.supplier || "", invoiceNumber: reading.invoiceNumber || "" };
+    setLines(reading.lines, reading.invoice);
+    byId("readNotes").replaceChildren(...reading.notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
+  } catch (problem) {
+    showError(problem.message);
+  } finally {
+    button.disabled = !aiOnline;
+    button.textContent = "Read with Claude";
+  }
+}
+
+async function writeWithClaude() {
+  showError("");
+  const button = byId("writeAi");
+  button.disabled = true;
+  try {
+    const input = { lines: readLines() };
+    const { text } = await post("/api/complaint", {
+      supplier: current.supplier,
+      invoiceNumber: current.invoiceNumber,
+      findings: findings(input).map((f) => f.textDe),
+      language: "de",
+    });
+    byId("complaint").value = text;
+  } catch (problem) {
+    showError(problem.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function detectAi() {
+  try {
+    const res = await fetch("/api/status");
+    aiOnline = res.ok && (await res.json()).ai === true;
+  } catch {
+    aiOnline = false;
+  }
+  byId("read").disabled = !aiOnline;
+  byId("aiNote").textContent = aiOnline
+    ? "Claude reads the documents on this laptop. You confirm the lines, then fixed rules do the check."
+    : "Reading with Claude runs on the owner's laptop (node server/parse.mjs). Here: load a demo or type the lines yourself.";
+}
+
+for (const demo of DEMOS) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "quiet";
+  b.textContent = demo.title;
+  b.addEventListener("click", () => loadDemo(demo));
+  byId("demos").append(b);
+}
+byId("addLine").addEventListener("click", () => addRow());
+byId("check").addEventListener("click", runCheck);
+byId("read").addEventListener("click", readWithClaude);
+byId("writeAi").addEventListener("click", writeWithClaude);
+byId("copy").addEventListener("click", () => navigator.clipboard.writeText(byId("complaint").value));
+loadDemo(DEMOS[0]);
+detectAi();

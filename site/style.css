@@ -37,3 +37,29 @@ td { text-align: right; }
 .total th, .total td { font-weight: 700; font-size: 1.2rem; border-bottom: 0; }
 .note { opacity: 0.75; }
 .error { color: var(--warn); font-weight: 600; }
+
+/* Nachgezählt */
+main.wide { max-width: 64rem; }
+h2 { font-size: 1.25rem; margin: 0 0 1rem; display: flex; align-items: center; gap: 0.6rem; }
+h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+.n { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); color: var(--paper); font-size: 0.95rem; }
+.step { border-top: 1px solid var(--line); padding: 1.75rem 0; }
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+textarea { font: 15px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; padding: 0.6rem; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; width: 100%; resize: vertical; }
+.demos, .row, .totals { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.totals { margin: 1rem 0; }
+.totals label { font-weight: 400; }
+button.quiet { color: var(--accent); background: transparent; border: 1px solid var(--accent); }
+button.small { padding: 0.2rem 0.55rem; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.scroll { overflow-x: auto; }
+#lines { margin-top: 0.5rem; font-size: 15px; }
+#lines th { font-weight: 600; font-size: 13px; text-align: left; padding: 0 0.25rem 0.4rem; }
+#lines td { padding: 0.2rem; border-bottom: 0; text-align: left; }
+#lines input { width: 100%; min-width: 4.5rem; padding: 0.35rem 0.45rem; }
+#lines td:first-child input { min-width: 8rem; }
+.verdict { font-size: 1.35rem; font-weight: 700; padding: 0.8rem 1rem; border-radius: 8px; border: 2px solid var(--line); }
+.verdict.overcharged, .verdict.invoice-maths-wrong { border-color: var(--warn); color: var(--warn); }
+.verdict.ok { border-color: var(--accent); color: var(--accent); }
+.verdict.check-by-hand { border-color: #b7791f; color: #b7791f; }
+#findings li { margin: 0.3rem 0; }
