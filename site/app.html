@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Check an invoice · Nachgezählt</title>
     <meta name="description" content="Compare your order with the supplier's delivery note and invoice before you pay. See what was billed too much." />
-    <link rel="stylesheet" href="style.css" />
+    <!-- Every load asks for fresh files (?v=time), so a browser never shows an old version of the page. -->
+    <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '" />');</script>
+    <noscript><link rel="stylesheet" href="style.css" /></noscript>
   </head>
   <body>
     <header class="appbar">
@@ -177,6 +179,6 @@
     </footer>
 
     <p id="error" class="error" role="alert" hidden></p>
-    <script type="module" src="app.js"></script>
+    <script type="module">import("./app.js?v=" + Date.now());</script>
   </body>
 </html>

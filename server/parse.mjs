@@ -221,7 +221,7 @@ async function body(req) {
 }
 
 // No other website may show this page in a frame, and browsers must not guess file types.
-const SAFE_HEADERS = { "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'", "x-content-type-options": "nosniff" };
+const SAFE_HEADERS = { "cache-control": "no-store", "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'", "x-content-type-options": "nosniff" };
 
 function send(res, status, data) {
   res.writeHead(status, { ...SAFE_HEADERS, "content-type": "application/json" });

@@ -1,5 +1,7 @@
-import { check, checkLine, findings } from "./match.js";
-import { DEMOS } from "./demo.js";
+// The rules and samples load with the same fresh version as this file, so a browser never mixes in old copies.
+const version = new URL(import.meta.url).search;
+const { check, checkLine, findings } = await import(`./match.js${version}`);
+const { DEMOS } = await import(`./demo.js${version}`);
 
 const byId = (id) => document.getElementById(id);
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
