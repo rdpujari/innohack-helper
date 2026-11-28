@@ -11,8 +11,8 @@ to the supplier (from a fixed template, or written by Claude when an API key is 
 
 ![The check: lines from the order, the delivery note and the invoice, and the result](docs/check.jpg)
 
-The AI only reads. It never decides an amount. Every euro on the screen comes from `site/match.js`, and every
-rule in it has a test case with an answer worked out by hand.
+Claude only reads the documents. Every euro on the screen comes from `site/match.js`, and each rule in it has
+a test case whose answer the team worked out by hand.
 
 ## Quick start
 
@@ -56,9 +56,10 @@ Together that is 38,00 € too much.
 
 A few rules decide what happens at the edges:
 
-- Money is exact. Quantities are whole thousandths and prices whole ten-thousandths, and each amount is
-  rounded once, to the cent.
-- It never guesses. Kilograms against crates, a missing unit, or no delivery note give "check by hand", not a number.
+- Amounts are exact: quantities are counted in thousandths and prices in ten-thousandths of a euro, and each
+  amount is rounded once, to the cent.
+- When a line cannot be compared (kilograms against crates, a missing unit, no delivery note), the line is
+  marked "check by hand" and gets no amount.
 - Invoice totals are checked too: lines against net, VAT per rate, net + VAT against gross. VAT may differ by
   1 cent per line, because suppliers round VAT on each line.
 - Deposit returns and credits are counted as billed.
@@ -93,7 +94,7 @@ of each set. All six give that result from the text files, from the delivery-not
 
 - It does not connect to WhatsApp or email. You paste or upload the documents.
 - It does not read a ZUGFeRD PDF. Upload its XML, or paste the invoice text.
-- It checks that the VAT adds up, not which VAT rate is right.
+- It checks that the VAT adds up. It does not check which VAT rate applies to an item.
 - It does not convert units. Kilograms against crates go to "check by hand".
 - Claude reads on your laptop. A hosted version would need a data processing agreement, because
   invoices hold business data.
