@@ -69,6 +69,7 @@ function loadDemo(demo) {
   byId("deliveryText").value = demo.deliveryText;
   byId("invoiceText").value = demo.invoiceText;
   byId("deliveryImage").value = "";
+  byId("photoName").textContent = "Add a photo of the delivery note";
   byId("readNotes").replaceChildren();
   setLines(demo.lines, demo.invoice);
   showError("");
@@ -207,6 +208,10 @@ for (const demo of DEMOS) {
   byId("demos").append(b);
 }
 byId("addLine").addEventListener("click", () => addRow());
+byId("deliveryImage").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  byId("photoName").textContent = file ? file.name : "Add a photo of the delivery note";
+});
 byId("check").addEventListener("click", runCheck);
 byId("read").addEventListener("click", readWithClaude);
 byId("writeAi").addEventListener("click", writeWithClaude);

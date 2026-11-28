@@ -4,71 +4,227 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nachgezählt: check supplier invoices before you pay</title>
+    <meta name="description" content="Order, delivery note and invoice side by side. See every euro a supplier billed too much, before you pay." />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <main class="wide">
-      <h1>Nachgezählt</h1>
-      <p class="lead">Order, delivery note and invoice side by side. Before you pay, see if the supplier billed what you ordered and got.</p>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top" aria-label="Nachgezählt, back to top">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="url(#lg)" />
+            <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#6c63ff" /><stop offset="1" stop-color="#ff7a8a" /></linearGradient></defs>
+          </svg>
+          Nachgezählt
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#app" class="nav-cta">Check an invoice</a>
+        </nav>
+      </div>
+    </header>
 
-      <section class="step">
-        <h2><span class="n">1</span> Inbox</h2>
-        <div class="demos" id="demos"></div>
-        <div class="docs">
-          <label>Order (WhatsApp message or phone note)
-            <textarea id="orderText" rows="6"></textarea>
-          </label>
-          <label>Delivery note (text, or a photo below)
-            <textarea id="deliveryText" rows="6"></textarea>
-            <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
-          </label>
-          <label>Invoice
-            <textarea id="invoiceText" rows="6"></textarea>
-          </label>
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">For cafés and restaurants</p>
+          <h1>Pay only for <span class="grad">what arrived.</span></h1>
+          <p class="hero-lead">
+            Nachgezählt puts your order next to the supplier's delivery note and invoice, and shows every euro
+            billed too much, before you pay.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#app">Check an invoice</a>
+            <a class="btn ghost" href="#how">How it works</a>
+          </div>
         </div>
-        <button id="read" type="button">Read with Claude</button>
-        <p id="aiNote" class="note"></p>
-        <ul id="readNotes" class="note"></ul>
-      </section>
 
-      <section class="step">
-        <h2><span class="n">2</span> Confirm the lines</h2>
-        <p class="note">Check what was read. Fix any number before the check runs. An empty field means the document does not say it.</p>
-        <div class="scroll">
-          <table id="lines">
-            <thead>
-              <tr>
-                <th>Item</th><th>Ordered</th><th>Unit</th><th>Agreed €</th>
-                <th>Delivered</th><th>Unit</th><th>Billed</th><th>Unit</th><th>Billed €</th><th>VAT (0.07 = 7 %)</th><th></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <button id="addLine" type="button" class="quiet">Add a line</button>
-        <div class="totals">
-          <label>Invoice net € <input id="net" type="number" step="0.01" min="0" /></label>
-          <label>Invoice VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
-          <label>Invoice total € <input id="gross" type="number" step="0.01" min="0" /></label>
-        </div>
-        <button id="check" type="button">Check the invoice</button>
-      </section>
+        <figure class="flow" aria-label="Example from the dairy demo">
+          <div class="flow-doc owner">
+            <span class="tag owner">From you</span>
+            <strong>Your order</strong>
+            <span class="flow-line">WhatsApp: 20 kg butter à 6,10 €</span>
+          </div>
+          <div class="flow-doc supplier">
+            <span class="tag supplier">From your supplier</span>
+            <strong>Delivery note</strong>
+            <span class="flow-line">20 kg butter delivered</span>
+          </div>
+          <div class="flow-doc supplier">
+            <span class="tag supplier">From your supplier</span>
+            <strong>Invoice</strong>
+            <span class="flow-line">25 kg butter à 6,40 €</span>
+          </div>
+          <div class="flow-result">
+            <span class="flow-result-label">Nachgezählt</span>
+            <strong>38,00 € too much</strong>
+            <span class="flow-line">5 kg not delivered, 0,30 €/kg above the agreed price</span>
+          </div>
+          <figcaption>Example: the dairy demo below.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <section class="step" id="resultStep" hidden>
-        <h2><span class="n">3</span> Result</h2>
-        <p id="verdict" class="verdict" aria-live="polite"></p>
-        <ul id="findings"></ul>
-        <h3>Message to the supplier</h3>
-        <textarea id="complaint" rows="9"></textarea>
-        <div class="row">
-          <button id="writeAi" type="button" class="quiet">Write it with Claude (German)</button>
-          <button id="copy" type="button" class="quiet">Copy</button>
-        </div>
-        <p class="note">Nothing is sent from here. You read it and send it yourself.</p>
-      </section>
+    <section class="how" id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 class="section-title">Your order, the delivery note and the invoice, compared line by line</h2>
+        <ol class="how-grid">
+          <li class="how-card">
+            <span class="how-n">1</span>
+            <h3>Add the three documents</h3>
+            <p>Paste your WhatsApp order, the delivery note (text or a photo) and the invoice. Claude reads them into lines.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-n">2</span>
+            <h3>You confirm every line</h3>
+            <p>Each number appears under the document it came from, so you can hold it against the paper. Correct any number before the check runs.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-n">3</span>
+            <h3>Fixed rules do the check</h3>
+            <p>Tested rules work out what was billed too much; the AI only reads. Anything unclear comes back to you. Nachgezählt drafts a letter to the supplier, and you send it.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <p id="error" class="error" role="alert" hidden></p>
+    <main class="app" id="app">
+      <div class="wrap">
+        <section class="panel" aria-labelledby="s1">
+          <div class="panel-head">
+            <span class="step-n">1</span>
+            <div>
+              <h2 id="s1">The documents</h2>
+              <p class="muted">Paste the documents, or load a demo delivery to see how it works.</p>
+            </div>
+          </div>
+
+          <div class="demos-row">
+            <span class="muted small">Try a demo delivery:</span>
+            <div class="demos" id="demos"></div>
+          </div>
+
+          <div class="docs-grid">
+            <div class="side owner">
+              <p class="side-label"><span class="dot owner"></span>From you</p>
+              <label class="doc owner">
+                <span class="doc-title">Your order</span>
+                <span class="doc-hint">The WhatsApp message or phone note you sent. It holds the price you agreed.</span>
+                <textarea id="orderText" rows="9"></textarea>
+              </label>
+            </div>
+
+            <div class="side supplier">
+              <p class="side-label"><span class="dot supplier"></span>From your supplier</p>
+              <div class="supplier-docs">
+                <div class="doc supplier">
+                  <label class="doc-title" for="deliveryText">Delivery note</label>
+                  <span class="doc-hint">It came with the goods. Paste the text or add a photo.</span>
+                  <textarea id="deliveryText" rows="7"></textarea>
+                  <label class="drop">
+                    <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+                    <span class="drop-icon" aria-hidden="true">＋</span>
+                    <span id="photoName">Add a photo of the delivery note</span>
+                  </label>
+                </div>
+                <label class="doc supplier">
+                  <span class="doc-title">Invoice</span>
+                  <span class="doc-hint">It came later, by email or post.</span>
+                  <textarea id="invoiceText" rows="9"></textarea>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="read-row">
+            <button id="read" type="button" class="btn primary">Read with Claude</button>
+            <p id="aiNote" class="muted small"></p>
+          </div>
+          <ul id="readNotes" class="read-notes"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="s2">
+          <div class="panel-head">
+            <span class="step-n">2</span>
+            <div>
+              <h2 id="s2">Confirm the lines</h2>
+              <p class="muted">Correct any number that was read wrong. An empty field means the document does not say it.</p>
+            </div>
+          </div>
+
+          <div class="scroll">
+            <table id="lines">
+              <colgroup>
+                <col class="c-item" />
+                <col span="3" class="c-owner" />
+                <col span="2" class="c-delivery" />
+                <col span="4" class="c-invoice" />
+                <col class="c-x" />
+              </colgroup>
+              <thead>
+                <tr class="groups">
+                  <th></th>
+                  <th colspan="3" class="g owner">Your order</th>
+                  <th colspan="2" class="g supplier">Delivery note</th>
+                  <th colspan="4" class="g supplier">Invoice</th>
+                  <th></th>
+                </tr>
+                <tr>
+                  <th>Item</th><th>Ordered</th><th>Unit</th><th>Agreed €</th>
+                  <th>Delivered</th><th>Unit</th><th>Billed</th><th>Unit</th><th>Billed €</th><th>VAT (0.07 = 7 %)</th><th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <button id="addLine" type="button" class="btn ghost small">＋ Add a line</button>
+
+          <div class="totals-row">
+            <div class="totals">
+              <p class="side-label"><span class="dot supplier"></span>Totals on the invoice</p>
+              <div class="totals-fields">
+                <label>Net € <input id="net" type="number" step="0.01" min="0" /></label>
+                <label>VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
+                <label>Total € <input id="gross" type="number" step="0.01" min="0" /></label>
+              </div>
+            </div>
+            <button id="check" type="button" class="btn primary big">Check the invoice</button>
+          </div>
+        </section>
+
+        <section class="panel result" id="resultStep" aria-labelledby="s3" hidden>
+          <div class="panel-head">
+            <span class="step-n">3</span>
+            <div><h2 id="s3">Result</h2></div>
+          </div>
+          <p id="verdict" class="verdict" aria-live="polite"></p>
+          <ul id="findings" class="findings"></ul>
+
+          <div class="letter">
+            <div class="letter-head">
+              <h3>Message to the supplier</h3>
+              <div class="letter-actions">
+                <button id="writeAi" type="button" class="btn ghost small">Write it with Claude (German)</button>
+                <button id="copy" type="button" class="btn ghost small">Copy</button>
+              </div>
+            </div>
+            <textarea id="complaint" rows="11" aria-label="Message to the supplier"></textarea>
+            <p class="muted small">Nothing is sent from here. You read it and send it yourself.</p>
+          </div>
+        </section>
+      </div>
     </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span class="brand small-brand">Nachgezählt</span>
+        <span class="muted small">The AI only reads. Fixed rules decide, and every rule has a case worked out by hand.</span>
+      </div>
+    </footer>
+
+    <p id="error" class="error" role="alert" hidden></p>
     <script type="module" src="app.js"></script>
   </body>
 </html>
