@@ -122,6 +122,15 @@ function loadDemo(demo) {
 }
 
 // Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
+// A new check starts from empty documents, uploads, lines and result, without reloading the page.
+function clearAll() {
+  loadDemo({ supplier: "", invoiceNumber: "", orderText: "", deliveryText: "", invoiceText: "", lines: [], invoice: null });
+  addRow();
+  byId("resultStep").hidden = true;
+  linesFrom = documentsNow();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function setParty(supplier, invoiceNumber) {
   byId("supplierName").value = supplier || "";
   byId("invoiceNumber").value = invoiceNumber || "";
@@ -247,7 +256,7 @@ async function readWithClaude() {
   const lineInputs = [
     ...byId("lines").querySelectorAll("input, button"),
     ...byId("demos").querySelectorAll("button"),
-    ...["addLine", "net", "vat", "gross", "supplierName", "invoiceNumber"].map(byId),
+    ...["addLine", "net", "vat", "gross", "supplierName", "invoiceNumber", "newCheck", "nextCheck"].map(byId),
   ];
   for (const el of lineInputs) el.disabled = true;
   try {
@@ -322,6 +331,8 @@ for (const demo of DEMOS) {
   b.addEventListener("click", () => loadDemo(demo));
   byId("demos").append(b);
 }
+byId("newCheck").addEventListener("click", clearAll);
+byId("nextCheck").addEventListener("click", clearAll);
 byId("addLine").addEventListener("click", () => { addRow(); byId("resultStep").hidden = true; });
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {

@@ -211,6 +211,8 @@ textarea:focus, input:focus { outline: none; border-color: var(--accent); box-sh
 .btn.ghost { color: var(--text); background: var(--card); border-color: var(--line-strong); box-shadow: var(--shadow); }
 .btn.ghost:hover:not(:disabled) { background: var(--bg); }
 .btn.small { padding: 8px 12px; font-size: 13px; }
+#newCheck { margin-left: auto; }
+.next-check { margin-top: 16px; }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Lines table */
