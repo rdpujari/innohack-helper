@@ -246,7 +246,7 @@ for (const demo of DEMOS) {
   b.addEventListener("click", () => loadDemo(demo));
   byId("demos").append(b);
 }
-byId("addLine").addEventListener("click", () => addRow());
+byId("addLine").addEventListener("click", () => { addRow(); byId("resultStep").hidden = true; });
 // Motion: the hero documents flatten and fan out as you scroll; sections slide in once.
 // Nothing moves when the system asks for reduced motion.
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -898,5 +898,48 @@
       "invoiceMathsOk": false
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Totals wrong and a line to check by hand: status invoice maths wrong",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Tomaten",
+          "orderUnit": "kg",
+          "deliveryUnit": "Kiste",
+          "invoiceUnit": "Kiste",
+          "orderedQty": 10,
+          "agreedPrice": 2.9,
+          "deliveredQty": 2,
+          "billedQty": 2,
+          "billedPrice": 14.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 161,
+        "vat": 11.27,
+        "gross": 172.27
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
   }
 ]
