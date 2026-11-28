@@ -247,6 +247,28 @@ for (const demo of DEMOS) {
   byId("demos").append(b);
 }
 byId("addLine").addEventListener("click", () => addRow());
+// Motion: the hero documents flatten and fan out as you scroll; sections slide in once.
+// Nothing moves when the system asks for reduced motion.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("motion");
+  const stage = byId("stage");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.55)));
+    stage.style.setProperty("--p", p.toFixed(3));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  byId("stage").closest(".hero").addEventListener("pointermove", (e) => {
+    stage.style.setProperty("--mx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+    stage.style.setProperty("--my", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
+  });
+  const seen = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
+  }, { threshold: 0.08 });
+  for (const el of document.querySelectorAll(".reveal")) seen.observe(el);
+}
 // The hero button runs the dairy sample end to end and shows the findings.
 byId("heroTry").addEventListener("click", () => {
   byId("demos").querySelector("button").click();

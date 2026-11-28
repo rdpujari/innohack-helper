@@ -78,6 +78,43 @@ a:hover { text-decoration: underline; }
 .hero-proof { list-style: none; margin: 36px 0 0; padding: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 13.5px; line-height: 1.45; color: #aab5cd; }
 .hero-proof b { display: block; margin-bottom: 2px; font-size: 15px; color: #fff; font-weight: 600; }
 
+/* The three documents in 3D: tilted and stacked at the top, flat and fanned out as you scroll.
+   --p goes from 0 (top of the page) to 1 (scrolled past the hero); --mx/--my follow the pointer. */
+.hero { overflow: hidden; }
+.stage {
+  --p: 0; --mx: 0; --my: 0;
+  position: relative; margin-top: 70px; perspective: 1600px; transform-style: preserve-3d;
+}
+.stage > * { transition: transform 0.08s linear; will-change: transform; }
+.stage .preview {
+  position: relative; z-index: 3;
+  transform:
+    rotateX(calc((1 - var(--p)) * 16deg + var(--my) * -4deg))
+    rotateY(calc((1 - var(--p)) * -20deg + var(--mx) * 5deg))
+    rotateZ(calc((1 - var(--p)) * 3deg));
+}
+.layer {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 1; padding: 16px 18px; border-radius: 14px;
+  background: #fff; color: var(--text); font-size: 13px; line-height: 1.5;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.layer p { margin: 8px 0 0; }
+.layer .mono { font-family: var(--mono); font-size: 12.5px; }
+.layer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.layer-order {
+  background: #e9f7ef; z-index: 1;
+  transform:
+    rotateX(calc((1 - var(--p)) * 16deg)) rotateY(calc((1 - var(--p)) * -20deg))
+    translate3d(calc(-34px - var(--p) * 46px), calc(-46px - var(--p) * 30px), calc((1 - var(--p)) * -90px))
+    rotate(calc(-2deg - var(--p) * 4deg));
+}
+.layer-note {
+  background: #fffdf6; z-index: 2;
+  transform:
+    rotateX(calc((1 - var(--p)) * 16deg)) rotateY(calc((1 - var(--p)) * -20deg))
+    translate3d(calc(26px + var(--p) * 40px), calc(-24px - var(--p) * 30px), calc((1 - var(--p)) * -45px))
+    rotate(calc(1.5deg + var(--p) * 3deg));
+}
 .preview {
   margin: 0; background: #fff; color: var(--text); border-radius: 14px; overflow: hidden;
   box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
@@ -267,6 +304,14 @@ td button:hover { color: var(--bad); background: var(--bad-bg); }
 }
 [hidden] { display: none !important; }
 
+/* Sections slide in once as they scroll into view (only when the script runs). */
+.motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.motion .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .stage { --p: 1 !important; --mx: 0 !important; --my: 0 !important; }
+  .motion .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 @media (max-width: 900px) {
   .wrap { padding: 0 16px; }
   .docs, .card-foot { grid-template-columns: minmax(0, 1fr); }
@@ -277,4 +322,7 @@ td button:hover { color: var(--bad); background: var(--bad-bg); }
   .hero-proof { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .preview-lines td { padding: 11px 14px; }
   .preview-lines td:nth-child(2) { display: none; }
+  .stage { margin-top: 56px; }
+  .layer-order { left: 8px; right: 24px; }
+  .layer-note { left: 24px; right: 8px; }
 }

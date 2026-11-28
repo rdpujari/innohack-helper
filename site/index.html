@@ -31,6 +31,15 @@
             <li><b>You</b> send the letter; nothing is sent for you</li>
           </ul>
         </div>
+        <div class="stage" id="stage">
+          <div class="layer layer-order" aria-hidden="true">
+            <div class="layer-head"><span>WhatsApp · Mo 23.11., 18:42</span><span class="pill you">You</span></div>
+            <p>Hallo, bitte für Donnerstag: 20 kg Butter zu 6,10 €/kg wie besprochen, 30 l Vollmilch zu 1,15 €/l und 10 kg Quark zu 2,40 €/kg.</p>
+          </div>
+          <div class="layer layer-note" aria-hidden="true">
+            <div class="layer-head"><span>Lieferschein LS-5521</span><span class="pill supplier">Supplier</span></div>
+            <p class="mono">Butter 20 kg<br />Vollmilch 30 l<br />Speisequark 10 kg</p>
+          </div>
         <figure class="preview" aria-label="Example result for the dairy sample">
           <div class="preview-head">
             <div>
@@ -51,11 +60,12 @@
             <p class="preview-note">32,00 € for 5 kg not delivered<br />6,00 € above the agreed price</p>
           </div>
         </figure>
+        </div>
       </div>
     </header>
 
     <main class="wrap" id="top">
-      <section class="page-head">
+      <section class="page-head reveal">
         <div>
           <h2 class="app-title">Supplier invoice check</h2>
           <p class="lead">Compare your order with the supplier's delivery note and invoice before you pay.</p>
@@ -66,7 +76,7 @@
         </div>
       </section>
 
-      <section class="block" aria-labelledby="docs-title">
+      <section class="block reveal" aria-labelledby="docs-title">
         <div class="block-head">
           <h2 id="docs-title"><span class="step">1</span>Documents</h2>
           <p class="muted">Paste the text, or add a photo of the delivery note.</p>
@@ -117,7 +127,7 @@
         <ul id="readNotes" class="read-notes"></ul>
       </section>
 
-      <section class="block" aria-labelledby="lines-title">
+      <section class="block reveal" aria-labelledby="lines-title">
         <div class="block-head">
           <h2 id="lines-title"><span class="step">2</span>Review extracted lines</h2>
           <p class="muted">Correct anything read wrong. An empty field means the document does not say it.</p>
@@ -185,7 +195,7 @@
         </div>
       </section>
 
-      <details class="card rules" id="rules">
+      <details class="card rules reveal" id="rules">
         <summary>How the check decides <span class="muted small">Each rule has a tested case in cases/cases.json</span></summary>
         <table>
           <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
