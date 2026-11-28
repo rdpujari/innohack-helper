@@ -86,12 +86,20 @@ function readLines() {
 // The check uses the lines table, never the document text. When a document changes after the table was
 // filled, the table is out of date: say so, and do not check until the lines are read again or corrected.
 let documentsChanged = false;
+// What the documents looked like when the lines were last filled from them (sample or extraction).
+let linesFrom = "";
+function documentsNow() {
+  const file = byId("deliveryImage").files[0];
+  return JSON.stringify([byId("orderText").value, byId("deliveryText").value, byId("invoiceText").value, file ? [file.name, file.size, file.lastModified] : null]);
+}
 function markDocumentsChanged(changed) {
   documentsChanged = changed;
   const note = byId("staleNote");
   note.hidden = !changed;
+  if (!changed && byId("error").textContent === note.textContent) showError("");
   if (changed) {
     byId("resultStep").hidden = true;
+    for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
     note.textContent = aiOnline
       ? "The documents changed. Click Extract lines to read them again, or correct the lines below."
       : "The documents changed. The check uses the lines below: correct them there.";
@@ -99,7 +107,6 @@ function markDocumentsChanged(changed) {
 }
 
 function loadDemo(demo) {
-  markDocumentsChanged(false);
   setParty(demo.supplier, demo.invoiceNumber);
   byId("orderText").value = demo.orderText;
   byId("deliveryText").value = demo.deliveryText;
@@ -109,6 +116,8 @@ function loadDemo(demo) {
   byId("readNotes").replaceChildren();
   setLines(demo.lines, demo.invoice);
   showError("");
+  linesFrom = documentsNow();
+  markDocumentsChanged(false);
 }
 
 // Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
@@ -199,6 +208,8 @@ async function readWithClaude() {
   button.textContent = "Extracting…";
   try {
     const file = byId("deliveryImage").files[0];
+    // The lines answer the documents as they are now. A document edited while Claude reads keeps them out of date.
+    const sent = documentsNow();
     const reading = await post("/api/read", {
       orderText: byId("orderText").value,
       deliveryText: byId("deliveryText").value,
@@ -207,7 +218,8 @@ async function readWithClaude() {
     });
     setParty(reading.supplier, reading.invoiceNumber);
     setLines(reading.lines, reading.invoice);
-    markDocumentsChanged(false);
+    linesFrom = sent;
+    markDocumentsChanged(documentsNow() !== sent);
     byId("readNotes").replaceChildren(...reading.notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
   } catch (problem) {
     showError(problem.message);
@@ -267,11 +279,13 @@ for (const demo of DEMOS) {
 byId("addLine").addEventListener("click", () => { addRow(); byId("resultStep").hidden = true; });
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
-  byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; markDocumentsChanged(false); });
+  byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; });
 }
+// Correcting a line by hand means the owner has taken over the lines from the documents.
+byId("lines").addEventListener("input", () => { linesFrom = documentsNow(); markDocumentsChanged(false); });
 for (const id of ["orderText", "deliveryText", "invoiceText", "deliveryImage"]) {
   const event = id === "deliveryImage" ? "change" : "input";
-  byId(id).addEventListener(event, () => { if (byId("lines").tBodies[0].rows.length > 0) markDocumentsChanged(true); });
+  byId(id).addEventListener(event, () => markDocumentsChanged(documentsNow() !== linesFrom));
 }
 byId("deliveryImage").addEventListener("change", (e) => {
   const file = e.target.files[0];

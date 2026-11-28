@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nachgezählt: pay suppliers only for what arrived</title>
-    <meta name="description" content="Nachgezählt compares your order, the delivery note and the supplier invoice, and finds every euro billed too much before you pay." />
+    <meta name="description" content="Nachgezählt compares your order, the delivery note and the supplier invoice, and shows what was billed too much before you pay." />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="landing">
@@ -23,12 +23,12 @@
       <div class="wrap hero-center">
         <p class="eyebrow">For restaurants, cafés and bakeries</p>
         <h1>Pay suppliers only for what arrived.</h1>
-        <p class="hero-lead">Nachgezählt reads your WhatsApp order, the delivery note and the invoice, and finds every euro billed too much before you pay.</p>
+        <p class="hero-lead">Nachgezählt reads your WhatsApp order, the delivery note and the invoice, shows what was billed too much, and marks anything it cannot compare.</p>
         <div class="hero-actions">
           <a class="btn light" href="app.html">Check an invoice</a>
           <a class="btn outline" href="app.html#sample">See a sample check</a>
         </div>
-        <p class="hero-small">Works with the documents you already have. No supplier has to sign up.</p>
+        <p class="hero-small">Works with the documents you already have. No supplier has to sign up.<br />In this public demo, try a sample or type the lines; reading with Claude runs on your laptop.</p>
       </div>
 
       <div class="wrap stage-wrap">
@@ -53,7 +53,7 @@
               <tbody>
                 <tr class="flag"><td>Butter<small>Delivered 20 kg · agreed 6,10 €/kg</small></td><td>25 kg × 6,40 €</td><td>160,00 €</td></tr>
                 <tr><td>Vollmilch<small>Matches order and delivery note</small></td><td>30 l × 1,15 €</td><td>34,50 €</td></tr>
-                <tr><td>Speisequark<small>Matches order and delivery note</small></td><td>10 kg × 2,40 €</td><td>24,00 €</td></tr>
+                <tr><td>Quark<small>Matches order and delivery note</small></td><td>10 kg × 2,40 €</td><td>24,00 €</td></tr>
               </tbody>
             </table>
             <div class="preview-foot">
@@ -96,7 +96,7 @@
       <section class="section alt reveal" id="how">
         <div class="wrap">
           <p class="kicker">How it works</p>
-          <h2 class="section-title">Three steps, a few minutes per invoice.</h2>
+          <h2 class="section-title">Three steps from the documents to the letter.</h2>
           <ol class="steps">
             <li>
               <span class="step-no">1</span>
@@ -140,7 +140,7 @@
             <article class="catch">
               <span class="pill bad">Maths wrong</span>
               <h3>Totals that do not add up</h3>
-              <p>Lines, VAT per rate, net plus VAT. Up to 1 cent of rounding per line is allowed.</p>
+              <p>Lines, VAT per rate, net plus VAT. VAT may differ by 1 cent per line for rounding.</p>
             </article>
             <article class="catch">
               <span class="pill ok">Counted</span>
@@ -161,7 +161,7 @@
           <p class="kicker">Why you can trust it</p>
           <h2 class="section-title">The AI reads. Fixed rules decide.</h2>
           <div class="trust-grid">
-            <div><b>26 tested cases</b><p>Each with an answer worked out by hand. The site is only published when every case passes.</p></div>
+            <div><b>26 tested cases</b><p>Each with an answer confirmed by the team. The site is only published when every case passes.</p></div>
             <div><b>Exact to the cent</b><p>Amounts are calculated in whole cents, also for prices like 0,285 € a napkin.</p></div>
             <div><b>Never guesses</b><p>If two documents cannot be compared, it tells you to check that line yourself.</p></div>
             <div><b>You stay in control</b><p>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</p></div>
@@ -210,7 +210,7 @@
             </details>
             <details>
               <summary>Where do my documents go?</summary>
-              <p>Today Nachgezählt runs on your own laptop. The documents are sent to Claude only to be read into lines. The check itself runs on your laptop.</p>
+              <p>Reading with Claude runs on your own laptop today: the documents are sent to Claude only to be read into lines, and the check runs on the laptop. In this public demo nothing is read or sent; try a sample or type the lines yourself.</p>
             </details>
             <details>
               <summary>Does it check the VAT rate?</summary>

@@ -64,7 +64,6 @@ If there is no delivery note at all, deliveredQty is null on every line.
 Prices are per unit, in euros, without VAT. vatRate is a decimal (7% is 0.07) and comes only from the invoice.
 Units: do not convert between units (kg is never turned into crates). Write the same unit the same way on all three
 documents, in singular: "Stück" (also for Stk, stk, St., Stck), "kg", "g", "l", "Kiste" (also for Kisten), "Karton", "Bund".
-A count of items with no unit word ("60 Brötchen", "4 Bauernbrote") is in "Stück".
 A credit or deposit-return line on the invoice (Pfand, Leergut, Gutschrift) gets a negative billedQty.
 invoice.net, invoice.vat, invoice.gross are the totals printed on the invoice.
 In notes, list anything you could not read or were unsure about, in plain short sentences.
