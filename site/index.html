@@ -8,210 +8,178 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="nav">
-      <div class="wrap nav-inner">
-        <a class="brand" href="#top" aria-label="Nachgezählt, back to top">
-          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="url(#lg)" />
-            <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop offset="0" stop-color="#6c63ff" /><stop offset="1" stop-color="#ff7a8a" /></linearGradient></defs>
-          </svg>
-          Nachgezählt
-        </a>
-        <nav class="nav-links" aria-label="Sections">
-          <a href="https://github.com/rdpujari/innohack-helper/blob/main/site/match.js">The rules</a>
-          <a href="#app" class="nav-cta">Check an invoice</a>
-        </nav>
-      </div>
-    </header>
+    <div class="sheet">
+      <div class="ruler top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="ruler side left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+      <div class="ruler side right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
 
-    <section class="hero" id="top">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow">For cafés and restaurants</p>
-          <h1>Pay only for <span class="grad">what arrived.</span></h1>
-          <p class="hero-lead">
-            Nachgezählt puts your order next to the supplier's delivery note and invoice, and shows every euro
-            billed too much, before you pay.
-          </p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#app">Check an invoice</a>
-            <a class="btn ghost" href="https://github.com/rdpujari/innohack-helper/blob/main/site/match.js">Read the tested rules</a>
+      <div class="frame">
+        <header class="titleblock">
+          <div class="tb-main">
+            <p class="tb-label">Title</p>
+            <h1>Nachgezählt: check a supplier invoice before you pay it</h1>
+            <p class="tb-sub">For cafés and restaurants. Your order, the supplier's delivery note and the invoice, compared line by line.</p>
           </div>
+          <dl class="tb-cells">
+            <div><dt>Compares</dt><dd>Order · Delivery note · Invoice</dd></div>
+            <div><dt>Decides</dt><dd>Fixed rules, <a href="https://github.com/rdpujari/innohack-helper/blob/main/site/match.js">site/match.js</a></dd></div>
+            <div><dt>Reads</dt><dd>Claude, on your laptop</dd></div>
+            <div><dt>Sends</dt><dd>Nothing. You send the letter.</dd></div>
+          </dl>
+        </header>
+
+        <div class="grid two">
+          <section class="panel" aria-labelledby="pa">
+            <header class="ph"><span class="pl">A</span><h2 id="pa">What it finds</h2><span class="pn">the dairy demo, annotated</span></header>
+            <div class="pb">
+              <p class="src">Invoice line, as the supplier billed it</p>
+              <p class="annotated">
+                Butter <span class="mark bad">25 kg<i>1</i></span> × <span class="mark bad">6,40 €<i>2</i></span> = <span class="mark note">160,00 €<i>3</i></span>
+              </p>
+              <ol class="callouts">
+                <li class="bad"><i>1</i><span>Delivery note: <b>20 kg</b>. 5 kg × 6,40 € = <b>32,00 € too much</b></span></li>
+                <li class="bad"><i>2</i><span>Your order: <b>6,10 €/kg</b>. 20 kg × 0,30 € = <b>6,00 € too much</b></span></li>
+                <li class="note"><i>3</i><span>Owed: 20 kg × 6,10 € = <b>122,00 €</b></span></li>
+              </ol>
+              <p class="annotated small-line">Vollmilch 30 l × 1,15 € = 34,50 € <span class="ok-tag">✓ matches order and delivery note</span></p>
+              <p class="verdict-line"><span>Result</span><b>38,00 € too much.</b> A letter to the supplier is drafted.</p>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="pb">
+            <header class="ph"><span class="pl">B</span><h2 id="pb">How it decides</h2><span class="pn">each rule has a case in cases/cases.json</span></header>
+            <div class="pb flush">
+              <table class="rules">
+                <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>More billed than delivered</td><td>Extra quantity × billed price</td><td class="s bad">✗ Too much</td></tr>
+                  <tr><td>Price above the agreed one</td><td>Difference × quantity delivered</td><td class="s bad">✗ Too much</td></tr>
+                  <tr><td>Totals do not add up</td><td>Lines, VAT per rate, net + VAT; 1 cent per line allowed</td><td class="s bad">✗ Maths wrong</td></tr>
+                  <tr><td>Units differ, or a unit is missing</td><td>Never converted, never guessed</td><td class="s hand">? By hand</td></tr>
+                  <tr><td>No delivery note, or a number missing</td><td>Never guessed</td><td class="s hand">? By hand</td></tr>
+                  <tr><td>More delivered than ordered</td><td>You may have accepted it</td><td class="s hand">? By hand</td></tr>
+                  <tr><td>No agreed price in the order</td><td>Price by hand; extra quantity still counted</td><td class="s hand">? By hand</td></tr>
+                  <tr><td>Credit or deposit line (below 0)</td><td>Taken as billed</td><td class="s ok">✓ Counted</td></tr>
+                  <tr><td>Billed less than owed</td><td>No complaint</td><td class="s ok">✓ OK</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </div>
 
-        <figure class="flow" aria-label="Example: the dairy demo">
-          <div class="art chat">
-            <span class="tag owner">From you · WhatsApp</span>
-            <p class="bubble">Hallo, bitte für Donnerstag: <b>20 kg Butter zu 6,10 €/kg</b> wie besprochen, 30 l Vollmilch und 10 kg Quark. Danke, Anna<span class="time">18:42 ✓✓</span></p>
-          </div>
-          <div class="art slip">
-            <span class="tag supplier">From your supplier · delivery note</span>
-            <div class="paper">
-              <span class="paper-head">Lieferschein LS-5521 · Do 26.11.</span>
-              <span class="row"><span>Butter</span><b>20 kg</b></span>
-              <span class="row"><span>Vollmilch</span><span>30 l</span></span>
-              <span class="sign">Empfang quittiert: A.</span>
-            </div>
-          </div>
-          <div class="art bill">
-            <span class="tag supplier">From your supplier · invoice</span>
-            <div class="paper">
-              <span class="paper-head">Rechnung RE-2026-1187</span>
-              <span class="row"><span>Butter <b>25 kg</b> × <b>6,40 €</b></span><span>160,00 €</span></span>
-              <span class="row"><span>Vollmilch 30 l × 1,15 €</span><span>34,50 €</span></span>
-            </div>
-          </div>
-          <div class="flow-result">
-            <span class="flow-result-label">Nachgezählt</span>
-            <strong>38,00 € too much</strong>
-            <span class="flow-line">5 kg butter not delivered, and 0,30 €/kg above the agreed price</span>
-          </div>
-          <figcaption>The dairy demo, loaded below.</figcaption>
-        </figure>
-      </div>
-    </section>
+        <div class="strip" id="app">
+          <span class="strip-label">Load a demo</span>
+          <div class="demos" id="demos"></div>
+        </div>
 
-    <main class="app" id="app">
-      <div class="wrap">
-        <section class="panel" aria-labelledby="s1">
-          <div class="panel-head">
-            <span class="step-n">1</span>
-            <div>
-              <h2 id="s1">The documents</h2>
-              <p class="muted">Paste your WhatsApp order, the delivery note (text or a photo) and the invoice. Claude reads them into lines.</p>
-            </div>
-          </div>
+        <div class="grid three">
+          <section class="panel owner" aria-labelledby="pc">
+            <header class="ph"><span class="pl">C</span><h2 id="pc">Your order</h2><span class="pn who owner">from you</span></header>
+            <label class="pb doc">
+              <span class="hint">The WhatsApp message or phone note you sent. It holds the price you agreed.</span>
+              <textarea id="orderText" rows="9"></textarea>
+            </label>
+          </section>
 
-          <div class="demos-row">
-            <span class="muted small">Try a demo delivery:</span>
-            <div class="demos" id="demos"></div>
-          </div>
-
-          <div class="docs-grid">
-            <div class="side owner">
-              <p class="side-label"><span class="dot owner"></span>From you</p>
-              <label class="doc owner">
-                <span class="doc-title">Your order</span>
-                <span class="doc-hint">The WhatsApp message or phone note you sent. It holds the price you agreed.</span>
-                <textarea id="orderText" rows="9"></textarea>
+          <section class="panel supplier" aria-labelledby="pd">
+            <header class="ph"><span class="pl">D</span><h2 id="pd">Delivery note</h2><span class="pn who supplier">from your supplier</span></header>
+            <div class="pb doc">
+              <label class="hint" for="deliveryText">It came with the goods. Paste the text or add a photo.</label>
+              <textarea id="deliveryText" rows="6"></textarea>
+              <label class="drop">
+                <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <span class="drop-icon" aria-hidden="true">+</span>
+                <span id="photoName">Add a photo of the delivery note</span>
               </label>
             </div>
+          </section>
 
-            <div class="side supplier">
-              <p class="side-label"><span class="dot supplier"></span>From your supplier</p>
-              <div class="supplier-docs">
-                <div class="doc supplier">
-                  <label class="doc-title" for="deliveryText">Delivery note</label>
-                  <span class="doc-hint">It came with the goods. Paste the text or add a photo.</span>
-                  <textarea id="deliveryText" rows="7"></textarea>
-                  <label class="drop">
-                    <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
-                    <span class="drop-icon" aria-hidden="true">＋</span>
-                    <span id="photoName">Add a photo of the delivery note</span>
-                  </label>
+          <section class="panel supplier" aria-labelledby="pe">
+            <header class="ph"><span class="pl">E</span><h2 id="pe">Invoice</h2><span class="pn who supplier">from your supplier</span></header>
+            <label class="pb doc">
+              <span class="hint">It came later, by email or post.</span>
+              <textarea id="invoiceText" rows="9"></textarea>
+            </label>
+          </section>
+        </div>
+
+        <div class="strip read">
+          <button id="read" type="button" class="btn">Read C, D and E with Claude</button>
+          <p id="aiNote" class="mono-note"></p>
+        </div>
+        <ul id="readNotes" class="read-notes"></ul>
+
+        <section class="panel" aria-labelledby="pf">
+          <header class="ph"><span class="pl">F</span><h2 id="pf">Confirm the lines</h2><span class="pn">correct anything read wrong; empty means the document does not say it</span></header>
+          <div class="pb flush">
+            <div class="scroll">
+              <table id="lines">
+                <colgroup>
+                  <col class="c-item" />
+                  <col span="3" class="c-owner" />
+                  <col span="2" class="c-supplier" />
+                  <col span="4" class="c-supplier" />
+                  <col class="c-x" />
+                </colgroup>
+                <thead>
+                  <tr class="groups">
+                    <th></th>
+                    <th colspan="3" class="g owner">C · Your order</th>
+                    <th colspan="2" class="g supplier">D · Delivery note</th>
+                    <th colspan="4" class="g supplier">E · Invoice</th>
+                    <th></th>
+                  </tr>
+                  <tr>
+                    <th>Item</th><th>Ordered</th><th>Unit</th><th>Agreed €</th>
+                    <th>Delivered</th><th>Unit</th><th>Billed</th><th>Unit</th><th>Billed €</th><th>VAT (0.07 = 7 %)</th><th></th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="under-table">
+              <button id="addLine" type="button" class="btn line">+ Add a line</button>
+              <div class="totals">
+                <p class="totals-label">From the invoice (E)</p>
+                <div class="totals-fields">
+                  <label>Supplier <input id="supplierName" type="text" class="wide" /></label>
+                  <label>Invoice no. <input id="invoiceNumber" type="text" /></label>
+                  <label>Net € <input id="net" type="number" step="0.01" min="0" /></label>
+                  <label>VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
+                  <label>Total € <input id="gross" type="number" step="0.01" min="0" /></label>
                 </div>
-                <label class="doc supplier">
-                  <span class="doc-title">Invoice</span>
-                  <span class="doc-hint">It came later, by email or post.</span>
-                  <textarea id="invoiceText" rows="9"></textarea>
-                </label>
               </div>
+              <button id="check" type="button" class="btn primary">Check the invoice</button>
             </div>
-          </div>
-
-          <div class="read-row">
-            <button id="read" type="button" class="btn primary">Read with Claude</button>
-            <p id="aiNote" class="muted small"></p>
-          </div>
-          <ul id="readNotes" class="read-notes"></ul>
-        </section>
-
-        <section class="panel" aria-labelledby="s2">
-          <div class="panel-head">
-            <span class="step-n">2</span>
-            <div>
-              <h2 id="s2">Confirm the lines</h2>
-              <p class="muted">Each number sits under the document it came from, so you can hold it against the paper. Correct anything read wrong; an empty field means the document does not say it.</p>
-            </div>
-          </div>
-
-          <div class="scroll">
-            <table id="lines">
-              <colgroup>
-                <col class="c-item" />
-                <col span="3" class="c-owner" />
-                <col span="2" class="c-delivery" />
-                <col span="4" class="c-invoice" />
-                <col class="c-x" />
-              </colgroup>
-              <thead>
-                <tr class="groups">
-                  <th></th>
-                  <th colspan="3" class="g owner">Your order</th>
-                  <th colspan="2" class="g supplier">Delivery note</th>
-                  <th colspan="4" class="g supplier">Invoice</th>
-                  <th></th>
-                </tr>
-                <tr>
-                  <th>Item</th><th>Ordered</th><th>Unit</th><th>Agreed €</th>
-                  <th>Delivered</th><th>Unit</th><th>Billed</th><th>Unit</th><th>Billed €</th><th>VAT (0.07 = 7 %)</th><th></th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <button id="addLine" type="button" class="btn ghost small">＋ Add a line</button>
-
-          <div class="totals-row">
-            <div class="totals">
-              <p class="side-label"><span class="dot supplier"></span>From the invoice</p>
-              <div class="totals-fields">
-                <label>Supplier <input id="supplierName" type="text" class="wide" /></label>
-                <label>Invoice no. <input id="invoiceNumber" type="text" /></label>
-              </div>
-              <div class="totals-fields">
-                <label>Net € <input id="net" type="number" step="0.01" min="0" /></label>
-                <label>VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
-                <label>Total € <input id="gross" type="number" step="0.01" min="0" /></label>
-              </div>
-            </div>
-            <button id="check" type="button" class="btn primary big">Check the invoice</button>
           </div>
         </section>
 
-        <section class="panel result" id="resultStep" aria-labelledby="s3" hidden>
-          <div class="panel-head">
-            <span class="step-n">3</span>
-            <div>
-              <h2 id="s3">Result</h2>
-              <p class="muted">Tested rules worked this out; the AI only read the documents. Lines it cannot compare come back to you.</p>
-            </div>
-          </div>
-          <p id="verdict" class="verdict" aria-live="polite"></p>
-          <ul id="findings" class="findings"></ul>
-
-          <div class="letter">
-            <div class="letter-head">
-              <h3>Message to the supplier</h3>
-              <div class="letter-actions">
-                <button id="writeAi" type="button" class="btn ghost small">Write it with Claude (German)</button>
-                <button id="copy" type="button" class="btn ghost small">Copy</button>
+        <section class="panel result" id="resultStep" aria-labelledby="pg" hidden>
+          <header class="ph"><span class="pl">G</span><h2 id="pg">Result</h2><span class="pn">worked out by the rules in B; the AI only read C, D and E</span></header>
+          <div class="pb">
+            <p id="verdict" class="verdict" aria-live="polite"></p>
+            <ul id="findings" class="findings"></ul>
+            <div class="letter">
+              <div class="letter-head">
+                <h3>Message to the supplier</h3>
+                <div class="letter-actions">
+                  <button id="writeAi" type="button" class="btn line">Write it with Claude (German)</button>
+                  <button id="copy" type="button" class="btn line">Copy</button>
+                </div>
               </div>
+              <textarea id="complaint" rows="11" aria-label="Message to the supplier"></textarea>
+              <p class="mono-note">Nothing is sent from here. You read it and send it yourself.</p>
             </div>
-            <textarea id="complaint" rows="11" aria-label="Message to the supplier"></textarea>
-            <p class="muted small">Nothing is sent from here. You read it and send it yourself.</p>
           </div>
         </section>
+
+        <footer class="foot">
+          <span>Nachgezählt · Sheet 1 of 1</span>
+          <span>The AI only reads. Fixed rules decide. Font: Inter (SIL Open Font License).</span>
+          <a href="https://github.com/rdpujari/innohack-helper">Source and checks on GitHub</a>
+        </footer>
       </div>
-    </main>
-
-    <footer class="foot">
-      <div class="wrap foot-inner">
-        <span class="brand small-brand">Nachgezählt</span>
-        <span class="muted small">The AI only reads. Fixed rules decide, and every rule has a case worked out by hand. Font: Inter (SIL Open Font License).</span>
-      </div>
-    </footer>
+    </div>
 
     <p id="error" class="error" role="alert" hidden></p>
     <script type="module" src="app.js"></script>

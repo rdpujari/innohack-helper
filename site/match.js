@@ -61,8 +61,16 @@ export function checkLine(line, index = 0) {
   }
 
   // Different units (kg against crates) or no delivery note: never guess, a person checks.
-  const units = [line.orderUnit, line.deliveryUnit, line.invoiceUnit].filter(Boolean);
-  if (new Set(units).size > 1) return { ...result, byHand: true, reason: "units" };
+  // A quantity with a blank unit is never compared either (case "Unit left blank on the invoice").
+  const withQty = [
+    [line.orderedQty, line.orderUnit],
+    [line.deliveredQty, line.deliveryUnit],
+    [line.billedQty, line.invoiceUnit],
+  ].filter(([qty]) => !isMissing(qty));
+  if (withQty.some(([, unit]) => typeof unit !== "string" || unit.trim() === "")) {
+    return { ...result, byHand: true, reason: "unit missing" };
+  }
+  if (new Set(withQty.map(([, unit]) => unit.trim())).size > 1) return { ...result, byHand: true, reason: "units" };
   if (isMissing(line.deliveredQty)) return { ...result, byHand: true, reason: "no delivery note" };
   // More delivered than ordered: the owner may have accepted the extra at the door, so a person checks.
   if (!isMissing(line.orderedQty) && line.deliveredQty > line.orderedQty) {
@@ -163,6 +171,7 @@ export function findings(input) {
       const why = {
         missing: ["a number on the invoice could not be read", "eine Angabe auf der Rechnung fehlt oder ist unleserlich"],
         units: ["the units differ", "die Einheiten passen nicht zusammen"],
+        "unit missing": ["a quantity has no unit", "bei einer Menge fehlt die Einheit"],
         "no delivery note": ["there is no delivery note", "es liegt kein Lieferschein vor"],
         signs: ["a minus sign on this line does not make sense", "das Vorzeichen dieser Position ist unklar"],
         "no agreed price": ["there is no agreed price for it in the order", "für diese Position ist kein Preis vereinbart"],

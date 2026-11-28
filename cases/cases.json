@@ -607,5 +607,189 @@
       "invoiceMathsOk": true
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper; rule: without an agreed price a person checks the price, the quantity is still checked"
+  },
+  {
+    "name": "Unit left blank on the invoice: quantities are not compared, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Tomaten",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": null,
+          "orderedQty": 15,
+          "agreedPrice": 2.9,
+          "deliveredQty": 15,
+          "billedQty": 3,
+          "billedPrice": 14.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 43.5,
+        "vat": 3.05,
+        "gross": 46.55
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: a blank unit next to a quantity is never guessed"
+  },
+  {
+    "name": "Billed less than delivered at a higher price: the difference counts on what was billed",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 18,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 115.2,
+        "vat": 8.06,
+        "gross": 123.26
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 5.4,
+      "priceOvercharge": 5.4,
+      "quantityOvercharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "No agreed price and 5 kg more billed than delivered: 32,00 EUR too much, price by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 25,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 160,
+        "vat": 11.2,
+        "gross": 171.2
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 32,
+      "quantityOvercharge": 32,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Totals missing on the invoice: the maths cannot be checked, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": null,
+        "vat": null,
+        "gross": null
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "invoiceMathsOk": null
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Net total does not match the lines: 132,00 EUR stated, lines make 122,00 EUR",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 132,
+        "vat": 8.54,
+        "gross": 140.54
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Net plus VAT does not match the gross total: 131,54 EUR stated, 130,54 EUR right",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 131.54
+      }
+    },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
   }
 ]

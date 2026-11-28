@@ -47,7 +47,7 @@ function addRow(line = {}) {
     // Billed quantity or price may be negative on a credit or deposit-return line.
     if (kind === "num") { input.step = "any"; if (key !== "billedQty" && key !== "billedPrice") input.min = "0"; }
     input.value = key === "agreedPrice" || key === "billedPrice" ? money(line[key]) : line[key] ?? "";
-    input.addEventListener("input", () => input.classList.remove("off"));
+    input.addEventListener("input", () => input.classList.remove("off", "hand"));
     input.setAttribute("aria-label", key);
     td.append(input);
     tr.append(td);
@@ -107,10 +107,10 @@ function party() {
 
 function template(found) {
   const current = party();
-  const who = current.supplier ? `Sehr geehrte Damen und Herren der ${current.supplier},` : "Sehr geehrte Damen und Herren,";
   const ref = current.invoiceNumber ? `Ihrer Rechnung ${current.invoiceNumber}` : "Ihrer letzten Rechnung";
   return [
-    who,
+    ...(current.supplier ? [`An: ${current.supplier}`, ""] : []),
+    "Sehr geehrte Damen und Herren,",
     "",
     `beim Abgleich ${ref} mit unserer Bestellung und dem Lieferschein ist uns Folgendes aufgefallen:`,
     ...found.map((f) => `- ${f.textDe}`),
@@ -128,6 +128,9 @@ function runCheck() {
       lines: readLines(),
       invoice: Object.fromEntries(["net", "vat", "gross"].map((k) => [k, byId(k).value.trim() === "" ? null : Number(byId(k).value)])),
     };
+    if (input.lines.some((l) => typeof l.vatRate === "number" && l.vatRate >= 1)) {
+      throw new Error("VAT is a decimal: type 0.07 for 7 % and 0.19 for 19 %.");
+    }
     const result = check(input);
     markCells(input.lines);
     const found = findings(input);
@@ -137,7 +140,8 @@ function runCheck() {
       result.status === "overcharged"
         ? `${euro.format(result.overcharge)} too much on this invoice.` +
           (result.linesToCheckByHand > 0 || result.invoiceMathsOk === false ? " More to check below." : "")
-      : result.status === "invoice maths wrong" ? "The invoice does not add up. Check the totals and VAT."
+      : result.status === "invoice maths wrong"
+        ? "The invoice does not add up. Check the totals and VAT." + (result.linesToCheckByHand > 0 ? " More to check below." : "")
       : result.status === "check by hand" ? "Some of this invoice cannot be compared. Check the lines below by hand."
       : "This invoice matches the order and the delivery note.";
     const list = byId("findings");
@@ -150,6 +154,7 @@ function runCheck() {
     byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (problem) {
     byId("resultStep").hidden = true;
+    for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
     showError(problem.message);
   }
 }
@@ -240,6 +245,10 @@ for (const demo of DEMOS) {
   byId("demos").append(b);
 }
 byId("addLine").addEventListener("click", () => addRow());
+// Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
+for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
+  byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; });
+}
 byId("deliveryImage").addEventListener("change", (e) => {
   const file = e.target.files[0];
   byId("photoName").textContent = file ? file.name : "Add a photo of the delivery note";
