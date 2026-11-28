@@ -1,17 +1,17 @@
 # Pre-PR review
 
-Reviewed: eda99ffae6af89935db0b811c6104ce63ccf203c
+Reviewed: 7d19e8dd730b0bb422b6ed02c0d3d42c4744b94d
 Date: 2026-11-28
 Verdict: PASS
 Reviewer: fresh subagent
 
-Branch feature/new-check: "New check: clear everything" next to the samples and "Check another invoice" below the
-letter clear all documents, uploads, lines, totals, supplier, notes and result without reloading the page. Both
-buttons are locked while Claude reads. A letter draft that arrives after a new invoice was loaded is dropped.
-Reviews: cdc74f5 PASS (one MEDIUM, the late draft, fixed in eda99ff), eda99ff PASS. Tested with real extraction:
-sample, then two uploaded document sets in a row without reload give 38,00, 12,20 and 8,00 EUR.
-`node checks/all.mjs` passes, 26 of 26 cases.
+Branch docs/readme: a project README (quick start, how it works, files, tests, limits), the starter kit's
+guide moved to docs/STARTER_KIT.md, screenshots in docs/, package.json name and `npm start`, and one PITCH.md
+line (e-invoice XML is read now). The fresh review at 1a77d18 checked every README claim against the code:
+quick start runs as written, links resolve, the 38,00 EUR example and the rules match site/match.js, 26 cases.
+Its MED (the example named the wrong sample) and three LOWs (owed capped at the billed quantity, CLAUDE_BIN,
+letter from a template without a key, unused screenshot) are fixed in 7d19e8d. Docs only; no code changed.
+`node checks/all.mjs` passes, 26 of 26.
 
 ## Findings
-- LOW site/app.js:305 A draft in flight still replaces the letter if the owner edits lines and runs the check again on the same invoice (pre-existing).
-- LOW site/app.js:73 clearAll relies on setLines to hide the result and on loadDemo to reset the out-of-date state.
+- LOW README.md The claim that all six samples pass from text, photo and XML rests on the extraction runs of 28 Nov, not on this review.
