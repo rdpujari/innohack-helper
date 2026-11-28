@@ -1,14 +1,12 @@
 # Pre-PR review
 
-Reviewed: 734613519a29157223c4859d23a0513f59b3da23
+Reviewed: 487ee64ab5a800e8803cba3eb5edff4c534f8210
 Date: 2026-11-28
 Verdict: PASS
-Reviewer: author (speaker notes and SCRIPT.md only, no slide changes)
+Reviewer: author (one sentence in the speaker notes and SCRIPT.md)
 
-Branch pitch/context: two sentences for a jury outside hospitality (suppliers deliver every week and each delivery
-ends in an invoice; big companies pay people to compare the three papers, Anna is on her own), and one repeated
-sentence on slide 6 removed to keep the time. No business rule, case or check changed.
-`node checks/all.mjs` passes, 26 of 26.
+Branch pitch/humanize: /humanizer pass over the 2-minute script; one run-on sentence on slide 3 split. No other
+tells needing a change. `node checks/all.mjs` passes, 26 of 26.
 
 ## Findings
 - None.
