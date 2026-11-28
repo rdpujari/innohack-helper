@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nachgezählt: pay suppliers only for what arrived</title>
     <meta name="description" content="Nachgezählt compares your order, the delivery note and the supplier invoice, and shows what was billed too much before you pay." />
+    <meta property="og:title" content="Nachgezählt: pay suppliers only for what arrived" />
+    <meta property="og:description" content="Compare the order, the delivery note and the invoice. See what was billed too much, and get the German letter to send." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-weight='700' font-size='20' fill='%23f4f1ea' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
     <!-- Every load asks for fresh files (?v=time), so a browser never shows an old version of the page. -->
     <script>document.write('<link rel="stylesheet" href="home.css?v=' + Date.now() + '" />');</script>
     <noscript><link rel="stylesheet" href="home.css" /></noscript>
@@ -140,7 +145,7 @@
             <div><span class="tag bad">Overcharged</span><h3>Items that never arrived</h3><p>On the invoice, missing from the delivery note: the whole line is billed too much.</p></div>
             <div><span class="tag bad">Maths wrong</span><h3>Totals that do not add up</h3><p>Lines, VAT per rate, net plus VAT. VAT may differ by 1 cent per line for rounding.</p></div>
             <div><span class="tag ok">Counted</span><h3>Deposit and credit lines</h3><p>Pfand returns and credits are counted as billed, so they do not show up as errors.</p></div>
-            <div><span class="tag hand">Check</span><h3>Anything unclear</h3><p>Kilos against crates, a missing number, no delivery note: marked for you to check, never guessed.</p></div>
+            <div><span class="tag hand">Check</span><h3>Anything unclear</h3><p>Kilos against crates, a missing number, no delivery note: marked for you to check by hand.</p></div>
           </div>
         </div>
       </section>
@@ -152,7 +157,7 @@
               <p class="label">Why now</p>
               <h2>More invoices arrive <span class="tone">as e-invoices.</span></h2>
             </div>
-            <p>Germany is moving business invoices to structured e-invoices. Nachgezählt reads their XML today, so the check works with the invoices that are coming.</p>
+            <p>Germany is moving business invoices to structured e-invoices. Nachgezählt already reads their XML, so it handles the invoices suppliers will soon have to send.</p>
           </div>
           <div class="timeline">
             <div class="now"><span class="label">In force</span><b>January 2025</b><p>Every business in Germany must be able to receive e-invoices.</p></div>
