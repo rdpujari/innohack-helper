@@ -208,7 +208,11 @@ async function readWithClaude() {
   button.textContent = "Extracting…";
   // While Claude reads, the lines and Run check are locked, so no hand correction is overwritten by the reading.
   byId("check").disabled = true;
-  const lineInputs = [...byId("lines").querySelectorAll("input, button")];
+  const lineInputs = [
+    ...byId("lines").querySelectorAll("input, button"),
+    ...byId("demos").querySelectorAll("button"),
+    ...["addLine", "net", "vat", "gross", "supplierName", "invoiceNumber"].map(byId),
+  ];
   for (const el of lineInputs) el.disabled = true;
   try {
     const file = byId("deliveryImage").files[0];
