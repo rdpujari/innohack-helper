@@ -11,7 +11,7 @@ to the supplier (from a fixed template, or written by Claude when an API key is 
 
 ![The check: lines from the order, the delivery note and the invoice, and the result](docs/check.jpg)
 
-Claude only reads the documents. Every euro on the screen comes from `site/match.js`, and each rule in it has
+Claude never sets an amount. Every euro on the screen comes from `site/match.js`, and each rule in it has
 a test case whose answer the team worked out by hand.
 
 ## Quick start
@@ -59,7 +59,7 @@ A few rules decide what happens at the edges:
 - Amounts are exact: quantities are counted in thousandths and prices in ten-thousandths of a euro, and each
   amount is rounded once, to the cent.
 - When a line cannot be compared (kilograms against crates, a missing unit, no delivery note), the line is
-  marked "check by hand" and gets no amount.
+  marked "check by hand" and gets no overcharge amount.
 - Invoice totals are checked too: lines against net, VAT per rate, net + VAT against gross. VAT may differ by
   1 cent per line, because suppliers round VAT on each line.
 - Deposit returns and credits are counted as billed.
