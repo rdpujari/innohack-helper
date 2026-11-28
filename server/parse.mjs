@@ -10,7 +10,7 @@
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { extname, join, normalize, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -93,18 +93,29 @@ async function readWithApi(content) {
   return response.parsed_output;
 }
 
-// Claude Code in print mode. No shell, no tools, no MCP servers, no user plugins or hooks,
-// and it runs in the temp folder so this project's hooks do not fire either.
-function readWithClaudeCode(content) {
+// Claude Code in print mode. No shell, no tools, no MCP servers, no user plugins, all hooks off.
+// Each run gets a fresh, empty private folder (deleted afterwards), so no settings file planted
+// in a shared folder can be picked up, and this project's hooks do not fire either.
+async function readWithClaudeCode(content) {
+  const dir = await mkdtemp(join(tmpdir(), "nachgezaehlt-"));
+  try {
+    return await runClaudeCode(content, dir);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+function runClaudeCode(content, dir) {
   const args = [
     "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
     "--json-schema", JSON.stringify({ ...z.toJSONSchema(Reading), $schema: undefined }),
     "--append-system-prompt", READ_INSTRUCTIONS,
     "--tools", "", "--strict-mcp-config", "--setting-sources", "local",
+    "--settings", JSON.stringify({ disableAllHooks: true }),
     "--disable-slash-commands", "--no-session-persistence", "--effort", "low",
   ];
   return new Promise((resolve, reject) => {
-    const child = spawn(CLAUDE_BIN, args, { cwd: tmpdir(), windowsHide: true });
+    const child = spawn(CLAUDE_BIN, args, { cwd: dir, windowsHide: true });
     let out = "";
     let err = "";
     const timer = setTimeout(() => {
