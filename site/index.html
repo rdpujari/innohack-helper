@@ -4,182 +4,176 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nachgezählt: check supplier invoices before you pay</title>
-    <meta name="description" content="Order, delivery note and invoice side by side. See every euro a supplier billed too much, before you pay." />
+    <meta name="description" content="Compare your order with the supplier's delivery note and invoice before you pay. See every euro billed too much." />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="sheet">
-      <div class="ruler top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
-      <div class="ruler side left" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
-      <div class="ruler side right" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">N</span>Nachgezählt</a>
+        <nav class="topnav" aria-label="Page">
+          <a href="#rules">How it decides</a>
+          <a href="https://github.com/rdpujari/innohack-helper">Source and tests</a>
+        </nav>
+      </div>
+    </header>
 
-      <div class="frame">
-        <header class="titleblock">
-          <div class="tb-main">
-            <p class="tb-label">Title</p>
-            <h1>Nachgezählt: check a supplier invoice before you pay it</h1>
-            <p class="tb-sub">For cafés and restaurants. Your order, the supplier's delivery note and the invoice, compared line by line.</p>
-          </div>
-          <dl class="tb-cells">
-            <div><dt>Compares</dt><dd>Order · Delivery note · Invoice</dd></div>
-            <div><dt>Decides</dt><dd>Fixed rules, <a href="https://github.com/rdpujari/innohack-helper/blob/main/site/match.js">site/match.js</a></dd></div>
-            <div><dt>Reads</dt><dd>Claude, on your laptop</dd></div>
-            <div><dt>Sends</dt><dd>Nothing. You send the letter.</dd></div>
-          </dl>
-        </header>
-
-        <div class="grid two">
-          <section class="panel" aria-labelledby="pa">
-            <header class="ph"><span class="pl">A</span><h2 id="pa">What it finds</h2><span class="pn">the dairy demo, annotated</span></header>
-            <div class="pb">
-              <p class="src">Invoice line, as the supplier billed it</p>
-              <p class="annotated">
-                Butter <span class="mark bad">25 kg<i>1</i></span> × <span class="mark bad">6,40 €<i>2</i></span> = <span class="mark note">160,00 €<i>3</i></span>
-              </p>
-              <ol class="callouts">
-                <li class="bad"><i>1</i><span>Delivery note: <b>20 kg</b>. 5 kg × 6,40 € = <b>32,00 € too much</b></span></li>
-                <li class="bad"><i>2</i><span>Your order: <b>6,10 €/kg</b>. 20 kg × 0,30 € = <b>6,00 € too much</b></span></li>
-                <li class="note"><i>3</i><span>Owed: 20 kg × 6,10 € = <b>122,00 €</b></span></li>
-              </ol>
-              <p class="annotated small-line">Vollmilch 30 l × 1,15 € = 34,50 € <span class="ok-tag">✓ matches order and delivery note</span></p>
-              <p class="verdict-line"><span>Result</span><b>38,00 € too much.</b> A letter to the supplier is drafted.</p>
-            </div>
-          </section>
-
-          <section class="panel" aria-labelledby="pb">
-            <header class="ph"><span class="pl">B</span><h2 id="pb">How it decides</h2><span class="pn">each rule has a case in cases/cases.json</span></header>
-            <div class="pb flush">
-              <table class="rules">
-                <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
-                <tbody>
-                  <tr><td>More billed than delivered</td><td>Extra quantity × billed price</td><td class="s bad">✗ Too much</td></tr>
-                  <tr><td>Price above the agreed one</td><td>Difference × quantity delivered</td><td class="s bad">✗ Too much</td></tr>
-                  <tr><td>Totals do not add up</td><td>Lines, VAT per rate, net + VAT; 1 cent per line allowed</td><td class="s bad">✗ Maths wrong</td></tr>
-                  <tr><td>Units differ, or a unit is missing</td><td>Never converted, never guessed</td><td class="s hand">? By hand</td></tr>
-                  <tr><td>No delivery note, or a number missing</td><td>Never guessed</td><td class="s hand">? By hand</td></tr>
-                  <tr><td>More delivered than ordered</td><td>You may have accepted it</td><td class="s hand">? By hand</td></tr>
-                  <tr><td>No agreed price in the order</td><td>Price by hand; extra quantity still counted</td><td class="s hand">? By hand</td></tr>
-                  <tr><td>Credit or deposit line (below 0)</td><td>Taken as billed</td><td class="s ok">✓ Counted</td></tr>
-                  <tr><td>Billed less than owed</td><td>No complaint</td><td class="s ok">✓ OK</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
+    <main class="wrap" id="top">
+      <section class="page-head">
+        <div>
+          <h1>Supplier invoice check</h1>
+          <p class="lead">Compare your order with the supplier's delivery note and invoice before you pay.</p>
         </div>
-
-        <div class="strip" id="app">
-          <span class="strip-label">Load a demo</span>
+        <div class="samples">
+          <span class="samples-label">Try a sample</span>
           <div class="demos" id="demos"></div>
         </div>
+      </section>
 
-        <div class="grid three">
-          <section class="panel owner" aria-labelledby="pc">
-            <header class="ph"><span class="pl">C</span><h2 id="pc">Your order</h2><span class="pn who owner">from you</span></header>
-            <label class="pb doc">
-              <span class="hint">The WhatsApp message or phone note you sent. It holds the price you agreed.</span>
+      <section class="block" aria-labelledby="docs-title">
+        <div class="block-head">
+          <h2 id="docs-title"><span class="step">1</span>Documents</h2>
+          <p class="muted">Paste the text, or add a photo of the delivery note.</p>
+        </div>
+        <div class="docs">
+          <article class="card doc">
+            <header class="card-head">
+              <h3>Your order</h3>
+              <span class="pill you">You</span>
+            </header>
+            <label class="doc-body">
+              <span class="hint">WhatsApp message or phone note. It holds the agreed price.</span>
               <textarea id="orderText" rows="9"></textarea>
             </label>
-          </section>
+          </article>
 
-          <section class="panel supplier" aria-labelledby="pd">
-            <header class="ph"><span class="pl">D</span><h2 id="pd">Delivery note</h2><span class="pn who supplier">from your supplier</span></header>
-            <div class="pb doc">
-              <label class="hint" for="deliveryText">It came with the goods. Paste the text or add a photo.</label>
+          <article class="card doc">
+            <header class="card-head">
+              <h3>Delivery note</h3>
+              <span class="pill supplier">Supplier</span>
+            </header>
+            <div class="doc-body">
+              <label class="hint" for="deliveryText">Came with the goods.</label>
               <textarea id="deliveryText" rows="6"></textarea>
-              <label class="drop">
+              <label class="upload">
                 <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
-                <span class="drop-icon" aria-hidden="true">+</span>
+                <span class="upload-icon" aria-hidden="true">↑</span>
                 <span id="photoName">Add a photo of the delivery note</span>
               </label>
             </div>
-          </section>
+          </article>
 
-          <section class="panel supplier" aria-labelledby="pe">
-            <header class="ph"><span class="pl">E</span><h2 id="pe">Invoice</h2><span class="pn who supplier">from your supplier</span></header>
-            <label class="pb doc">
-              <span class="hint">It came later, by email or post.</span>
+          <article class="card doc">
+            <header class="card-head">
+              <h3>Invoice</h3>
+              <span class="pill supplier">Supplier</span>
+            </header>
+            <label class="doc-body">
+              <span class="hint">Came later, by email or post.</span>
               <textarea id="invoiceText" rows="9"></textarea>
             </label>
-          </section>
+          </article>
         </div>
-
-        <div class="strip read">
-          <button id="read" type="button" class="btn">Read C, D and E with Claude</button>
-          <p id="aiNote" class="mono-note"></p>
+        <div class="action-row">
+          <button id="read" type="button" class="btn dark">Extract lines</button>
+          <p id="aiNote" class="muted small"></p>
         </div>
         <ul id="readNotes" class="read-notes"></ul>
+      </section>
 
-        <section class="panel" aria-labelledby="pf">
-          <header class="ph"><span class="pl">F</span><h2 id="pf">Confirm the lines</h2><span class="pn">correct anything read wrong; empty means the document does not say it</span></header>
-          <div class="pb flush">
-            <div class="scroll">
-              <table id="lines">
-                <colgroup>
-                  <col class="c-item" />
-                  <col span="3" class="c-owner" />
-                  <col span="2" class="c-supplier" />
-                  <col span="4" class="c-supplier" />
-                  <col class="c-x" />
-                </colgroup>
-                <thead>
-                  <tr class="groups">
-                    <th></th>
-                    <th colspan="3" class="g owner">C · Your order</th>
-                    <th colspan="2" class="g supplier">D · Delivery note</th>
-                    <th colspan="4" class="g supplier">E · Invoice</th>
-                    <th></th>
-                  </tr>
-                  <tr>
-                    <th>Item</th><th>Ordered</th><th>Unit</th><th>Agreed €</th>
-                    <th>Delivered</th><th>Unit</th><th>Billed</th><th>Unit</th><th>Billed €</th><th>VAT (0.07 = 7 %)</th><th></th>
-                  </tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <div class="under-table">
-              <button id="addLine" type="button" class="btn line">+ Add a line</button>
-              <div class="totals">
-                <p class="totals-label">From the invoice (E)</p>
-                <div class="totals-fields">
-                  <label>Supplier <input id="supplierName" type="text" class="wide" /></label>
-                  <label>Invoice no. <input id="invoiceNumber" type="text" /></label>
-                  <label>Net € <input id="net" type="number" step="0.01" min="0" /></label>
-                  <label>VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
-                  <label>Total € <input id="gross" type="number" step="0.01" min="0" /></label>
-                </div>
-              </div>
-              <button id="check" type="button" class="btn primary">Check the invoice</button>
-            </div>
+      <section class="block" aria-labelledby="lines-title">
+        <div class="block-head">
+          <h2 id="lines-title"><span class="step">2</span>Review extracted lines</h2>
+          <p class="muted">Correct anything read wrong. An empty field means the document does not say it.</p>
+        </div>
+        <div class="card">
+          <div class="scroll">
+            <table id="lines">
+              <colgroup>
+                <col />
+                <col span="3" class="c-you" />
+                <col span="2" />
+                <col span="4" />
+                <col />
+              </colgroup>
+              <thead>
+                <tr class="groups">
+                  <th></th>
+                  <th colspan="3" class="g"><span class="pill you">You</span> Your order</th>
+                  <th colspan="2" class="g"><span class="pill supplier">Supplier</span> Delivery note</th>
+                  <th colspan="4" class="g"><span class="pill supplier">Supplier</span> Invoice</th>
+                  <th></th>
+                </tr>
+                <tr>
+                  <th>Item</th><th class="num">Ordered</th><th>Unit</th><th class="num">Agreed €</th>
+                  <th class="num">Delivered</th><th>Unit</th><th class="num">Billed</th><th>Unit</th><th class="num">Billed €</th><th class="num">VAT rate</th><th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
           </div>
-        </section>
-
-        <section class="panel result" id="resultStep" aria-labelledby="pg" hidden>
-          <header class="ph"><span class="pl">G</span><h2 id="pg">Result</h2><span class="pn">worked out by the rules in B; the AI only read C, D and E</span></header>
-          <div class="pb">
-            <p id="verdict" class="verdict" aria-live="polite"></p>
-            <ul id="findings" class="findings"></ul>
-            <div class="letter">
-              <div class="letter-head">
-                <h3>Message to the supplier</h3>
-                <div class="letter-actions">
-                  <button id="writeAi" type="button" class="btn line">Write it with Claude (German)</button>
-                  <button id="copy" type="button" class="btn line">Copy</button>
-                </div>
-              </div>
-              <textarea id="complaint" rows="11" aria-label="Message to the supplier"></textarea>
-              <p class="mono-note">Nothing is sent from here. You read it and send it yourself.</p>
+          <div class="card-foot">
+            <button id="addLine" type="button" class="btn ghost small">+ Add line</button>
+            <div class="fields">
+              <label>Supplier <input id="supplierName" type="text" class="wide" /></label>
+              <label>Invoice no. <input id="invoiceNumber" type="text" /></label>
+              <label>Net € <input id="net" type="number" step="0.01" min="0" /></label>
+              <label>VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
+              <label>Total € <input id="gross" type="number" step="0.01" min="0" /></label>
             </div>
+            <button id="check" type="button" class="btn primary">Run check</button>
           </div>
-        </section>
+        </div>
+        <p class="muted small vat-note">VAT rate as a decimal: 0.07 for 7 %, 0.19 for 19 %.</p>
+      </section>
 
-        <footer class="foot">
-          <span>Nachgezählt · Sheet 1 of 1</span>
-          <span>The AI only reads. Fixed rules decide. Font: Inter (SIL Open Font License).</span>
-          <a href="https://github.com/rdpujari/innohack-helper">Source and checks on GitHub</a>
-        </footer>
+      <section class="block" id="resultStep" aria-labelledby="result-title" hidden>
+        <div class="block-head">
+          <h2 id="result-title"><span class="step">3</span>Findings</h2>
+          <p class="muted">Worked out by fixed, tested rules. The AI only read the documents.</p>
+        </div>
+        <div class="card result">
+          <p id="verdict" class="verdict" aria-live="polite"></p>
+          <ul id="findings" class="findings"></ul>
+        </div>
+        <div class="card letter">
+          <header class="card-head">
+            <h3>Dispute letter</h3>
+            <div class="letter-actions">
+              <button id="writeAi" type="button" class="btn ghost small">Draft with AI (German)</button>
+              <button id="copy" type="button" class="btn ghost small">Copy</button>
+            </div>
+          </header>
+          <textarea id="complaint" rows="11" aria-label="Dispute letter"></textarea>
+          <p class="muted small">Nothing is sent from here. You read it and send it yourself.</p>
+        </div>
+      </section>
+
+      <details class="card rules" id="rules">
+        <summary>How the check decides <span class="muted small">Each rule has a tested case in cases/cases.json</span></summary>
+        <table>
+          <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>More billed than delivered</td><td>Extra quantity × billed price</td><td><span class="pill bad">Overcharged</span></td></tr>
+            <tr><td>Price above the agreed one</td><td>Difference × quantity billed, up to what was delivered</td><td><span class="pill bad">Overcharged</span></td></tr>
+            <tr><td>Totals do not add up</td><td>Lines, VAT per rate, net + VAT; 1 cent per line allowed</td><td><span class="pill bad">Maths wrong</span></td></tr>
+            <tr><td>Units differ, or a unit is missing</td><td>Never converted, never guessed</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>No delivery note, or a number missing</td><td>Never guessed</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>More delivered than ordered</td><td>You may have accepted it</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>No agreed price in the order</td><td>Price checked by you; extra quantity still counted</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>Credit or deposit line (below 0)</td><td>Taken as billed</td><td><span class="pill ok">OK</span></td></tr>
+            <tr><td>Billed less than owed</td><td>No complaint</td><td><span class="pill ok">OK</span></td></tr>
+          </tbody>
+        </table>
+      </details>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span>The AI only reads. Fixed rules decide, and each rule has a tested case.</span>
+        <span>Font: Inter (SIL Open Font License)</span>
       </div>
-    </div>
+    </footer>
 
     <p id="error" class="error" role="alert" hidden></p>
     <script type="module" src="app.js"></script>

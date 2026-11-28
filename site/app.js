@@ -179,7 +179,7 @@ async function readWithClaude() {
   showError("");
   const button = byId("read");
   button.disabled = true;
-  button.textContent = "Claude is reading…";
+  button.textContent = "Extracting…";
   try {
     const file = byId("deliveryImage").files[0];
     const reading = await post("/api/read", {
@@ -195,7 +195,7 @@ async function readWithClaude() {
     showError(problem.message);
   } finally {
     button.disabled = !aiOnline;
-    button.textContent = "Read with Claude";
+    button.textContent = "Extract lines";
   }
 }
 
@@ -203,6 +203,7 @@ async function writeWithClaude() {
   showError("");
   const button = byId("writeAi");
   button.disabled = true;
+  button.textContent = "Drafting…";
   try {
     const input = {
       lines: readLines(),
@@ -218,6 +219,7 @@ async function writeWithClaude() {
     showError(problem.message);
   } finally {
     button.disabled = false;
+    button.textContent = "Draft with AI (German)";
   }
 }
 
@@ -232,8 +234,8 @@ async function detectAi() {
   }
   byId("read").disabled = !aiOnline;
   byId("aiNote").textContent = aiOnline
-    ? "Claude reads the documents on this laptop. You confirm the lines, then fixed rules do the check."
-    : "Reading with Claude runs on the owner's laptop (node server/parse.mjs). Here: load a demo or type the lines yourself.";
+    ? "Claude extracts the lines. You review them, then fixed rules run the check."
+    : "Extraction runs on the owner's laptop. Here, pick a sample invoice or type the lines yourself.";
 }
 
 for (const demo of DEMOS) {
