@@ -101,8 +101,8 @@ function markDocumentsChanged(changed) {
     byId("resultStep").hidden = true;
     for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
     note.textContent = aiOnline
-      ? "The documents changed. Click Extract lines to read them again, or correct the lines below."
-      : "The documents changed. The check uses the lines below: correct them there.";
+      ? "The documents changed. Run check reads them again first, or you can correct the lines below."
+      : "The documents changed. This public demo cannot read them: change the numbers in the lines below, or run Nachgezählt on your laptop to read documents.";
   }
 }
 
@@ -291,7 +291,14 @@ byId("deliveryImage").addEventListener("change", (e) => {
   const file = e.target.files[0];
   byId("photoName").textContent = file ? file.name : "Add a photo of the delivery note";
 });
-byId("check").addEventListener("click", runCheck);
+// Changed documents are read again before the check, so the answer always follows what the documents say now.
+byId("check").addEventListener("click", async () => {
+  if (documentsChanged && aiOnline) {
+    await readWithClaude();
+    if (documentsChanged) return;
+  }
+  runCheck();
+});
 byId("read").addEventListener("click", readWithClaude);
 byId("writeAi").addEventListener("click", writeWithClaude);
 byId("copy").addEventListener("click", () => navigator.clipboard.writeText(byId("complaint").value));
