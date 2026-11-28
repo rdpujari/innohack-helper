@@ -21,7 +21,7 @@ Who here has ever checked a supplier invoice line by line? [pause] Picture Anna.
 
 ## 0:27  3. The line nobody checks
 
-Big companies pay people to compare these three papers before any bill is paid. Anna is on her own, it takes an evening, so she just pays. [click] Twenty-five kilos billed, twenty delivered. [click] Six-forty a kilo, when six-ten was agreed.
+Big companies pay people to compare these three papers before any bill is paid. Anna is on her own. It takes her an evening, so she just pays. [click] Twenty-five kilos billed, twenty delivered. [click] Six-forty a kilo, when six-ten was agreed.
 
 ## 0:42  4. 38,00 €
 
