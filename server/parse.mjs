@@ -66,7 +66,7 @@ Units: do not convert between units (kg is never turned into crates). Write the 
 documents, in singular: "Stück" (also for Stk, stk, St., Stck), "kg", "g", "l", "Kiste" (also for Kisten), "Karton", "Bund".
 If a document writes no unit word next to a quantity, that unit is null. Never assume "Stück" or any other unit.
 An e-invoice in XML (XRechnung, UBL or ZUGFeRD/CII) writes units as UN/ECE codes: KGM is "kg", GRM is "g", LTR is "l",
-H87 and C62 are "Stück". Its price per unit is the net item price (divided by its base quantity, if one is given).
+H87 and C62 are "Stück". Write any other unit code exactly as given. Its price per unit is the net item price (divided by its base quantity, if one is given).
 A credit or deposit-return line on the invoice (Pfand, Leergut, Gutschrift) gets a negative billedQty. Only billedQty
 gets the minus: on that line orderedQty and deliveredQty stay positive, or null if the order or delivery note does not say them.
 invoice.net, invoice.vat, invoice.gross are the totals printed on the invoice.

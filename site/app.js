@@ -195,16 +195,25 @@ const UPLOADS = [
 ];
 const TEXT_BOX = { orderFile: "orderText", deliveryImage: "deliveryText", invoiceFile: "invoiceText" };
 const MAX_TEXT_FILE = 1024 * 1024;
+const PHOTO_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 
 async function useUpload(inputId) {
   const [, labelId, emptyText] = UPLOADS.find(([id]) => id === inputId);
   const input = byId(inputId);
   const file = input.files[0];
   if (!file) { byId(labelId).textContent = emptyText; return; }
-  if (inputId === "deliveryImage" && file.type.startsWith("image/")) { byId(labelId).textContent = `${file.name} (read instead of the text above)`; return; }
+  if (inputId === "deliveryImage" && PHOTO_TYPES.includes(file.type)) { byId(labelId).textContent = `${file.name} (read instead of the text above)`; return; }
   input.value = "";
-  if (!/.(txt|xml)$/i.test(file.name)) { byId(labelId).textContent = emptyText; showError(`${file.name}: only .txt and .xml files can be added as text.`); return; }
-  if (file.size > MAX_TEXT_FILE) { byId(labelId).textContent = emptyText; showError(`${file.name} is over 1 MB.`); return; }
+  // A rejected file changes no document: the out-of-date check runs again without it.
+  const reject = (message) => {
+    byId(labelId).textContent = emptyText;
+    showError(message);
+    markDocumentsChanged(documentsNow() !== linesFrom);
+  };
+  if (!/\.(txt|xml)$/i.test(file.name)) return reject(inputId === "deliveryImage"
+    ? `${file.name}: add a photo (.jpg, .png, .webp, .gif) or a .txt or .xml file.`
+    : `${file.name}: only .txt and .xml files can be added.`);
+  if (file.size > MAX_TEXT_FILE) return reject(`${file.name} is over 1 MB.`);
   const box = byId(TEXT_BOX[inputId]);
   box.value = await file.text();
   byId(labelId).textContent = `${file.name} added as text`;
