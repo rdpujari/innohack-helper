@@ -319,14 +319,14 @@ body.cursor { cursor: default; }
 <script>
 // Spoken script, about 250 words for 2:00. "at" is the second each slide should start.
 const NOTES = [
-  "Quick question. Who here has ever checked a supplier invoice line by line? [pause] Most café owners don't either. They're busy running a café.",
-  "[click] Monday night, a café orders twenty kilos of butter on WhatsApp, at six-ten a kilo. [click] Thursday, the driver drops it off with a signed delivery note. [click] A week later, the invoice arrives.",
-  "Three papers, three places. Comparing them takes an evening, so the bill just gets paid. [click] Nobody sees this: twenty-five kilos billed, twenty delivered. [click] And six-forty a kilo, when six-ten was agreed.",
-  "That's thirty-eight euros too much, on one invoice. [click] Every week, from one supplier, that's almost two thousand euros a year.",
-  "So we built Nachgezählt. [click] It reads all three papers, checks them, and writes the complaint letter. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every German business has had to accept since 2025. About eight seconds later, you know what you were overbilled.",
+  "Who here has ever checked a supplier invoice line by line? [pause] Picture Anna. She runs a small café. She opens at seven, closes at six, and does the paperwork after that.",
+  "[click] Monday night she orders twenty kilos of butter on WhatsApp, at six-ten a kilo. [click] Thursday at six-forty, she signs the delivery note: twenty kilos. [click] A week later, the invoice comes.",
+  "Comparing three papers takes an evening Anna doesn't have, so she pays. [click] Twenty-five kilos billed, twenty delivered. [click] Six-forty a kilo, when six-ten was agreed.",
+  "Thirty-eight euros too much, on one invoice. [click] Every week, from one supplier, that's almost two thousand euros a year, out of Anna's pocket.",
+  "So we built Nachgezählt. [click] It reads all three papers, checks them, and writes the complaint letter. [click] Snap the delivery note, drop in the order and the invoice. From 2027, big suppliers must send invoices as e-invoices, and from 2028 all of them do. Nachgezählt already reads them. About eight seconds later, you know what you were overbilled.",
   "Why trust it with your money? The AI only reads the papers. It does no maths. [click] Fixed rules do every euro, to the cent, and twenty-six hand-checked test cases must pass before the site goes live. Kilos against crates? It won't guess. It flags the line for you.",
-  "Then it writes the letter to the supplier, in German, with the numbers. [click] The owner reads it and sends it.",
-  "Twenty kilos of butter: a hundred and twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses, and every one of them pays supplier invoices. Let me show you.",
+  "Then it writes Anna's letter to the supplier, in German, with the numbers. [click] She reads it and sends it before the café opens.",
+  "Twenty kilos of butter: a hundred and twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one of them has an Anna. Let me show you.",
 ];
 const LETTER = "An: Molkerei Musterhof\n\nSehr geehrte Damen und Herren,\n\nbeim Abgleich Ihrer Rechnung RE-2026-1187 ist uns aufgefallen:\n\n- Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.\n- Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.\n\nBitte senden Sie uns eine korrigierte Rechnung.\nVielen Dank.";
 
