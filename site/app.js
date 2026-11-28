@@ -92,7 +92,7 @@ function runCheck() {
   try {
     const input = {
       lines: readLines(),
-      invoice: { net: Number(byId("net").value), vat: Number(byId("vat").value), gross: Number(byId("gross").value) },
+      invoice: Object.fromEntries(["net", "vat", "gross"].map((k) => [k, byId(k).value.trim() === "" ? null : Number(byId(k).value)])),
     };
     const result = check(input);
     const found = findings(input);
@@ -101,11 +101,10 @@ function runCheck() {
     verdict.textContent =
       result.status === "overcharged" ? `${euro.format(result.overcharge)} too much on this invoice.`
       : result.status === "invoice maths wrong" ? "The invoice does not add up. Check the totals and VAT."
-      : result.status === "check by hand" ? `${result.linesToCheckByHand} line(s) cannot be compared. Check them by hand.`
+      : result.status === "check by hand" ? "Some of this invoice cannot be compared. Check the lines below by hand."
       : "This invoice matches the order and the delivery note.";
     const list = byId("findings");
     list.replaceChildren(...found.map((f) => Object.assign(document.createElement("li"), { textContent: f.text })));
-    if (!result.invoiceMathsOk) list.append(Object.assign(document.createElement("li"), { textContent: "The lines, VAT and total on the invoice do not add up." }));
     const complaintNeeded = result.status === "overcharged" || result.status === "invoice maths wrong";
     byId("complaint").value = complaintNeeded ? template(found) : "";
     byId("writeAi").hidden = !aiOnline || !complaintNeeded;
@@ -161,7 +160,10 @@ async function writeWithClaude() {
   const button = byId("writeAi");
   button.disabled = true;
   try {
-    const input = { lines: readLines() };
+    const input = {
+      lines: readLines(),
+      invoice: Object.fromEntries(["net", "vat", "gross"].map((k) => [k, byId(k).value.trim() === "" ? null : Number(byId(k).value)])),
+    };
     const { text } = await post("/api/complaint", {
       supplier: current.supplier,
       invoiceNumber: current.invoiceNumber,
