@@ -21,7 +21,7 @@ Three papers, three places. Putting them side by side takes an evening nobody ha
 
 ## 0:42  4. 38,00 €
 
-Thirty-eight euros too much. On one invoice. [click] Once a week, that's almost two thousand euros a year. For butter that never came.
+Thirty-eight euros too much, on one invoice. [click] If that happens every week, it's almost two thousand euros a year, from one supplier.
 
 ## 0:55  5. Three things, one tool
 
@@ -29,7 +29,7 @@ So we built three things. [click] A reader for all three papers. A checker that 
 
 ## 1:15  6. Why trust it
 
-Why trust it? The AI only reads. Fixed rules decide every euro, to the cent, and twenty-six test cases check them. [click] If it can't compare something, kilos against crates, it says check by hand. It never guesses.
+Why trust it? The AI only reads. Fixed rules decide every euro, to the cent, and twenty-six test cases check them. [click] If it can't compare something, kilos against crates, it says check by hand.
 
 ## 1:32  7. The letter
 
