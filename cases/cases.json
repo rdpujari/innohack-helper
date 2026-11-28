@@ -442,5 +442,109 @@
       "invoiceMathsOk": true
     },
     "confirmedBy": "Rohit (team): allow up to 1 cent VAT rounding per invoice line, decided 28 Nov 2026"
+  },
+  {
+    "name": "More delivered than ordered: 25 kg butter delivered and billed, 20 kg ordered",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "item": "Butter",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 25,
+          "billedQty": 25,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 152.5,
+        "vat": 10.68,
+        "gross": 163.18
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: the owner may have accepted the extra, so a person checks"
+  },
+  {
+    "name": "Deposit return: a negative crate line is taken as billed",
+    "input": {
+      "lines": [
+        {
+          "item": "Milch",
+          "orderUnit": "l",
+          "deliveryUnit": "l",
+          "invoiceUnit": "l",
+          "orderedQty": 20,
+          "agreedPrice": 1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Pfand Rückgabe",
+          "orderUnit": null,
+          "deliveryUnit": null,
+          "invoiceUnit": "Kiste",
+          "orderedQty": null,
+          "agreedPrice": null,
+          "deliveredQty": null,
+          "billedQty": -6,
+          "billedPrice": 1.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 11,
+        "vat": 0.77,
+        "gross": 11.77
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: credit lines lower the bill and are taken as billed"
+  },
+  {
+    "name": "Extra goods at a lower price: 11 kg at 0,90 € billed, 10 kg at 1,00 € owed, no overcharge",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "item": "Karotten",
+          "orderedQty": 10,
+          "agreedPrice": 1,
+          "deliveredQty": 10,
+          "billedQty": 11,
+          "billedPrice": 0.9,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 9.9,
+        "vat": 0.69,
+        "gross": 10.59
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: overcharge per line is billed minus owed, never below 0"
   }
 ]

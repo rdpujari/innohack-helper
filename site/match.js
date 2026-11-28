@@ -19,15 +19,17 @@ function tenThousandths(euros) {
 }
 
 // Quantity × unit price in whole cents. Thousandths × ten-thousandths of a euro: 100,000 make a cent.
+// Half a cent is rounded away from zero, so a credit line rounds like the same amount billed.
 function lineCents(qty, price) {
   const product = BigInt(Math.round(qty * 1000)) * tenThousandths(price);
-  return Number((product + 50000n) / 100000n);
+  const size = ((product < 0n ? -product : product) + 50000n) / 100000n;
+  return Number(product < 0n ? -size : size);
 }
 
-function needNumber(name, value) {
+function needNumber(name, value, { negativeAllowed = false } = {}) {
   if (isMissing(value)) return;
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
-    throw new Error(`"${name}" must be a number of 0 or more, got: ${value}`);
+  if (typeof value !== "number" || !Number.isFinite(value) || (value < 0 && !negativeAllowed)) {
+    throw new Error(`"${name}" must be a number${negativeAllowed ? "" : " of 0 or more"}, got: ${value}`);
   }
 }
 
@@ -38,9 +40,9 @@ function needNumber(name, value) {
 //   billedQty / billedPrice / vatRate: from the invoice (null if it could not be read)
 export function checkLine(line, index = 0) {
   const label = line.item || `line ${index + 1}`;
-  for (const key of ["billedQty", "billedPrice", "vatRate", "deliveredQty", "agreedPrice"]) {
-    needNumber(`${label}: ${key}`, line[key]);
-  }
+  // A credit or deposit-return line is billed with a minus (quantity or price); nothing else may be negative.
+  for (const key of ["billedQty", "billedPrice"]) needNumber(`${label}: ${key}`, line[key], { negativeAllowed: true });
+  for (const key of ["vatRate", "deliveredQty", "agreedPrice", "orderedQty"]) needNumber(`${label}: ${key}`, line[key]);
   const result = { billedNetCents: null, vatBasisPoints: null, quantityCents: 0, priceCents: 0, byHand: false, reason: null };
 
   // A number missing from the invoice: never guess, a person checks.
@@ -50,20 +52,34 @@ export function checkLine(line, index = 0) {
   result.billedNetCents = lineCents(line.billedQty, line.billedPrice);
   result.vatBasisPoints = Math.round(line.vatRate * 10000);
 
+  // A credit line lowers the bill. It counts in the totals and is taken as billed (team decision,
+  // case "Deposit return"). It is not checked against the order or the delivery note.
+  if (result.billedNetCents < 0 || line.billedQty < 0 || line.billedPrice < 0) return { ...result, credit: true };
+
   // Different units (kg against crates) or no delivery note: never guess, a person checks.
   const units = [line.orderUnit, line.deliveryUnit, line.invoiceUnit].filter(Boolean);
   if (new Set(units).size > 1) return { ...result, byHand: true, reason: "units" };
   if (isMissing(line.deliveredQty)) return { ...result, byHand: true, reason: "no delivery note" };
+  // More delivered than ordered: the owner may have accepted the extra at the door, so a person checks.
+  if (!isMissing(line.orderedQty) && line.deliveredQty > line.orderedQty) {
+    return { ...result, byHand: true, reason: "more than ordered" };
+  }
 
-  // The overcharge is what was billed minus what was owed, each amount rounded to the cent once.
-  // Owed: what was delivered (at most what was billed), at the agreed price (at most the billed price).
+  // The overcharge is what was billed minus what was owed, each amount rounded to the cent once,
+  // and never below 0: a bill under what is owed is no complaint (case "Extra goods at a lower price").
+  // Owed: what was delivered (at most what was billed), at the agreed price (the billed price if none).
   const owedQty = Math.min(line.billedQty, line.deliveredQty);
+  const owedCents = lineCents(owedQty, isMissing(line.agreedPrice) ? line.billedPrice : line.agreedPrice);
+  if (result.billedNetCents <= owedCents) return result;
   const atBilledPrice = lineCents(owedQty, line.billedPrice);
   // Billed more than was delivered: the extra quantity at the billed price.
   result.quantityCents = result.billedNetCents - atBilledPrice;
   // Billed a higher price than agreed: the difference on what was actually delivered.
-  if (!isMissing(line.agreedPrice) && tenThousandths(line.billedPrice) > tenThousandths(line.agreedPrice)) {
-    result.priceCents = atBilledPrice - lineCents(owedQty, line.agreedPrice);
+  result.priceCents = atBilledPrice - owedCents;
+  // A lower price on part of it is set against the extra quantity.
+  if (result.priceCents < 0) {
+    result.quantityCents += result.priceCents;
+    result.priceCents = 0;
   }
   return result;
 }
@@ -80,7 +96,8 @@ function invoiceMaths(checked, invoice) {
   const netCents = checked.reduce((sum, l) => sum + l.billedNetCents, 0);
   const byRate = new Map();
   for (const l of checked) byRate.set(l.vatBasisPoints, (byRate.get(l.vatBasisPoints) || 0) + l.billedNetCents);
-  const vatCents = [...byRate].reduce((sum, [bp, net]) => sum + Math.round((net * bp) / 10000), 0);
+  const vatOf = (net, bp) => Math.sign(net) * Math.round((Math.abs(net) * bp) / 10000);
+  const vatCents = [...byRate].reduce((sum, [bp, net]) => sum + vatOf(net, bp), 0);
   const stated = { net: cents(totals.net), vat: cents(totals.vat), gross: cents(totals.gross) };
   const ok =
     netCents === stated.net &&
@@ -137,6 +154,10 @@ export function findings(input) {
         missing: ["a number on the invoice could not be read", "eine Angabe auf der Rechnung fehlt oder ist unleserlich"],
         units: ["the units differ", "die Einheiten passen nicht zusammen"],
         "no delivery note": ["there is no delivery note", "es liegt kein Lieferschein vor"],
+        "more than ordered": [
+          `more was delivered (${line.deliveredQty} ${unit}) than ordered (${line.orderedQty} ${unit})`,
+          `laut Lieferschein mehr geliefert als bestellt`,
+        ],
       }[r.reason];
       out.push({ item, kind: "by hand", text: `${item}: ${why[0]}. Check this line by hand.`, textDe: `${item}: ${why[1]}. Bitte prüfen.` });
       return;

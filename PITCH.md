@@ -39,10 +39,10 @@ complaint letter is ready to send.
 
 ## How we know it works
 
-- 11 cases in `cases/cases.json`, each with the answer worked out by hand by the team (correct invoice,
+- 14 cases in `cases/cases.json`, each with the answer worked out by hand by the team (correct invoice,
   38,00 € overbilled butter, kg against crates, totals that do not add up, no delivery note, an unreadable
   number, 1 cent VAT rounding, prices with three and four decimals, half a cent rounding up, VAT rounded
-  on each of 10 lines). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
+  on each of 10 lines, more delivered than ordered, a deposit-return line, extra goods at a lower price). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
 - The AI never decides. It only fills the table; `site/match.js` decides, and the owner can correct every number.
 - If something cannot be compared (different units, no delivery note, a missing number), the answer is
   "check by hand", never a guess.
@@ -70,5 +70,7 @@ complaint letter is ready to send.
 - Reading with Claude runs through Claude Code on the owner's laptop today. A product would use the API,
   with a data processing agreement, because invoices hold personal and business data.
 - No named business has confirmed a case yet; all answers were worked out by the team.
-- It does not compare with the ordered quantity: goods delivered and billed beyond the order pass as correct.
-- Credit or deposit-return lines (negative amounts) are not handled yet; the check stops with a message.
+- More delivered than ordered goes to "check by hand"; the owner knows if they accepted the extra.
+- Credit and deposit-return lines are taken as billed: it does not check that the right number of crates
+  was credited. A whole credit note (negative totals) is not handled; the check stops with a message.
+- The same item billed on two lines is not merged: each line is compared with the delivery note on its own.

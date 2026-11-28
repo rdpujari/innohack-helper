@@ -25,7 +25,8 @@ function addRow(line = {}) {
     const input = document.createElement("input");
     input.dataset.key = key;
     input.type = kind === "num" ? "number" : "text";
-    if (kind === "num") { input.step = "any"; input.min = "0"; }
+    // Billed quantity or price may be negative on a credit or deposit-return line.
+    if (kind === "num") { input.step = "any"; if (key !== "billedQty" && key !== "billedPrice") input.min = "0"; }
     input.value = line[key] ?? "";
     input.setAttribute("aria-label", key);
     td.append(input);
