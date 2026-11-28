@@ -10,6 +10,7 @@ const FIELDS = [
 ];
 let current = { supplier: "", invoiceNumber: "" };
 let aiOnline = false;
+let aiLetter = false;
 
 function showError(message) {
   const el = byId("error");
@@ -107,7 +108,7 @@ function runCheck() {
     list.replaceChildren(...found.map((f) => Object.assign(document.createElement("li"), { textContent: f.text })));
     const complaintNeeded = result.status === "overcharged" || result.status === "invoice maths wrong";
     byId("complaint").value = complaintNeeded ? template(found) : "";
-    byId("writeAi").hidden = !aiOnline || !complaintNeeded;
+    byId("writeAi").hidden = !aiLetter || !complaintNeeded;
     byId("resultStep").hidden = false;
     byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (problem) {
@@ -144,7 +145,7 @@ async function readWithClaude() {
       deliveryImage: file ? await fileAsDataUrl(file) : null,
       invoiceText: byId("invoiceText").value,
     });
-    current = { supplier: reading.supplier || "", invoiceNumber: reading.invoiceNumber || "" };
+    current = { supplier: reading.supplier || current.supplier, invoiceNumber: reading.invoiceNumber || current.invoiceNumber };
     setLines(reading.lines, reading.invoice);
     byId("readNotes").replaceChildren(...reading.notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
   } catch (problem) {
@@ -181,7 +182,9 @@ async function writeWithClaude() {
 async function detectAi() {
   try {
     const res = await fetch("/api/status");
-    aiOnline = res.ok && (await res.json()).ai === true;
+    const status = res.ok ? await res.json() : {};
+    aiOnline = status.ai === true;
+    aiLetter = status.letter === true;
   } catch {
     aiOnline = false;
   }
