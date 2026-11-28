@@ -5,7 +5,9 @@ Check a supplier invoice before you pay it.
 A café orders by WhatsApp, the goods arrive with a paper delivery note, and the invoice comes a week later.
 Nachgezählt puts the three side by side. Claude reads the documents into lines, you confirm the lines, and a
 small set of fixed, tested rules says how much was billed too much and why. It then drafts a German letter
-to the supplier, which you send yourself.
+to the supplier (from a fixed template, or written by Claude when an API key is set), which you send yourself.
+
+![The product page](docs/home.jpg)
 
 ![The check: lines from the order, the delivery note and the invoice, and the result](docs/check.jpg)
 
@@ -27,7 +29,8 @@ Open http://localhost:8787/app.html. Upload the three files from one folder in `
 **Extract lines**, then **Run check**.
 
 Claude reads through `ANTHROPIC_API_KEY` if it is set (in the environment or in a `.env` file), and otherwise
-through the [Claude Code](https://claude.com/claude-code) app you are logged in to.
+through the [Claude Code](https://claude.com/claude-code) app you are logged in to. If Claude Code is not found
+on its usual path, set `CLAUDE_BIN` to the `claude` program.
 
 To try only the rules, without Claude: open https://rdpujari.github.io/innohack-helper/app.html, load a sample,
 change numbers in the table and click **Run check**. That page is static, so **Extract lines** is off there.
@@ -44,10 +47,10 @@ change numbers in the table and click **Run check**. That page is static, so **E
 For each line, the rules compare three numbers:
 
 - **billed** = invoice quantity × invoice price
-- **owed** = delivered quantity (delivery note) × agreed price (order)
+- **owed** = delivered quantity (delivery note, at most the billed quantity) × agreed price (order)
 - **too much** = billed − owed, split into a quantity part and a price part
 
-Example, the dairy sample: 25 kg butter billed at 6,40 €, 20 kg delivered, 6,10 € agreed.
+Example, the "Dairy delivery" sample on the page: 25 kg butter billed at 6,40 €, 20 kg delivered, 6,10 € agreed.
 5 kg × 6,40 € = 32,00 € for butter that never arrived, plus 20 kg × 0,30 € = 6,00 € above the agreed price.
 Together that is 38,00 € too much.
 
