@@ -105,5 +105,5 @@ More in `PITCH.md`.
 
 ## Credits
 
-Built by Team Parkour at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
+Built by Team Parkour (Prem, Kushal, Jibin and Rohit) at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
 `docs/STARTER_KIT.md`). Fonts: Inter, JetBrains Mono, Newsreader, Unbounded and Anton (SIL Open Font License). MIT licence, see `LICENSE`.
