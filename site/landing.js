@@ -7,7 +7,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (!reduce && "IntersectionObserver" in window) {
   if (desk && sheet) {
-    desk.closest(".hero").addEventListener("pointermove", (e) => {
+    desk.closest(".hero")?.addEventListener("pointermove", (e) => {
       sheet.style.setProperty("--mx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
       sheet.style.setProperty("--my", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
     });

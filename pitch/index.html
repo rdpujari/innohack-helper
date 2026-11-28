@@ -133,9 +133,13 @@ body.cursor { cursor: default; }
 #s6 .lines { margin-top: 50px; font: 400 32px/1.55 Inter; color: #4a453c; }
 #s6 .lines b { color: #15130f; }
 #s6 .tiles { position: absolute; right: 120px; top: 170px; width: 760px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; perspective: 1200px; }
+#s6 .legend { position: absolute; right: 120px; top: 700px; width: 760px; font: 500 18px Inter; color: #6b655a; }
+#s6 .legend b { font: 700 18px Mono; color: #1f8a4c; }
 #s6 .t { height: 104px; border-radius: 10px; background: #fff; box-shadow: 0 14px 24px rgba(40,30,10,.14); display: grid; place-items: center;
   font: 700 26px Mono; color: #1f8a4c; opacity: 0; transform: rotateX(70deg) translateY(-40px); transition: opacity .5s, transform .7s cubic-bezier(.2,.9,.3,1.2); }
 #s6 .t.hand { color: #b26b00; background: #fff6e2; }
+#s6 .t.over { color: #c8321f; background: #fdecea; }
+#s6 .t.maths { color: #7a3fb0; background: #f2eafb; }
 #s6.s0 .t, #s6.s1 .t { opacity: 1; transform: none; }
 
 /* 7. the letter */
@@ -180,8 +184,8 @@ body.cursor { cursor: default; }
   <section class="slide" id="s1" data-steps="0" data-at="0">
     <div class="copy">
       <div class="brand"><b>Nachgezählt</b> · #INNOHACK 2026</div>
-      <div class="hook">Every week,<br />cafés pay for<br />butter that<br /><em>never came.</em></div>
-      <div class="sub">Nobody notices. The invoice looks fine.</div>
+      <div class="hook">What if your<br />café pays for<br />butter that<br /><em>never came?</em></div>
+      <div class="sub">Would anyone notice? The invoice looks fine.</div>
     </div>
     <div class="roll"><div class="slipr">
       <div class="t">RECHNUNG</div>
@@ -252,9 +256,10 @@ body.cursor { cursor: default; }
     <div class="copy">
       <div class="kicker">Why you can trust it</div>
       <div class="big" style="margin-top:20px">The AI reads.<br /><em>Rules decide.</em></div>
-      <div class="lines fade" data-show="1">Claude only turns the papers into lines.<br /><b>26 tested rules</b> work out every euro, to the cent.<br />Can't compare kilos to crates? It says <b>check by hand</b>.<br />It never guesses.</div>
+      <div class="lines fade" data-show="1">Claude only turns the papers into lines.<br /><b>Fixed rules</b> work out every euro, to the cent.<br /><b>26 test cases</b> check them, each answer worked out by hand.<br />Can't compare kilos to crates? It says <b>check by hand</b>.<br />It never guesses.</div>
     </div>
     <div class="tiles" id="tiles"></div>
+    <div class="legend fade" data-show="1">One tile per test case: <b>✓</b> correct · <b style="color:#c8321f">€</b> billed too much · <b style="color:#b26b00">?</b> check by hand · <b style="color:#7a3fb0">Σ</b> totals wrong</div>
   </section>
 
   <!-- 7 -->
@@ -289,22 +294,22 @@ body.cursor { cursor: default; }
 <div id="notes"><div class="meta" id="notesMeta"></div><div id="notesText"></div></div>
 
 <script>
-// Spoken script, about 270 words for 2:00. "at" is the second each slide should start.
+// Spoken script, about 250 words for 2:00. "at" is the second each slide should start.
 const NOTES = [
-  "Quick question. Who here has ever checked a supplier invoice line by line? ... Exactly. Neither has the café owner.",
+  "Quick question. Who here has ever checked a supplier invoice line by line? ... Exactly. Most café owners don't have time either.",
   "A café orders on WhatsApp: twenty kilos of butter at six-ten, as agreed. [click] Thursday morning the driver drops the goods and a paper slip. [click] A week later, the invoice arrives by email.",
   "Three papers, three places. Putting them side by side takes an evening nobody has. [click] So nobody sees this: twenty-five kilos billed, twenty delivered. [click] And six-forty a kilo instead of six-ten.",
   "Thirty-eight euros too much. On one invoice. [click] Once a week, that's almost two thousand euros a year. For butter that never came.",
   "So we built three things. [click] A reader for all three papers. A checker that knows the rules. A letter writer. Three things? No. One tool: Nachgezählt. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every business must accept since 2025. Read in about eight seconds.",
-  "Why trust it? The AI only reads. Twenty-six tested rules decide every euro, to the cent. [click] If it can't compare something, kilos against crates, it says check by hand. It never guesses.",
+  "Why trust it? The AI only reads. Fixed rules decide every euro, to the cent, and twenty-six test cases check them. [click] If it can't compare something, kilos against crates, it says check by hand. It never guesses.",
   "Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it.",
-  "Butter, twenty kilos: a hundred twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one gets this invoice. Let me show you live.",
+  "Butter, twenty kilos: a hundred twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one pays supplier invoices. Let me show you live.",
 ];
 const LETTER = "An: Molkerei Musterhof\n\nSehr geehrte Damen und Herren,\n\nbeim Abgleich Ihrer Rechnung RE-2026-1187 ist uns aufgefallen:\n\n- Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.\n- Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.\n\nBitte senden Sie uns eine korrigierte Rechnung.\nVielen Dank.";
 
 const stage = document.getElementById("stage");
 const slides = [...document.querySelectorAll(".slide")];
-let cur = 0, step = 0, started = null, typing = null;
+let cur = 0, step = 0, started = null, typing = null, lastSlide = -1;
 
 function fit() {
   const k = Math.min(innerWidth / 1920, innerHeight / 1080);
@@ -314,18 +319,21 @@ addEventListener("resize", fit); fit();
 
 // 26 case tiles; one case per rule, the by-hand ones in amber
 const tiles = document.getElementById("tiles");
-for (let i = 0; i < 26; i++) {
+// one tile per case in cases/cases.json: ok, overcharged, check by hand, invoice maths wrong
+const OUTCOMES = "ok over hand maths hand hand ok over over ok ok hand ok ok hand hand hand over over hand maths maths over over over maths".split(" ");
+for (let i = 0; i < OUTCOMES.length; i++) {
   const t = document.createElement("div");
-  t.className = "t" + ([3, 11, 17, 22].includes(i) ? " hand" : "");
-  t.textContent = [3, 11, 17, 22].includes(i) ? "?" : "✓";
+  t.className = "t " + OUTCOMES[i];
+  t.textContent = { ok: "✓", over: "€", hand: "?", maths: "Σ" }[OUTCOMES[i]];
   t.style.transitionDelay = (i * 45) + "ms";
   tiles.append(t);
 }
 
-let shown = 0;
+let shown = 0, countRun = 0;
 function countTo(target) {
-  const el = document.getElementById("euro"), from = shown, t0 = performance.now();
+  const el = document.getElementById("euro"), from = shown, t0 = performance.now(), run = ++countRun;
   const tick = (t) => {
+    if (run !== countRun) return;
     const p = Math.min(1, (t - t0) / 1400), v = from + (target - from) * (1 - Math.pow(1 - p, 3));
     el.textContent = v.toFixed(2).replace(".", ",") + " €";
     if (p < 1) requestAnimationFrame(tick); else shown = target;
@@ -354,11 +362,11 @@ function render() {
   s.querySelectorAll("[data-in]").forEach((el) => el.classList.toggle("in", step >= +el.dataset.in));
   const counter = document.getElementById("counter");
   counter.classList.toggle("hidden", cur < 2);
-  const euro = cur === 2 && step >= 1 ? 32 : cur === 2 && step >= 2 ? 38 : (+s.dataset.euro || 0);
-  const target = cur === 2 ? (step >= 2 ? 38 : step >= 1 ? 32 : 0) : euro;
+  const target = cur === 2 ? (step >= 2 ? 38 : step >= 1 ? 32 : 0) : (+s.dataset.euro || 0);
   counter.classList.toggle("hot", target > 0);
   if (target !== shown) countTo(target);
-  typeLetter(cur === 6);
+  if (cur !== lastSlide) typeLetter(cur === 6);
+  lastSlide = cur;
   document.getElementById("notesMeta").textContent = `Slide ${cur + 1}/${slides.length} · step ${step}/${s.dataset.steps} · start at ${fmt(+s.dataset.at)}`;
   document.getElementById("notesText").textContent = NOTES[cur];
 }
@@ -385,7 +393,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "n" || e.key === "N") document.getElementById("notes").classList.toggle("on");
   else if (e.key === "t" || e.key === "T") document.getElementById("timer").classList.toggle("on");
   else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  else if (e.key === "r" || e.key === "R") { cur = 0; step = 0; started = null; shown = 0; document.getElementById("euro").textContent = "0,00 €"; render(); }
+  else if (e.key === "r" || e.key === "R") { cur = 0; step = 0; started = null; shown = 0; countRun++; lastSlide = -1; document.getElementById("euro").textContent = "0,00 €"; render(); }
   else if (e.key === "Home") { cur = 0; step = 0; render(); }
 });
 addEventListener("click", () => go(1));
@@ -393,7 +401,7 @@ addEventListener("mousemove", () => { document.body.classList.add("cursor"); cle
 
 // #3 opens slide 3, #3.1 opens slide 3 at step 1 (for checking a single slide)
 const m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
-if (m) { cur = Math.min(slides.length - 1, +m[1] - 1); step = +(m[2] || 0); }
+if (m) { cur = Math.max(0, Math.min(slides.length - 1, +m[1] - 1)); step = Math.min(+slides[cur].dataset.steps, +(m[2] || 0)); }
 render();
 </script>
 </body>
