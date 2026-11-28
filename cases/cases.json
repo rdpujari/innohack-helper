@@ -546,5 +546,35 @@
       "invoiceMathsOk": true
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper; rule: overcharge per line is billed minus owed, never below 0"
+  },
+  {
+    "name": "Minus on both quantity and price: not a credit, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": -5,
+          "billedPrice": -6.1,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 30.5,
+        "vat": 2.14,
+        "gross": 32.64
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: only a line whose amount is below 0 is a credit"
   }
 ]

@@ -59,8 +59,11 @@ const READ_INSTRUCTIONS = `You read three documents from a small food business a
 
 Make one line per item. Put the same item from all three documents on the same line, even if the names differ slightly ("Butter 82%" and "Süßrahmbutter").
 Copy only what is written. If a document does not say a value, use null. Never estimate, never fill in from another document.
+Exception: if a delivery note is given and an item on the invoice is not on it, deliveredQty is 0 (not delivered). Say so in notes.
+If there is no delivery note at all, deliveredQty is null on every line.
 Prices are per unit, in euros, without VAT. vatRate is a decimal (7% is 0.07) and comes only from the invoice.
-Units: copy them as written ("kg", "Stück", "Kiste"). Do not convert units.
+Units: do not convert between units (kg is never turned into crates). Write the same unit the same way on all three
+documents, in singular: "Stück" (also for Stk, stk, St., Stck), "kg", "g", "l", "Kiste" (also for Kisten), "Karton", "Bund".
 A credit or deposit-return line on the invoice (Pfand, Leergut, Gutschrift) gets a negative billedQty.
 invoice.net, invoice.vat, invoice.gross are the totals printed on the invoice.
 In notes, list anything you could not read or were unsure about, in plain short sentences.

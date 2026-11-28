@@ -54,7 +54,11 @@ export function checkLine(line, index = 0) {
 
   // A credit line lowers the bill. It counts in the totals and is taken as billed (team decision,
   // case "Deposit return"). It is not checked against the order or the delivery note.
-  if (result.billedNetCents < 0 || line.billedQty < 0 || line.billedPrice < 0) return { ...result, credit: true };
+  // Only a line whose amount is below 0 is a credit. A minus that does not make the amount negative
+  // (minus on both quantity and price) is never guessed at: a person checks (case "Minus on both").
+  if (line.billedQty < 0 || line.billedPrice < 0) {
+    return result.billedNetCents < 0 ? { ...result, credit: true } : { ...result, byHand: true, reason: "signs" };
+  }
 
   // Different units (kg against crates) or no delivery note: never guess, a person checks.
   const units = [line.orderUnit, line.deliveryUnit, line.invoiceUnit].filter(Boolean);
@@ -154,6 +158,7 @@ export function findings(input) {
         missing: ["a number on the invoice could not be read", "eine Angabe auf der Rechnung fehlt oder ist unleserlich"],
         units: ["the units differ", "die Einheiten passen nicht zusammen"],
         "no delivery note": ["there is no delivery note", "es liegt kein Lieferschein vor"],
+        signs: ["a minus sign on this line does not make sense", "das Vorzeichen dieser Position ist unklar"],
         "more than ordered": [
           `more was delivered (${line.deliveredQty} ${unit}) than ordered (${line.orderedQty} ${unit})`,
           `laut Lieferschein mehr geliefert als bestellt`,
