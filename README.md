@@ -1,3 +1,20 @@
+# Nachgezählt: check supplier invoices before you pay
+
+A small café orders by WhatsApp or phone, gets a paper delivery note, and a week later an invoice.
+Nachgezählt puts the three side by side: Claude reads them into lines, the owner confirms the lines,
+and fixed, tested rules say how much too much was billed and why. A letter to the supplier is drafted;
+the owner sends it.
+
+- Live (rules and demo deliveries): https://rdpujari.github.io/innohack-helper/
+- With Claude reading, on the owner's laptop: `npm install`, then `node server/parse.mjs`, then open http://localhost:8787.
+  It uses `ANTHROPIC_API_KEY` from `.env` if there is one, otherwise the Claude Code app you are logged in to.
+- Rules: `site/match.js`. Cases: `cases/cases.json`. Run the checks: `node checks/all.mjs`.
+- Pitch notes, including what it does not do yet: `PITCH.md`.
+
+Built on the anti-slop starter kit. Its guide follows.
+
+---
+
 # Anti-slop starter kit
 
 AI makes it easy to build something that looks finished and is wrong. This kit is a tiny
