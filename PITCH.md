@@ -64,7 +64,7 @@ complaint letter is ready to send.
 - No connection to WhatsApp or the mailbox. The owner pastes or uploads. Official WhatsApp access needs the
   WhatsApp Business API; an email connector needs the owner's login.
 - It does not follow up with the supplier. It drafts the letter; the owner sends it.
-- It does not read e-invoice XML (XRechnung, ZUGFeRD) directly yet; the owner pastes the invoice text.
+- It reads e-invoice XML (XRechnung, UBL, ZUGFeRD XML) as text, but not a ZUGFeRD PDF; the owner uploads the XML or pastes the invoice text.
 - It checks that the VAT adds up, not which VAT rate is correct.
 - Different units (kg against crates) are not converted. They go to "check by hand".
 - Reading with Claude runs through Claude Code on the owner's laptop today. A product would use the API,

@@ -1,161 +1,104 @@
-# Nachgezählt: check supplier invoices before you pay
+# Nachgezählt
 
-A small café orders by WhatsApp or phone, gets a paper delivery note, and a week later an invoice.
-Nachgezählt puts the three side by side: Claude reads them into lines, the owner confirms the lines,
-and fixed, tested rules say how much too much was billed and why. A letter to the supplier is drafted;
-the owner sends it.
+Check a supplier invoice before you pay it.
 
-- Live (rules and demo deliveries): https://rdpujari.github.io/innohack-helper/
-- With Claude reading, on the owner's laptop: `npm install`, then `node server/parse.mjs`, then open http://localhost:8787.
-  It uses `ANTHROPIC_API_KEY` from `.env` if there is one, otherwise the Claude Code app you are logged in to.
-- Rules: `site/match.js`. Cases: `cases/cases.json`. Run the checks: `node checks/all.mjs`.
-- Pitch notes, including what it does not do yet: `PITCH.md`.
+A café orders by WhatsApp, the goods arrive with a paper delivery note, and the invoice comes a week later.
+Nachgezählt puts the three side by side. Claude reads the documents into lines, you confirm the lines, and a
+small set of fixed, tested rules says how much was billed too much and why. It then drafts a German letter
+to the supplier, which you send yourself.
 
-Built on the anti-slop starter kit. Its guide follows.
+![The check: lines from the order, the delivery note and the invoice, and the result](docs/check.jpg)
 
----
+The AI only reads. It never decides an amount. Every euro on the screen comes from `site/match.js`, and every
+rule in it has a test case with an answer worked out by hand.
 
-# Anti-slop starter kit
+## Quick start
 
-AI makes it easy to build something that looks finished and is wrong. This kit is a tiny
-business helper that cannot go live while it is wrong: every change runs the checks, and
-only a change that passes them is deployed.
+You need [Node.js](https://nodejs.org) 22 or newer.
 
-You need a GitHub account. You do not need to install anything for steps 1 to 5.
+```
+git clone https://github.com/rdpujari/innohack-helper.git
+cd innohack-helper
+npm install
+npm start
+```
 
-## What is in the box
+Open http://localhost:8787/app.html. Upload the three files from one folder in `samples/`, click
+**Extract lines**, then **Run check**.
 
-| Part | Where | What it does |
-| --- | --- | --- |
-| The helper | `site/` | A quote calculator for a painting business. `site/quote.js` holds the rules. |
-| The real cases | `cases/cases.json` | Jobs with the answer the owner confirmed. |
-| The checks | `checks/` | Run every case, scan the site for filler and leftovers, catch a changed answer, and test themselves. |
-| The pipeline | `.github/workflows/pipeline.yml` | Runs the checks on every change. Deploys only when they pass. |
-| The hook | `.claude/settings.json` | Makes Claude Code run the checks after every edit and before it says "done". |
-| The rules | `CLAUDE.md` | What Claude must and must not do in this project. |
+Claude reads through `ANTHROPIC_API_KEY` if it is set (in the environment or in a `.env` file), and otherwise
+through the [Claude Code](https://claude.com/claude-code) app you are logged in to.
 
-## Step 1: make it yours (2 minutes)
+To try only the rules, without Claude: open https://rdpujari.github.io/innohack-helper/app.html, load a sample,
+change numbers in the table and click **Run check**. That page is static, so **Extract lines** is off there.
 
-1. Click **Use this template**, then **Create a new repository**.
-2. Give it a name, keep it **Public**, click **Create repository**.
+## How it works
 
-## Step 2: watch the pipeline (2 minutes)
+```
+ WhatsApp order    ──┐
+ delivery note     ──┼─► Claude reads ──► lines you confirm ──► site/match.js ──► amount + letter
+ (text or photo)     │   server/parse.mjs   (editable table)      fixed rules
+ invoice (text/XML)──┘
+```
 
-1. Open the **Actions** tab of your new repository.
-2. Open the run called **Pipeline**. The **Checks** job turns green.
-3. Click **Checks**, then **Run every check**, and read the output: 4 of 4 cases correct.
-4. **Go live** is grey for now. It is skipped until you switch the site on in step 3.
+For each line, the rules compare three numbers:
 
-If there is no run yet, click **Pipeline** on the left, then **Run workflow**.
+- **billed** = invoice quantity × invoice price
+- **owed** = delivered quantity (delivery note) × agreed price (order)
+- **too much** = billed − owed, split into a quantity part and a price part
 
-## Step 3: go live (3 minutes)
+Example, the dairy sample: 25 kg butter billed at 6,40 €, 20 kg delivered, 6,10 € agreed.
+5 kg × 6,40 € = 32,00 € for butter that never arrived, plus 20 kg × 0,30 € = 6,00 € above the agreed price.
+Together that is 38,00 € too much.
 
-1. Open **Settings**, then **Pages**.
-2. Under **Source**, choose **GitHub Actions**.
-3. Go back to **Actions**, open **Pipeline**, click **Run workflow**.
-4. **Go live** now runs. When it is green, open the link shown on that job. That is your live helper.
+A few rules decide what happens at the edges:
 
-## Step 4: break it on purpose (5 minutes)
+- Money is exact. Quantities are whole thousandths and prices whole ten-thousandths, and each amount is
+  rounded once, to the cent.
+- It never guesses. Kilograms against crates, a missing unit, or no delivery note give "check by hand", not a number.
+- Invoice totals are checked too: lines against net, VAT per rate, net + VAT against gross. VAT may differ by
+  1 cent per line, because suppliers round VAT on each line.
+- Deposit returns and credits are counted as billed.
 
-1. Open `site/quote.js` and click the pencil.
-2. Change `VAT_RATE = 0.19` to `VAT_RATE = 0.91`. Click **Commit changes**.
-3. Open **Actions**. **Checks** turns red, and nothing after it runs.
-4. Reload your live helper. It still shows the right totals: the wrong version never went live.
-5. Change it back to `0.19` and commit. Green again, and deployed.
+## Files
 
-## Step 5: a new rule starts as a case (6 minutes)
+```
+site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
+site/app.html|js     the tool: documents, the line table, the result and the letter
+site/index.html      the product page
+server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
+cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
+checks/              runs the cases, catches a changed answer, scans the site for filler, tests itself
+samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
+PITCH.md             the business case, how we know it works, and what it does not do yet
+```
 
-The owner tells you: "Jobs over 100 m² get 10% off the labour."
-
-1. Open `cases/cases.json`, click the pencil, and add this case before the final `]`.
-   Put a comma after the `}` of the case above it.
-
-   ```json
-   {
-     "name": "Big job: 10% off labour over 100 m²",
-     "input": { "areaM2": 120, "coats": 1, "distanceKm": 0 },
-     "expected": { "net": 1350.0, "vat": 256.5, "gross": 1606.5 },
-     "confirmedBy": "Owner, said in the interview"
-   }
-   ```
-
-2. Commit. The pipeline turns red: 4 of 5 correct. The helper does not know the rule yet.
-3. Now teach it. In `site/quote.js`, replace the line that starts with `const labourCents` with:
-
-   ```js
-   const fullLabourCents = Math.round(areaM2 * RATE_PER_M2_CENTS * coats);
-   const labourCents = areaM2 > 100 ? Math.round(fullLabourCents * 0.9) : fullLabourCents;
-   ```
-
-4. Commit. 5 of 5 correct, and the new rule is live.
-
-With Claude Code you skip step 3: you say "make the new case pass" and Claude writes it.
-The case is what keeps Claude honest.
-
-## Step 6: the hook, with Claude Code
-
-This step needs Claude Code and Node.js on your laptop.
-
-1. Clone your repository and open it in Claude Code.
-2. Ask for a change, for example: "Add a rule: weekend jobs cost 20% more."
-3. Watch what happens. After every edit the hook runs the checks. If Claude tries to finish
-   while a check is red, the hook sends it back to work with the failure in front of it.
-4. Claude will ask you for a confirmed case, because `CLAUDE.md` tells it not to invent one.
-
-Run the checks yourself at any time:
+## Tests
 
 ```
 node checks/all.mjs
 ```
 
-## Use it for your own business
+This runs the 26 cases, a check that no confirmed answer changed silently, a scan of the site for leftover
+filler, and a self-test of the checks themselves. A Claude Code hook (`.claude/settings.json`) runs the same
+checks after every edit. The pipeline (`.github/workflows/pipeline.yml`) publishes the site only when they pass.
 
-1. Replace the rules in `site/quote.js` and the page in `site/` with your own helper.
-2. Replace the cases in `cases/cases.json` with real cases from your business. Aim for five.
-   Each one needs an answer the business confirmed, and who confirmed it.
-3. The kit will not let the four painting cases vanish without a word. Say that you retired
-   them: replace the content of `cases/retired.json` with this.
+The `samples/` folder tests the whole path, Claude included. `samples/README.md` lists the expected result
+of each set. All six give that result from the text files, from the delivery-note photo and from the XML invoice.
 
-   ```json
-   [
-     { "name": "Standard job: living room, two coats, nearby", "agreedBy": "Our team: sample case, not our business" },
-     { "name": "Small job: the minimum order applies", "agreedBy": "Our team: sample case, not our business" },
-     { "name": "Far away: travel is charged beyond 10 km", "agreedBy": "Our team: sample case, not our business" },
-     { "name": "Exactly at the free travel limit: no travel charge", "agreedBy": "Our team: sample case, not our business" }
-   ]
-   ```
+## What it does not do yet
 
-4. Keep the checks, the hook and the pipeline. Add checks; do not remove them.
-5. Fill in `PITCH.md` as you go.
+- It does not connect to WhatsApp or email. You paste or upload the documents.
+- It does not read a ZUGFeRD PDF. Upload its XML, or paste the invoice text.
+- It checks that the VAT adds up, not which VAT rate is right.
+- It does not convert units. Kilograms against crates go to "check by hand".
+- Claude reads on your laptop. A hosted version would need a data processing agreement, because
+  invoices hold business data.
+- No restaurant has confirmed a case yet. The team worked out every answer by hand.
 
-## What the checks refuse
+More in `PITCH.md`.
 
-| Line in the output | What it means | What to do |
-| --- | --- | --- |
-| `WRONG` | A case gives a different answer from the one the business confirmed. | Fix the helper, not the case. |
-| `MOVED` | A confirmed answer changed with no new confirmation, or a case vanished. | Put it back, or say who confirmed the change. |
-| `SLOP` | Filler or an unfinished marker is on a page a customer sees. | Finish the text or remove it. |
-| `BROKEN` | A check was weakened or crashed. | Repair the check. A check that cannot fail proves nothing. |
+## Credits
 
-## When something goes wrong
-
-- **"cases/cases.json is not valid JSON"**: a comma is missing between two cases, or there is one
-  too many after the last one. The message gives the line.
-- **No run in the Actions tab**: click **Pipeline** on the left, then **Run workflow**.
-- **Go live stays grey**: the site is switched off. Do step 3. If **Pages** offers no
-  **GitHub Actions** source, the repository is private: make it public in **Settings**.
-- **Checks are red and you do not know why**: open the run, click **Checks**, then
-  **Run every check**. Every problem is one line that says what is wrong.
-- **The hook does nothing in Claude Code**: it needs Node.js. Run `node --version`. Then run
-  `node checks/all.mjs` yourself; the pipeline runs the same checks either way.
-
-## What this kit does not do
-
-- It does not call an AI model while the helper runs. If your helper does, keep the key off
-  the page and out of the repository.
-- The slop scan only finds known markers. It does not judge whether your text is good.
-- The cases only prove what they cover. A rule with no case is unchecked.
-
-## Licence
-
-MIT. See `LICENSE`. Copy it, change it, use it for your own projects.
+Built at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
+`docs/STARTER_KIT.md`). Font: Inter (SIL Open Font License). MIT licence, see `LICENSE`.
