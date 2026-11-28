@@ -58,7 +58,7 @@ function addRow(line = {}) {
   remove.className = "quiet small";
   remove.textContent = "×";
   remove.setAttribute("aria-label", "Remove line");
-  remove.addEventListener("click", () => tr.remove());
+  remove.addEventListener("click", () => { tr.remove(); byId("resultStep").hidden = true; });
   td.append(remove);
   tr.append(td);
   byId("lines").tBodies[0].append(tr);

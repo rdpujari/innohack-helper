@@ -62,11 +62,12 @@ export function checkLine(line, index = 0) {
 
   // Different units (kg against crates) or no delivery note: never guess, a person checks.
   // A quantity with a blank unit is never compared either (case "Unit left blank on the invoice").
+  // A quantity of 0 needs no unit: nothing was delivered (case "Item billed but not on the delivery note").
   const withQty = [
     [line.orderedQty, line.orderUnit],
     [line.deliveredQty, line.deliveryUnit],
     [line.billedQty, line.invoiceUnit],
-  ].filter(([qty]) => !isMissing(qty));
+  ].filter(([qty]) => !isMissing(qty) && qty !== 0);
   if (withQty.some(([, unit]) => typeof unit !== "string" || unit.trim() === "")) {
     return { ...result, byHand: true, reason: "unit missing" };
   }
@@ -94,7 +95,7 @@ export function checkLine(line, index = 0) {
   result.quantityCents = result.billedNetCents - atBilledPrice;
   // Billed a higher price than agreed: the difference on what was actually delivered.
   result.priceCents = atBilledPrice - owedCents;
-  // A lower price on part of it is set against the extra quantity.
+  // A lower price on part of it is set against the extra quantity (case "Extra quantity at a lower price").
   if (result.priceCents < 0) {
     result.quantityCents += result.priceCents;
     result.priceCents = 0;

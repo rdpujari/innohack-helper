@@ -791,5 +791,112 @@
       "invoiceMathsOk": false
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Item billed but not on the delivery note: delivered 0 needs no unit, 24,00 EUR too much",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Quark",
+          "orderUnit": "kg",
+          "deliveryUnit": null,
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 2.4,
+          "deliveredQty": 0,
+          "billedQty": 10,
+          "billedPrice": 2.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 146,
+        "vat": 10.22,
+        "gross": 156.22
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 24,
+      "quantityOvercharge": 24,
+      "priceOvercharge": 0,
+      "linesToCheckByHand": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: a delivered quantity of 0 needs no unit"
+  },
+  {
+    "name": "Extra quantity at a lower price: the lower price is set against the extra, 0,80 EUR too much",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 1,
+          "deliveredQty": 10,
+          "billedQty": 12,
+          "billedPrice": 0.9,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 10.8,
+        "vat": 0.76,
+        "gross": 11.56
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 0.8,
+      "quantityOvercharge": 0.8,
+      "priceOvercharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Overcharged and totals wrong: status overcharged, the maths finding is still reported",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 25,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 170,
+        "vat": 11.9,
+        "gross": 181.9
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 38,
+      "invoiceMathsOk": false
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
   }
 ]

@@ -39,10 +39,10 @@ complaint letter is ready to send.
 
 ## How we know it works
 
-- 22 cases in `cases/cases.json`, each with the answer worked out by hand by the team (correct invoice,
+- 25 cases in `cases/cases.json`, each with the answer worked out by hand by the team (correct invoice,
   38,00 € overbilled butter, kg against crates, totals that do not add up, no delivery note, an unreadable
   number, 1 cent VAT rounding, prices with three and four decimals, half a cent rounding up, VAT rounded
-  on each of 10 lines, more delivered than ordered, a deposit-return line, extra goods at a lower price, a minus on both quantity and price, no agreed price in the order, a blank unit, totals that are missing or do not add up). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
+  on each of 10 lines, more delivered than ordered, a deposit-return line, extra goods at a lower price, a minus on both quantity and price, no agreed price in the order, a blank unit, an item billed but not delivered, extra quantity at a lower price, totals that are missing or do not add up). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
 - The AI never decides. It only fills the table; `site/match.js` decides, and the owner can correct every number.
 - If something cannot be compared (different units, no delivery note, a missing number), the answer is
   "check by hand", never a guess.
