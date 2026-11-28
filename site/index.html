@@ -8,20 +8,56 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="topbar">
+    <header class="hero">
       <div class="wrap topbar-inner">
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">N</span>Nachgezählt</a>
+        <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">N</span>Nachgezählt</a>
         <nav class="topnav" aria-label="Page">
           <a href="#rules">How it decides</a>
           <a href="https://github.com/rdpujari/innohack-helper">Source and tests</a>
         </nav>
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">For cafés and restaurants</p>
+          <h1>Check every supplier invoice before you pay it.</h1>
+          <p class="hero-lead">Nachgezählt compares the invoice with your order and the delivery note, line by line. It shows each euro billed too much and drafts the letter to the supplier.</p>
+          <div class="hero-actions">
+            <button id="heroTry" type="button" class="btn light">Try the dairy sample</button>
+            <a class="btn outline" href="#top">Check your own invoice</a>
+          </div>
+          <ul class="hero-proof">
+            <li><b>25</b> tested cases, each worked out by hand</li>
+            <li><b>Fixed rules</b> decide; the AI only reads</li>
+            <li><b>You</b> send the letter; nothing is sent for you</li>
+          </ul>
+        </div>
+        <figure class="preview" aria-label="Example result for the dairy sample">
+          <div class="preview-head">
+            <div>
+              <p class="preview-label">Invoice RE-2026-1187</p>
+              <p class="preview-title">Molkerei Musterhof</p>
+            </div>
+            <span class="pill bad">Overcharged</span>
+          </div>
+          <table class="preview-lines">
+            <tbody>
+              <tr class="flag"><td>Butter<small>Delivered 20 kg · agreed 6,10 €/kg</small></td><td>25 kg × 6,40 €</td><td>160,00 €</td></tr>
+              <tr><td>Vollmilch<small>Matches order and delivery note</small></td><td>30 l × 1,15 €</td><td>34,50 €</td></tr>
+              <tr><td>Speisequark<small>Matches order and delivery note</small></td><td>10 kg × 2,40 €</td><td>24,00 €</td></tr>
+            </tbody>
+          </table>
+          <div class="preview-foot">
+            <div><p class="preview-label">Billed too much</p><p class="preview-amount">38,00 €</p></div>
+            <p class="preview-note">32,00 € for 5 kg not delivered<br />6,00 € above the agreed price</p>
+          </div>
+        </figure>
       </div>
     </header>
 
     <main class="wrap" id="top">
       <section class="page-head">
         <div>
-          <h1>Supplier invoice check</h1>
+          <h2 class="app-title">Supplier invoice check</h2>
           <p class="lead">Compare your order with the supplier's delivery note and invoice before you pay.</p>
         </div>
         <div class="samples">

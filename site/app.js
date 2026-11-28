@@ -247,6 +247,12 @@ for (const demo of DEMOS) {
   byId("demos").append(b);
 }
 byId("addLine").addEventListener("click", () => addRow());
+// The hero button runs the dairy sample end to end and shows the findings.
+byId("heroTry").addEventListener("click", () => {
+  byId("demos").querySelector("button").click();
+  byId("check").click();
+  byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
   byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; });
