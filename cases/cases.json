@@ -576,5 +576,36 @@
       "linesToCheckByHand": 1
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper; rule: only a line whose amount is below 0 is a credit"
+  },
+  {
+    "name": "No agreed price in the order: the billed price cannot be checked, check by hand",
+    "input": {
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper; rule: without an agreed price a person checks the price, the quantity is still checked"
   }
 ]

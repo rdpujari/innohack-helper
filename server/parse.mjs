@@ -140,7 +140,7 @@ function runClaudeCode(content, dir) {
     child.stderr.on("data", (d) => (err += d));
     child.on("error", (e) => {
       clearTimeout(timer);
-      reject(new Error(`Claude Code could not start (${e.message}). Install it or set CLAUDE_BIN.`));
+      reject(new Error("Claude Code could not start. Install it or set CLAUDE_BIN."));
     });
     child.on("close", () => {
       clearTimeout(timer);
@@ -149,7 +149,9 @@ function runClaudeCode(content, dir) {
       });
       const result = events.find((e) => e && e.type === "result");
       if (!result || result.is_error || !result.structured_output) {
-        return reject(new Error(`Claude could not read the documents. ${(result && result.result) || err.slice(0, 200)}`.trim()));
+        // Claude's own message may help the owner; raw error output may hold local paths, so it stays here.
+        if (err) console.error(err.slice(0, 2000));
+        return reject(new Error(`Claude could not read the documents. ${(result && result.result) || "Try again."}`.trim()));
       }
       const parsed = Reading.safeParse(result.structured_output);
       if (!parsed.success) return reject(new Error("Claude's answer did not have the expected shape. Try again."));

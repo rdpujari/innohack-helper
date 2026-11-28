@@ -69,11 +69,17 @@ export function checkLine(line, index = 0) {
     return { ...result, byHand: true, reason: "more than ordered" };
   }
 
+  const owedQty = Math.min(line.billedQty, line.deliveredQty);
+  // No agreed price (or an item never ordered): nobody can say if the billed price is right, so a person
+  // checks it. What was billed beyond the delivery is still too much (case "No agreed price in the order").
+  if (isMissing(line.agreedPrice)) {
+    const quantityCents = result.billedNetCents - lineCents(owedQty, line.billedPrice);
+    return { ...result, quantityCents, byHand: true, reason: "no agreed price" };
+  }
   // The overcharge is what was billed minus what was owed, each amount rounded to the cent once,
   // and never below 0: a bill under what is owed is no complaint (case "Extra goods at a lower price").
-  // Owed: what was delivered (at most what was billed), at the agreed price (the billed price if none).
-  const owedQty = Math.min(line.billedQty, line.deliveredQty);
-  const owedCents = lineCents(owedQty, isMissing(line.agreedPrice) ? line.billedPrice : line.agreedPrice);
+  // Owed: what was delivered (at most what was billed), at the agreed price.
+  const owedCents = lineCents(owedQty, line.agreedPrice);
   if (result.billedNetCents <= owedCents) return result;
   const atBilledPrice = lineCents(owedQty, line.billedPrice);
   // Billed more than was delivered: the extra quantity at the billed price.
@@ -159,13 +165,13 @@ export function findings(input) {
         units: ["the units differ", "die Einheiten passen nicht zusammen"],
         "no delivery note": ["there is no delivery note", "es liegt kein Lieferschein vor"],
         signs: ["a minus sign on this line does not make sense", "das Vorzeichen dieser Position ist unklar"],
+        "no agreed price": ["there is no agreed price for it in the order", "für diese Position ist kein Preis vereinbart"],
         "more than ordered": [
           `more was delivered (${line.deliveredQty} ${unit}) than ordered (${line.orderedQty} ${unit})`,
           `laut Lieferschein mehr geliefert als bestellt`,
         ],
       }[r.reason];
       out.push({ item, kind: "by hand", text: `${item}: ${why[0]}. Check this line by hand.`, textDe: `${item}: ${why[1]}. Bitte prüfen.` });
-      return;
     }
     if (r.quantityCents > 0) {
       out.push({

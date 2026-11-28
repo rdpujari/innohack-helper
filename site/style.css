@@ -260,6 +260,8 @@ td button:hover { color: var(--bad); background: var(--bad-soft); }
   width: 130px; font: 600 1rem/1.2 var(--sans); color: var(--navy); padding: 9px 10px; border-radius: 9px;
   border: 1px solid #f1d2b8; background: #fff; font-variant-numeric: tabular-nums;
 }
+.totals-fields + .totals-fields { margin-top: 10px; }
+.totals input.wide { width: 272px; }
 .totals input:focus { outline: none; border-color: #f1b17f; box-shadow: 0 0 0 4px rgba(216, 105, 30, 0.12); }
 
 /* Result */

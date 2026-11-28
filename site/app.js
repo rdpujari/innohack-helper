@@ -8,7 +8,6 @@ const FIELDS = [
   ["deliveredQty", "num"], ["deliveryUnit", "text"], ["billedQty", "num"], ["invoiceUnit", "text"],
   ["billedPrice", "num"], ["vatRate", "num"],
 ];
-let current = { supplier: "", invoiceNumber: "" };
 let aiOnline = false;
 let aiLetter = false;
 
@@ -85,7 +84,7 @@ function readLines() {
 }
 
 function loadDemo(demo) {
-  current = { supplier: demo.supplier, invoiceNumber: demo.invoiceNumber };
+  setParty(demo.supplier, demo.invoiceNumber);
   byId("orderText").value = demo.orderText;
   byId("deliveryText").value = demo.deliveryText;
   byId("invoiceText").value = demo.invoiceText;
@@ -96,7 +95,18 @@ function loadDemo(demo) {
   showError("");
 }
 
+// Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
+function setParty(supplier, invoiceNumber) {
+  byId("supplierName").value = supplier || "";
+  byId("invoiceNumber").value = invoiceNumber || "";
+}
+
+function party() {
+  return { supplier: byId("supplierName").value.trim(), invoiceNumber: byId("invoiceNumber").value.trim() };
+}
+
 function template(found) {
+  const current = party();
   const who = current.supplier ? `Sehr geehrte Damen und Herren der ${current.supplier},` : "Sehr geehrte Damen und Herren,";
   const ref = current.invoiceNumber ? `Ihrer Rechnung ${current.invoiceNumber}` : "Ihrer letzten Rechnung";
   return [
@@ -139,6 +149,7 @@ function runCheck() {
     byId("resultStep").hidden = false;
     byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (problem) {
+    byId("resultStep").hidden = true;
     showError(problem.message);
   }
 }
@@ -172,7 +183,7 @@ async function readWithClaude() {
       deliveryImage: file ? await fileAsDataUrl(file) : null,
       invoiceText: byId("invoiceText").value,
     });
-    current = { supplier: reading.supplier || current.supplier, invoiceNumber: reading.invoiceNumber || current.invoiceNumber };
+    setParty(reading.supplier, reading.invoiceNumber);
     setLines(reading.lines, reading.invoice);
     byId("readNotes").replaceChildren(...reading.notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
   } catch (problem) {
@@ -193,8 +204,7 @@ async function writeWithClaude() {
       invoice: Object.fromEntries(["net", "vat", "gross"].map((k) => [k, byId(k).value.trim() === "" ? null : Number(byId(k).value)])),
     };
     const { text } = await post("/api/complaint", {
-      supplier: current.supplier,
-      invoiceNumber: current.invoiceNumber,
+      ...party(),
       findings: findings(input).filter((f) => f.kind !== "by hand").map((f) => f.textDe),
       language: "de",
     });
