@@ -74,6 +74,7 @@ server/parse.mjs     local server: Claude reads documents into lines (no tools, 
 cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
 checks/              runs the cases, catches a changed answer, scans the site for filler, tests itself
 samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
+pitch/               the 2-minute pitch deck (one HTML file) and its spoken script
 PITCH.md             the business case, how we know it works, and what it does not do yet
 ```
 
@@ -104,5 +105,5 @@ More in `PITCH.md`.
 
 ## Credits
 
-Built at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
-`docs/STARTER_KIT.md`). Font: Inter (SIL Open Font License). MIT licence, see `LICENSE`.
+Built by Team Parkour at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
+`docs/STARTER_KIT.md`). Fonts: Inter, JetBrains Mono, Newsreader, Unbounded and Anton (SIL Open Font License). MIT licence, see `LICENSE`.
