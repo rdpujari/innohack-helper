@@ -108,7 +108,11 @@ function markDocumentsChanged(changed) {
   }
 }
 
+// Counts loaded invoices (samples and new checks), so a late letter draft for an earlier invoice is dropped.
+let invoiceNo = 0;
+
 function loadDemo(demo) {
+  invoiceNo += 1;
   setParty(demo.supplier, demo.invoiceNumber);
   byId("orderText").value = demo.orderText;
   byId("deliveryText").value = demo.deliveryText;
@@ -121,16 +125,14 @@ function loadDemo(demo) {
   markDocumentsChanged(false);
 }
 
-// Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
 // A new check starts from empty documents, uploads, lines and result, without reloading the page.
 function clearAll() {
   loadDemo({ supplier: "", invoiceNumber: "", orderText: "", deliveryText: "", invoiceText: "", lines: [], invoice: null });
   addRow();
-  byId("resultStep").hidden = true;
-  linesFrom = documentsNow();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
 function setParty(supplier, invoiceNumber) {
   byId("supplierName").value = supplier || "";
   byId("invoiceNumber").value = invoiceNumber || "";
@@ -289,6 +291,7 @@ async function writeWithClaude() {
   const button = byId("writeAi");
   button.disabled = true;
   button.textContent = "Drafting…";
+  const draftFor = invoiceNo;
   try {
     const input = {
       lines: readLines(),
@@ -299,9 +302,9 @@ async function writeWithClaude() {
       findings: findings(input).filter((f) => f.kind !== "by hand").map((f) => f.textDe),
       language: "de",
     });
-    byId("complaint").value = text;
+    if (draftFor === invoiceNo) byId("complaint").value = text;
   } catch (problem) {
-    showError(problem.message);
+    if (draftFor === invoiceNo) showError(problem.message);
   } finally {
     button.disabled = false;
     button.textContent = "Draft with AI (German)";
