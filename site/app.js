@@ -1,4 +1,4 @@
-import { check, findings } from "./match.js";
+import { check, checkLine, findings } from "./match.js";
 import { DEMOS } from "./demo.js";
 
 const byId = (id) => document.getElementById(id);
@@ -18,6 +18,26 @@ function showError(message) {
   el.hidden = !message;
 }
 
+// Prices show at least 2 decimals (6,10 not 6,1) without cutting 0,285 € to 0,29 €.
+function money(value) {
+  if (typeof value !== "number") return value ?? "";
+  const decimals = (String(value).split(".")[1] || "").length;
+  return value.toFixed(Math.max(2, Math.min(decimals, 4)));
+}
+
+// After a check, mark the cells the rules found wrong. The marks come from checkLine, so the rules decide.
+function markCells(lines) {
+  const rows = [...byId("lines").tBodies[0].rows];
+  for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
+  lines.forEach((line, i) => {
+    const r = checkLine(line, i);
+    const cell = (key) => rows[i].querySelector(`input[data-key="${key}"]`);
+    if (r.quantityCents > 0) ["deliveredQty", "billedQty"].forEach((k) => cell(k).classList.add("off"));
+    if (r.priceCents > 0) ["agreedPrice", "billedPrice"].forEach((k) => cell(k).classList.add("off"));
+    if (r.byHand) cell("item").classList.add("hand");
+  });
+}
+
 function addRow(line = {}) {
   const tr = document.createElement("tr");
   for (const [key, kind] of FIELDS) {
@@ -27,7 +47,8 @@ function addRow(line = {}) {
     input.type = kind === "num" ? "number" : "text";
     // Billed quantity or price may be negative on a credit or deposit-return line.
     if (kind === "num") { input.step = "any"; if (key !== "billedQty" && key !== "billedPrice") input.min = "0"; }
-    input.value = line[key] ?? "";
+    input.value = key === "agreedPrice" || key === "billedPrice" ? money(line[key]) : line[key] ?? "";
+    input.addEventListener("input", () => input.classList.remove("off"));
     input.setAttribute("aria-label", key);
     td.append(input);
     tr.append(td);
@@ -47,7 +68,7 @@ function addRow(line = {}) {
 function setLines(lines, invoice) {
   byId("lines").tBodies[0].replaceChildren();
   lines.forEach(addRow);
-  for (const key of ["net", "vat", "gross"]) byId(key).value = invoice?.[key] ?? "";
+  for (const key of ["net", "vat", "gross"]) byId(key).value = typeof invoice?.[key] === "number" ? invoice[key].toFixed(2) : "";
   byId("resultStep").hidden = true;
 }
 
@@ -98,6 +119,7 @@ function runCheck() {
       invoice: Object.fromEntries(["net", "vat", "gross"].map((k) => [k, byId(k).value.trim() === "" ? null : Number(byId(k).value)])),
     };
     const result = check(input);
+    markCells(input.lines);
     const found = findings(input);
     const verdict = byId("verdict");
     verdict.className = `verdict ${result.status.replace(/ /g, "-")}`;

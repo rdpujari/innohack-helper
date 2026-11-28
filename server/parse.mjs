@@ -182,7 +182,7 @@ async function draftComplaint({ supplier, invoiceNumber, findings, language }) {
   return response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
 }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
 
 async function body(req) {
   const chunks = [];

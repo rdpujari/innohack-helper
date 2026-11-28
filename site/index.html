@@ -19,7 +19,7 @@
           Nachgezählt
         </a>
         <nav class="nav-links" aria-label="Sections">
-          <a href="#how">How it works</a>
+          <a href="https://github.com/rdpujari/innohack-helper/blob/main/site/match.js">The rules</a>
           <a href="#app" class="nav-cta">Check an invoice</a>
         </nav>
       </div>
@@ -36,57 +36,39 @@
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#app">Check an invoice</a>
-            <a class="btn ghost" href="#how">How it works</a>
+            <a class="btn ghost" href="https://github.com/rdpujari/innohack-helper/blob/main/site/match.js">Read the tested rules</a>
           </div>
         </div>
 
-        <figure class="flow" aria-label="Example from the dairy demo">
-          <div class="flow-doc owner">
-            <span class="tag owner">From you</span>
-            <strong>Your order</strong>
-            <span class="flow-line">WhatsApp: 20 kg butter à 6,10 €</span>
+        <figure class="flow" aria-label="Example: the dairy demo">
+          <div class="art chat">
+            <span class="tag owner">From you · WhatsApp</span>
+            <p class="bubble">Hallo, bitte für Donnerstag: <b>20 kg Butter zu 6,10 €/kg</b> wie besprochen, 30 l Vollmilch und 10 kg Quark. Danke, Anna<span class="time">18:42 ✓✓</span></p>
           </div>
-          <div class="flow-doc supplier">
-            <span class="tag supplier">From your supplier</span>
-            <strong>Delivery note</strong>
-            <span class="flow-line">20 kg butter delivered</span>
+          <div class="art slip">
+            <span class="tag supplier">From your supplier · delivery note</span>
+            <div class="paper">
+              <span class="paper-head">Lieferschein LS-5521 · Do 26.11.</span>
+              <span class="row"><span>Butter</span><b>20 kg</b></span>
+              <span class="row"><span>Vollmilch</span><span>30 l</span></span>
+              <span class="sign">Empfang quittiert: A.</span>
+            </div>
           </div>
-          <div class="flow-doc supplier">
-            <span class="tag supplier">From your supplier</span>
-            <strong>Invoice</strong>
-            <span class="flow-line">25 kg butter à 6,40 €</span>
+          <div class="art bill">
+            <span class="tag supplier">From your supplier · invoice</span>
+            <div class="paper">
+              <span class="paper-head">Rechnung RE-2026-1187</span>
+              <span class="row"><span>Butter <b>25 kg</b> × <b>6,40 €</b></span><span>160,00 €</span></span>
+              <span class="row"><span>Vollmilch 30 l × 1,15 €</span><span>34,50 €</span></span>
+            </div>
           </div>
           <div class="flow-result">
             <span class="flow-result-label">Nachgezählt</span>
             <strong>38,00 € too much</strong>
-            <span class="flow-line">5 kg not delivered, 0,30 €/kg above the agreed price</span>
+            <span class="flow-line">5 kg butter not delivered, and 0,30 €/kg above the agreed price</span>
           </div>
-          <figcaption>Example: the dairy demo below.</figcaption>
+          <figcaption>The dairy demo, loaded below.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="how" id="how">
-      <div class="wrap">
-        <p class="eyebrow">How it works</p>
-        <h2 class="section-title">Your order, the delivery note and the invoice, compared line by line</h2>
-        <ol class="how-grid">
-          <li class="how-card">
-            <span class="how-n">1</span>
-            <h3>Add the three documents</h3>
-            <p>Paste your WhatsApp order, the delivery note (text or a photo) and the invoice. Claude reads them into lines.</p>
-          </li>
-          <li class="how-card">
-            <span class="how-n">2</span>
-            <h3>You confirm every line</h3>
-            <p>Each number appears under the document it came from, so you can hold it against the paper. Correct any number before the check runs.</p>
-          </li>
-          <li class="how-card">
-            <span class="how-n">3</span>
-            <h3>Fixed rules do the check</h3>
-            <p>Tested rules work out what was billed too much; the AI only reads. Anything unclear comes back to you. Nachgezählt drafts a letter to the supplier, and you send it.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -97,7 +79,7 @@
             <span class="step-n">1</span>
             <div>
               <h2 id="s1">The documents</h2>
-              <p class="muted">Paste the documents, or load a demo delivery to see how it works.</p>
+              <p class="muted">Paste your WhatsApp order, the delivery note (text or a photo) and the invoice. Claude reads them into lines.</p>
             </div>
           </div>
 
@@ -150,7 +132,7 @@
             <span class="step-n">2</span>
             <div>
               <h2 id="s2">Confirm the lines</h2>
-              <p class="muted">Correct any number that was read wrong. An empty field means the document does not say it.</p>
+              <p class="muted">Each number sits under the document it came from, so you can hold it against the paper. Correct anything read wrong; an empty field means the document does not say it.</p>
             </div>
           </div>
 
@@ -197,7 +179,10 @@
         <section class="panel result" id="resultStep" aria-labelledby="s3" hidden>
           <div class="panel-head">
             <span class="step-n">3</span>
-            <div><h2 id="s3">Result</h2></div>
+            <div>
+              <h2 id="s3">Result</h2>
+              <p class="muted">Tested rules worked this out; the AI only read the documents. Lines it cannot compare come back to you.</p>
+            </div>
           </div>
           <p id="verdict" class="verdict" aria-live="polite"></p>
           <ul id="findings" class="findings"></ul>
@@ -220,7 +205,7 @@
     <footer class="foot">
       <div class="wrap foot-inner">
         <span class="brand small-brand">Nachgezählt</span>
-        <span class="muted small">The AI only reads. Fixed rules decide, and every rule has a case worked out by hand.</span>
+        <span class="muted small">The AI only reads. Fixed rules decide, and every rule has a case worked out by hand. Font: Inter (SIL Open Font License).</span>
       </div>
     </footer>
 
