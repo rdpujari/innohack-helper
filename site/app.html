@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check an invoice · Nachgezählt</title>
+    <meta name="description" content="Compare your order with the supplier's delivery note and invoice before you pay. See every euro billed too much." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">N</span>Nachgezählt</a>
+        <nav class="topnav" aria-label="Page">
+          <a href="#rules">How it decides</a>
+          <a href="./">Product</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="top">
+      <section class="page-head">
+        <div>
+          <h1 class="app-title">Check an invoice</h1>
+          <p class="lead">Compare your order with the supplier's delivery note and invoice before you pay.</p>
+        </div>
+        <div class="samples">
+          <span class="samples-label">Try a sample</span>
+          <div class="demos" id="demos"></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="docs-title">
+        <div class="block-head">
+          <h2 id="docs-title"><span class="step">1</span>Documents</h2>
+          <p class="muted">Paste the text, or add a photo of the delivery note.</p>
+        </div>
+        <div class="docs">
+          <article class="card doc">
+            <header class="card-head">
+              <h3>Your order</h3>
+              <span class="pill you">You</span>
+            </header>
+            <label class="doc-body">
+              <span class="hint">WhatsApp message or phone note. It holds the agreed price.</span>
+              <textarea id="orderText" rows="9"></textarea>
+            </label>
+          </article>
+
+          <article class="card doc">
+            <header class="card-head">
+              <h3>Delivery note</h3>
+              <span class="pill supplier">Supplier</span>
+            </header>
+            <div class="doc-body">
+              <label class="hint" for="deliveryText">Came with the goods.</label>
+              <textarea id="deliveryText" rows="6"></textarea>
+              <label class="upload">
+                <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span id="photoName">Add a photo of the delivery note</span>
+              </label>
+            </div>
+          </article>
+
+          <article class="card doc">
+            <header class="card-head">
+              <h3>Invoice</h3>
+              <span class="pill supplier">Supplier</span>
+            </header>
+            <label class="doc-body">
+              <span class="hint">Came later, by email or post.</span>
+              <textarea id="invoiceText" rows="9"></textarea>
+            </label>
+          </article>
+        </div>
+        <div class="action-row">
+          <button id="read" type="button" class="btn dark">Extract lines</button>
+          <p id="aiNote" class="muted small"></p>
+        </div>
+        <p id="staleNote" class="stale" role="status" hidden></p>
+        <ul id="readNotes" class="read-notes"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="lines-title">
+        <div class="block-head">
+          <h2 id="lines-title"><span class="step">2</span>Review extracted lines</h2>
+          <p class="muted">Correct anything read wrong. An empty field means the document does not say it.</p>
+        </div>
+        <div class="card">
+          <div class="scroll">
+            <table id="lines">
+              <colgroup>
+                <col />
+                <col span="3" class="c-you" />
+                <col span="2" />
+                <col span="4" />
+                <col />
+              </colgroup>
+              <thead>
+                <tr class="groups">
+                  <th></th>
+                  <th colspan="3" class="g"><span class="pill you">You</span> Your order</th>
+                  <th colspan="2" class="g"><span class="pill supplier">Supplier</span> Delivery note</th>
+                  <th colspan="4" class="g"><span class="pill supplier">Supplier</span> Invoice</th>
+                  <th></th>
+                </tr>
+                <tr>
+                  <th>Item</th><th class="num">Ordered</th><th>Unit</th><th class="num">Agreed €</th>
+                  <th class="num">Delivered</th><th>Unit</th><th class="num">Billed</th><th>Unit</th><th class="num">Billed €</th><th class="num">VAT rate</th><th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card-foot">
+            <button id="addLine" type="button" class="btn ghost small">+ Add line</button>
+            <div class="fields">
+              <label>Supplier <input id="supplierName" type="text" class="wide" /></label>
+              <label>Invoice no. <input id="invoiceNumber" type="text" /></label>
+              <label>Net € <input id="net" type="number" step="0.01" min="0" /></label>
+              <label>VAT € <input id="vat" type="number" step="0.01" min="0" /></label>
+              <label>Total € <input id="gross" type="number" step="0.01" min="0" /></label>
+            </div>
+            <button id="check" type="button" class="btn primary">Run check</button>
+          </div>
+        </div>
+        <p class="muted small vat-note">VAT rate as a decimal: 0.07 for 7 %, 0.19 for 19 %.</p>
+      </section>
+
+      <section class="block" id="resultStep" aria-labelledby="result-title" hidden>
+        <div class="block-head">
+          <h2 id="result-title"><span class="step">3</span>Findings</h2>
+          <p class="muted">Worked out by fixed, tested rules. The AI only read the documents.</p>
+        </div>
+        <div class="card result">
+          <p id="verdict" class="verdict" aria-live="polite"></p>
+          <ul id="findings" class="findings"></ul>
+        </div>
+        <div class="card letter">
+          <header class="card-head">
+            <h3>Dispute letter</h3>
+            <div class="letter-actions">
+              <button id="writeAi" type="button" class="btn ghost small">Draft with AI (German)</button>
+              <button id="copy" type="button" class="btn ghost small">Copy</button>
+            </div>
+          </header>
+          <textarea id="complaint" rows="11" aria-label="Dispute letter"></textarea>
+          <p class="muted small">Nothing is sent from here. You read it and send it yourself.</p>
+        </div>
+      </section>
+
+      <details class="card rules" id="rules">
+        <summary>How the check decides <span class="muted small">Each rule has a tested case in cases/cases.json</span></summary>
+        <table>
+          <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>More billed than delivered</td><td>Extra quantity × billed price</td><td><span class="pill bad">Overcharged</span></td></tr>
+            <tr><td>Price above the agreed one</td><td>Difference × quantity billed, up to what was delivered</td><td><span class="pill bad">Overcharged</span></td></tr>
+            <tr><td>Totals do not add up</td><td>Lines, VAT per rate, net + VAT; 1 cent per line allowed</td><td><span class="pill bad">Maths wrong</span></td></tr>
+            <tr><td>Units differ, or a unit is missing</td><td>Never converted, never guessed</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>No delivery note, or a number on the invoice missing</td><td>Never guessed</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>More delivered than ordered</td><td>You may have accepted it</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>No agreed price in the order</td><td>Price checked by you; extra quantity still counted</td><td><span class="pill hand">Check</span></td></tr>
+            <tr><td>Credit or deposit line (below 0)</td><td>Taken as billed</td><td><span class="pill ok">OK</span></td></tr>
+            <tr><td>Billed less than owed</td><td>No complaint</td><td><span class="pill ok">OK</span></td></tr>
+          </tbody>
+        </table>
+      </details>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span>The AI only reads. Fixed rules decide, and each rule has a tested case.</span>
+        <span>Font: Inter (SIL Open Font License)</span>
+      </div>
+    </footer>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

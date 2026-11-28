@@ -31,8 +31,8 @@ Paste the order message, add the delivery note (text or photo) and the invoice. 
 the owner confirms the lines, and fixed rules say how much too much was billed and why. A letter to the
 supplier is drafted; the owner sends it.
 
-- Live (rules and demos, no AI): https://rdpujari.github.io/innohack-helper/
-- With Claude reading: `node server/parse.mjs` on the owner's laptop, then http://localhost:8787
+- Live: product page https://rdpujari.github.io/innohack-helper/ and the tool (rules and samples, no AI) https://rdpujari.github.io/innohack-helper/app.html
+- With Claude reading: `node server/parse.mjs` on the owner's laptop, then http://localhost:8787/app.html
 
 What we add to the existing tools: the agreed price comes from the WhatsApp or phone order, and the
 complaint letter is ready to send.
