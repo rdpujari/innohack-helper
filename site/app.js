@@ -83,7 +83,23 @@ function readLines() {
   });
 }
 
+// The check uses the lines table, never the document text. When a document changes after the table was
+// filled, the table is out of date: say so, and do not check until the lines are read again or corrected.
+let documentsChanged = false;
+function markDocumentsChanged(changed) {
+  documentsChanged = changed;
+  const note = byId("staleNote");
+  note.hidden = !changed;
+  if (changed) {
+    byId("resultStep").hidden = true;
+    note.textContent = aiOnline
+      ? "The documents changed. Click Extract lines to read them again, or correct the lines below."
+      : "The documents changed. The check uses the lines below: correct them there.";
+  }
+}
+
 function loadDemo(demo) {
+  markDocumentsChanged(false);
   setParty(demo.supplier, demo.invoiceNumber);
   byId("orderText").value = demo.orderText;
   byId("deliveryText").value = demo.deliveryText;
@@ -131,6 +147,7 @@ function runCheck() {
     if (input.lines.some((l) => typeof l.vatRate === "number" && l.vatRate >= 1)) {
       throw new Error("VAT is a decimal: type 0.07 for 7 % and 0.19 for 19 %.");
     }
+    if (documentsChanged) throw new Error(byId("staleNote").textContent);
     const result = check(input);
     markCells(input.lines);
     const found = findings(input);
@@ -190,6 +207,7 @@ async function readWithClaude() {
     });
     setParty(reading.supplier, reading.invoiceNumber);
     setLines(reading.lines, reading.invoice);
+    markDocumentsChanged(false);
     byId("readNotes").replaceChildren(...reading.notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
   } catch (problem) {
     showError(problem.message);
@@ -277,7 +295,11 @@ byId("heroTry").addEventListener("click", () => {
 });
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
-  byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; });
+  byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; markDocumentsChanged(false); });
+}
+for (const id of ["orderText", "deliveryText", "invoiceText", "deliveryImage"]) {
+  const event = id === "deliveryImage" ? "change" : "input";
+  byId(id).addEventListener(event, () => { if (byId("lines").tBodies[0].rows.length > 0) markDocumentsChanged(true); });
 }
 byId("deliveryImage").addEventListener("change", (e) => {
   const file = e.target.files[0];
