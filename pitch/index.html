@@ -18,7 +18,7 @@
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
 body.cursor { cursor: default; }
 #stage {
-  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden;
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
   transform-origin: 0 0; background: #0b0a09; color: var(--ink); font-family: Inter, system-ui, sans-serif;
 }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
@@ -40,20 +40,25 @@ body.cursor { cursor: default; }
 .fade { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .show { opacity: 1; transform: none; }
 
-/* 1. the boring slide */
-#s1 { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; perspective: 1400px; }
-#s1 .sheet { position: absolute; inset: 0; background: #fff; transform-origin: 50% 100%; transition: transform 1.4s cubic-bezier(.6,0,.4,1), opacity 1.4s; }
-#s1 h1 { position: absolute; left: 0; right: 0; top: 380px; text-align: center; font: 400 76px Arial; margin: 0; }
-#s1 p { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 400 42px Arial; color: #7f7f7f; margin: 0; }
-#s1 ul { position: absolute; left: 520px; top: 640px; font: 400 30px Arial; color: #333; line-height: 1.6; margin: 0; }
-#s1 .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #3f6fb5; border-top: 6px solid #a9bfdc; }
-#s1 .num { position: absolute; right: 64px; bottom: 44px; font: 22px Arial; color: #777; }
-#s1.s1 { background: #0b0a09; }
-#s1.s1 .sheet { transform: rotateX(-88deg) translateY(60px); opacity: 0; }
-#s1 .after { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 1s .9s; }
-#s1.s1 .after { opacity: 1; }
-#s1 .after div { font: 800 96px/1.05 Unb; color: var(--ink); text-align: center; }
-#s1 .after em { font: italic 400 1em News; color: var(--red); }
+/* 1. cold open: a receipt prints while the hook lands */
+#s1 { background: radial-gradient(ellipse 60% 80% at 72% 30%, #2a1f14 0%, #0d0b09 55%, #050404 100%); perspective: 1800px; }
+#s1 .copy { position: absolute; left: 120px; top: 0; bottom: 0; width: 980px; display: flex; flex-direction: column; justify-content: center; }
+#s1 .brand { font: 700 24px Mono; color: var(--dim); letter-spacing: .04em; }
+#s1 .brand b { color: var(--ink); }
+#s1 .hook { font: 800 100px/1.02 Unb; letter-spacing: -.015em; margin-top: 40px; }
+#s1 .hook em { font: italic 400 1.08em News; color: var(--red); letter-spacing: 0; }
+#s1 .sub { font: italic 400 38px/1.35 News; color: #cfc8ba; margin-top: 44px; }
+#s1 .roll { position: absolute; left: 1230px; top: 0; width: 520px; height: 1000px; transform: rotateX(16deg) rotateZ(-5deg); transform-origin: 50% 0; }
+#s1 .slipr { position: absolute; left: 0; right: 0; top: 0; background: #f6f3ec; color: #1b1915; font: 500 26px/1.8 Mono; padding: 80px 46px 70px;
+  box-shadow: 0 60px 120px rgba(0,0,0,.7); transform: translateY(-110%); transition: transform 3s cubic-bezier(.25,.8,.3,1) .3s;
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+#s1.on .slipr { transform: translateY(0); }
+#s1 .slipr .t { text-align: center; font-weight: 700; letter-spacing: .2em; margin-bottom: 26px; }
+#s1 .slipr .r { display: flex; justify-content: space-between; border-bottom: 1px dashed #c9c2b4; }
+#s1 .slipr .x { color: #c62a1f; position: relative; }
+#s1 .slipr .x::after { content: ""; position: absolute; left: -18px; right: -18px; top: -4px; bottom: -4px; border: 3px solid #e2372b; border-radius: 50%; transform: rotate(-4deg) scale(.6); opacity: 0; transition: all .5s cubic-bezier(.3,1.6,.5,1) 2.8s; }
+#s1.on .slipr .x::after { transform: rotate(-4deg) scale(1); opacity: 1; }
+#s1 .slipr .sum { display: flex; justify-content: space-between; font-weight: 700; margin-top: 18px; }
 
 /* 2. three papers on a counter */
 #s2 { background: radial-gradient(ellipse 90% 70% at 55% 80%, #3a2a1c 0%, #1b140e 55%, #0a0806 100%); perspective: 2200px; }
@@ -142,7 +147,16 @@ body.cursor { cursor: default; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* 8. close */
-#s8 { background: #07070a; display: grid; place-items: center; text-align: center; }
+#s8 { background: #07070a; text-align: center; }
+#s8 .price, #s8 .end { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity .8s, transform .8s; }
+#s8 .price { gap: 34px; }
+#s8 .pr { display: flex; justify-content: space-between; align-items: baseline; gap: 80px; width: 1240px; font: italic 400 54px News; color: #cfc8ba; border-bottom: 1px solid rgba(244,241,234,.14); padding-bottom: 22px; opacity: 0; transform: translateY(20px); transition: opacity .8s, transform .8s; }
+#s8.on .pr { opacity: 1; transform: none; }
+#s8 .pr b { font: 700 52px Mono; color: var(--ink); }
+#s8 .pr.last b { font: 800 52px Unb; color: var(--red); }
+#s8 .end { opacity: 0; transform: scale(.96); }
+#s8.s1 .price { opacity: 0; transform: scale(1.04); }
+#s8.s1 .end { opacity: 1; transform: none; }
 #s8 .n { font: 400 250px/1 Anton; color: var(--ink); }
 #s8 .k { font: 600 26px Inter; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-top: 18px; }
 #s8 .line { margin-top: 90px; font: 800 78px/1.05 Unb; }
@@ -163,14 +177,22 @@ body.cursor { cursor: default; }
 <div id="stage">
 
   <!-- 1 -->
-  <section class="slide" id="s1" data-steps="1" data-at="0" data-euro="">
-    <div class="sheet">
-      <h1>Supplier Invoice Reconciliation in Hospitality</h1>
-      <p>An Overview</p>
-      <ul><li>Background and Motivation</li><li>Current Processes</li><li>Next Steps</li></ul>
-      <div class="bar"></div><div class="num">1</div>
+  <section class="slide" id="s1" data-steps="0" data-at="0">
+    <div class="copy">
+      <div class="brand"><b>Nachgezählt</b> · #INNOHACK 2026</div>
+      <div class="hook">Every week,<br />cafés pay for<br />butter that<br /><em>never came.</em></div>
+      <div class="sub">Nobody notices. The invoice looks fine.</div>
     </div>
-    <div class="after"><div>Every kitchen gets this slide.<br />It's called <em>the invoice.</em></div></div>
+    <div class="roll"><div class="slipr">
+      <div class="t">RECHNUNG</div>
+      <div class="r"><span>Butter</span><span class="x">25 kg</span></div>
+      <div class="r"><span>× 6,40 €</span><span>160,00</span></div>
+      <div class="r"><span>Vollmilch 30 l</span><span>34,50</span></div>
+      <div class="r"><span>Quark 10 kg</span><span>24,00</span></div>
+      <div class="r"><span>Netto</span><span>218,50</span></div>
+      <div class="r"><span>MwSt 7 %</span><span>15,30</span></div>
+      <div class="sum"><span>BRUTTO</span><span>233,80 €</span></div>
+    </div></div>
   </section>
 
   <!-- 2 -->
@@ -219,7 +241,7 @@ body.cursor { cursor: default; }
       <div class="kicker" style="color:#8ea3d8">Introducing</div>
       <div class="mark" style="margin-top:20px">Nachgezählt</div>
       <div class="tag">Pay suppliers only<br />for what arrived.</div>
-      <div class="chips fade" data-show="1"><span>Photo of the delivery note</span><span>Your WhatsApp order</span><span>Invoice text or e-invoice XML</span></div>
+      <div class="chips"><span class="fade" data-show="1">A reader for all three papers</span><span class="fade" data-show="1" style="transition-delay:.35s">A checker that knows the rules</span><span class="fade" data-show="1" style="transition-delay:.7s">A letter writer, in German</span></div>
     </div>
     <div class="screen"><img src="check.jpg" alt="Nachgezählt check showing 38,00 € too much" /></div>
     <div class="speed fade" data-show="2">Read in about 8 seconds. Checked to the cent.</div>
@@ -247,11 +269,16 @@ body.cursor { cursor: default; }
 
   <!-- 8 -->
   <section class="slide" id="s8" data-steps="1" data-at="106" data-euro="38">
-    <div>
+    <div class="price">
+      <div class="pr"><span>Butter, 20 kg</span><b>122,00 €</b></div>
+      <div class="pr" style="transition-delay:.6s"><span>A signed delivery note</span><b>0,00 €</b></div>
+      <div class="pr last" style="transition-delay:1.2s"><span>Paying only for what arrived</span><b>Nachgezählt.</b></div>
+    </div>
+    <div class="end">
       <div class="n">239.221</div>
       <div class="k">hospitality businesses in Germany · Destatis 2024</div>
-      <div class="line fade" data-show="1">Pay suppliers only<br />for <em>what arrived.</em></div>
-      <div class="cta fade" data-show="1">Nachgezählt · live demo now</div>
+      <div class="line">Pay suppliers only<br />for <em>what arrived.</em></div>
+      <div class="cta">Live demo now</div>
     </div>
   </section>
 
@@ -264,14 +291,14 @@ body.cursor { cursor: default; }
 <script>
 // Spoken script, about 270 words for 2:00. "at" is the second each slide should start.
 const NOTES = [
-  "Every pitch today starts with a slide like this one. Every restaurant gets one too, every week. [click] It's called the invoice.",
+  "Quick question. Who here has ever checked a supplier invoice line by line? ... Exactly. Neither has the café owner.",
   "A café orders on WhatsApp: twenty kilos of butter at six-ten, as agreed. [click] Thursday morning the driver drops the goods and a paper slip. [click] A week later, the invoice arrives by email.",
   "Three papers, three places. Putting them side by side takes an evening nobody has. [click] So nobody sees this: twenty-five kilos billed, twenty delivered. [click] And six-forty a kilo instead of six-ten.",
-  "Thirty-eight euros too much. On one invoice. [click] If that happens once a week, it's almost two thousand euros a year. For butter that never came.",
-  "This is Nachgezählt. Pay suppliers only for what arrived. [click] Snap the delivery note, drop in the WhatsApp order and the invoice, even the e-invoice XML. [click] Claude reads them in about eight seconds and shows every line.",
+  "Thirty-eight euros too much. On one invoice. [click] Once a week, that's almost two thousand euros a year. For butter that never came.",
+  "So we built three things. [click] A reader for all three papers. A checker that knows the rules. A letter writer. Three things? No. One tool: Nachgezählt. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every business must accept since 2025. Read in about eight seconds.",
   "Why trust it? The AI only reads. Twenty-six tested rules decide every euro, to the cent. [click] If it can't compare something, kilos against crates, it says check by hand. It never guesses.",
-  "Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it. Nothing is paid or sent for them.",
-  "There are 239,221 hospitality businesses in Germany. Every one of them gets this invoice. [click] Nachgezählt: pay suppliers only for what arrived. Let me show you live.",
+  "Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it.",
+  "Butter, twenty kilos: a hundred twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one gets this invoice. Let me show you live.",
 ];
 const LETTER = "An: Molkerei Musterhof\n\nSehr geehrte Damen und Herren,\n\nbeim Abgleich Ihrer Rechnung RE-2026-1187 ist uns aufgefallen:\n\n- Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.\n- Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.\n\nBitte senden Sie uns eine korrigierte Rechnung.\nVielen Dank.";
 
@@ -281,7 +308,7 @@ let cur = 0, step = 0, started = null, typing = null;
 
 function fit() {
   const k = Math.min(innerWidth / 1920, innerHeight / 1080);
-  stage.style.transform = `scale(${k}) translate(-50%, -50%)`;
+  stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
 }
 addEventListener("resize", fit); fit();
 

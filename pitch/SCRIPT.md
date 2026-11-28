@@ -3,11 +3,13 @@
 Open `pitch/index.html` in Chrome or Edge, press F for full screen. Right arrow, space or a click moves on; [click] in the script marks each step.
 N shows these notes on the screen, T shows the timer (red when you run late), R starts again.
 
-About 235 words: at a calm pace that is 1:45, leaving 15 seconds for the clicks. End on the live demo.
+About 240 words: at a calm pace that is 1:45, leaving 15 seconds for the clicks and the pause after the opening question. End on the live demo.
 
-## 0:00  1. The boring slide
+Borrowed from ads that worked: an opening question to the room, a single painful number, the 2007 iPhone launch (three things that are one product), Avis (say what you cannot do), Mastercard Priceless (a list of prices, then the one thing without a price).
 
-Every pitch today starts with a slide like this one. Every restaurant gets one too, every week. [click] It's called the invoice.
+## 0:00  1. Cold open: the question
+
+Quick question. Who here has ever checked a supplier invoice line by line? ... Exactly. Neither has the café owner.
 
 ## 0:12  2. Three papers
 
@@ -19,11 +21,11 @@ Three papers, three places. Putting them side by side takes an evening nobody ha
 
 ## 0:42  4. 38,00 €
 
-Thirty-eight euros too much. On one invoice. [click] If that happens once a week, it's almost two thousand euros a year. For butter that never came.
+Thirty-eight euros too much. On one invoice. [click] Once a week, that's almost two thousand euros a year. For butter that never came.
 
-## 0:55  5. Nachgezählt
+## 0:55  5. Three things, one tool
 
-This is Nachgezählt. Pay suppliers only for what arrived. [click] Snap the delivery note, drop in the WhatsApp order and the invoice, even the e-invoice XML. [click] Claude reads them in about eight seconds and shows every line.
+So we built three things. [click] A reader for all three papers. A checker that knows the rules. A letter writer. Three things? No. One tool: Nachgezählt. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every business must accept since 2025. Read in about eight seconds.
 
 ## 1:15  6. Why trust it
 
@@ -31,9 +33,9 @@ Why trust it? The AI only reads. Twenty-six tested rules decide every euro, to t
 
 ## 1:32  7. The letter
 
-Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it. Nothing is paid or sent for them.
+Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it.
 
-## 1:46  8. 239.221 and close
+## 1:46  8. Priceless, then 239.221
 
-There are 239,221 hospitality businesses in Germany. Every one of them gets this invoice. [click] Nachgezählt: pay suppliers only for what arrived. Let me show you live.
+Butter, twenty kilos: a hundred twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one gets this invoice. Let me show you live.
 
