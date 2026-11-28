@@ -108,7 +108,11 @@ function markDocumentsChanged(changed) {
   }
 }
 
+// Counts loaded invoices (samples and new checks), so a late letter draft for an earlier invoice is dropped.
+let invoiceNo = 0;
+
 function loadDemo(demo) {
+  invoiceNo += 1;
   setParty(demo.supplier, demo.invoiceNumber);
   byId("orderText").value = demo.orderText;
   byId("deliveryText").value = demo.deliveryText;
@@ -119,6 +123,13 @@ function loadDemo(demo) {
   showError("");
   linesFrom = documentsNow();
   markDocumentsChanged(false);
+}
+
+// A new check starts from empty documents, uploads, lines and result, without reloading the page.
+function clearAll() {
+  loadDemo({ supplier: "", invoiceNumber: "", orderText: "", deliveryText: "", invoiceText: "", lines: [], invoice: null });
+  addRow();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
@@ -247,7 +258,7 @@ async function readWithClaude() {
   const lineInputs = [
     ...byId("lines").querySelectorAll("input, button"),
     ...byId("demos").querySelectorAll("button"),
-    ...["addLine", "net", "vat", "gross", "supplierName", "invoiceNumber"].map(byId),
+    ...["addLine", "net", "vat", "gross", "supplierName", "invoiceNumber", "newCheck", "nextCheck"].map(byId),
   ];
   for (const el of lineInputs) el.disabled = true;
   try {
@@ -280,6 +291,7 @@ async function writeWithClaude() {
   const button = byId("writeAi");
   button.disabled = true;
   button.textContent = "Drafting…";
+  const draftFor = invoiceNo;
   try {
     const input = {
       lines: readLines(),
@@ -290,9 +302,9 @@ async function writeWithClaude() {
       findings: findings(input).filter((f) => f.kind !== "by hand").map((f) => f.textDe),
       language: "de",
     });
-    byId("complaint").value = text;
+    if (draftFor === invoiceNo) byId("complaint").value = text;
   } catch (problem) {
-    showError(problem.message);
+    if (draftFor === invoiceNo) showError(problem.message);
   } finally {
     button.disabled = false;
     button.textContent = "Draft with AI (German)";
@@ -322,6 +334,8 @@ for (const demo of DEMOS) {
   b.addEventListener("click", () => loadDemo(demo));
   byId("demos").append(b);
 }
+byId("newCheck").addEventListener("click", clearAll);
+byId("nextCheck").addEventListener("click", clearAll);
 byId("addLine").addEventListener("click", () => { addRow(); byId("resultStep").hidden = true; });
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
