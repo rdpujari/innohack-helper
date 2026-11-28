@@ -3,29 +3,33 @@
 Open `pitch/index.html` in Chrome or Edge, press F for full screen. Right arrow, space or a click moves on; [click] in the script marks each step.
 N shows these notes on the screen, T shows the timer (red when you run late), R starts again.
 
-About 261 words: at a calm pace that is about 1:50, with the clicks and the pause after the opening question. End on the live demo.
+About 272 words: at a steady pace that is just under 2:00 with the clicks. End on the live demo.
 
-Borrowed from ads that worked: an opening question to the room, a single painful number, Avis (say what you cannot do: "it won't guess"), Mastercard Priceless (a list of prices, then the one thing without a price).
+Anna is an example owner ("picture Anna"); her name is the signature on the delivery note on slide 2.
+The e-invoice dates come from the Wachstumschancengesetz (§ 14 UStG): every business must accept e-invoices since 2025,
+suppliers with more than 800.000 € turnover must send them from 2027, all suppliers from 2028; invoices up to 250 € are exempt.
 
-## 0:00  1. Cold open: the question
+Borrowed from ads that worked: an opening question to the room, one person to follow, a single painful number, Avis (say what you cannot do: "it won't guess"), Mastercard Priceless (a list of prices, then the one thing without a price).
 
-Quick question. Who here has ever checked a supplier invoice line by line? [pause] Most café owners don't either. They're busy running a café.
+## 0:00  1. Cold open: Anna
+
+Who here has ever checked a supplier invoice line by line? [pause] Picture Anna. She runs a small café. She opens at seven, closes at six, and does the paperwork after that.
 
 ## 0:12  2. Three papers
 
-[click] Monday night, a café orders twenty kilos of butter on WhatsApp, at six-ten a kilo. [click] Thursday, the driver drops it off with a signed delivery note. [click] A week later, the invoice arrives.
+[click] Monday night she orders twenty kilos of butter on WhatsApp, at six-ten a kilo. [click] Thursday at six-forty, she signs the delivery note: twenty kilos. [click] A week later, the invoice comes.
 
 ## 0:27  3. The line nobody checks
 
-Three papers, three places. Comparing them takes an evening, so the bill just gets paid. [click] Nobody sees this: twenty-five kilos billed, twenty delivered. [click] And six-forty a kilo, when six-ten was agreed.
+Comparing three papers takes an evening Anna doesn't have, so she pays. [click] Twenty-five kilos billed, twenty delivered. [click] Six-forty a kilo, when six-ten was agreed.
 
 ## 0:42  4. 38,00 €
 
-That's thirty-eight euros too much, on one invoice. [click] Every week, from one supplier, that's almost two thousand euros a year.
+Thirty-eight euros too much, on one invoice. [click] Every week, from one supplier, that's almost two thousand euros a year, out of Anna's pocket.
 
-## 0:55  5. Nachgezählt
+## 0:55  5. Nachgezählt, and why now
 
-So we built Nachgezählt. [click] It reads all three papers, checks them, and writes the complaint letter. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every German business has had to accept since 2025. About eight seconds later, you know what you were overbilled.
+So we built Nachgezählt. [click] It reads all three papers, checks them, and writes the complaint letter. [click] Snap the delivery note, drop in the order and the invoice. From 2027, big suppliers must send invoices as e-invoices, and from 2028 all of them do. Nachgezählt already reads them. About eight seconds later, you know what you were overbilled.
 
 ## 1:15  6. Why trust it
 
@@ -33,8 +37,8 @@ Why trust it with your money? The AI only reads the papers. It does no maths. [c
 
 ## 1:32  7. The letter
 
-Then it writes the letter to the supplier, in German, with the numbers. [click] The owner reads it and sends it.
+Then it writes Anna's letter to the supplier, in German, with the numbers. [click] She reads it and sends it before the café opens.
 
 ## 1:46  8. Priceless, then 239.221
 
-Twenty kilos of butter: a hundred and twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses, and every one of them pays supplier invoices. Let me show you.
+Twenty kilos of butter: a hundred and twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one of them has an Anna. Let me show you.
