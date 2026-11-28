@@ -101,7 +101,7 @@ function markDocumentsChanged(changed) {
     byId("resultStep").hidden = true;
     for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
     note.textContent = aiOnline
-      ? "The documents changed. Run check reads them again first, or you can correct the lines below."
+      ? "The documents changed. Click Run check to read them again and review the new lines, or correct the lines below."
       : "The documents changed. This public demo cannot read them: change the numbers in the lines below, or run Nachgezählt on your laptop to read documents.";
   }
 }
@@ -206,6 +206,10 @@ async function readWithClaude() {
   const button = byId("read");
   button.disabled = true;
   button.textContent = "Extracting…";
+  // While Claude reads, the lines and Run check are locked, so no hand correction is overwritten by the reading.
+  byId("check").disabled = true;
+  const lineInputs = [...byId("lines").querySelectorAll("input, button")];
+  for (const el of lineInputs) el.disabled = true;
   try {
     const file = byId("deliveryImage").files[0];
     // The lines answer the documents as they are now. A document edited while Claude reads keeps them out of date.
@@ -226,6 +230,8 @@ async function readWithClaude() {
   } finally {
     button.disabled = !aiOnline;
     button.textContent = "Extract lines";
+    byId("check").disabled = false;
+    for (const el of lineInputs) el.disabled = false;
   }
 }
 
@@ -295,8 +301,16 @@ byId("deliveryImage").addEventListener("change", (e) => {
 byId("check").addEventListener("click", async () => {
   if (documentsChanged && aiOnline) {
     await readWithClaude();
-    if (documentsChanged) return;
+    // The owner reviews the new lines before any result: the check runs on the next click.
+    if (!documentsChanged && byId("error").textContent === "") {
+      const note = byId("staleNote");
+      note.textContent = "The lines were read again from the changed documents. Review them below, then click Run check.";
+      note.hidden = false;
+      byId("lines").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return;
   }
+  byId("staleNote").hidden = !documentsChanged;
   runCheck();
 });
 byId("read").addEventListener("click", readWithClaude);
