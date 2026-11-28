@@ -3,7 +3,7 @@
 Open `pitch/index.html` in Chrome or Edge, press F for full screen. Right arrow, space or a click moves on; [click] in the script marks each step.
 N shows these notes on the screen, T shows the timer (red when you run late), R starts again.
 
-About 272 words: at a steady pace that is just under 2:00 with the clicks. End on the live demo.
+About 286 words: at a steady pace that is just under 2:00 with the clicks. If the timer runs late, drop the kilos-against-crates line on slide 6. End on the live demo.
 
 Anna is an example owner ("picture Anna"); her name is the signature on the delivery note on slide 2.
 The e-invoice dates come from the Wachstumschancengesetz (§ 14 UStG): every business must accept e-invoices since 2025,
@@ -13,7 +13,7 @@ Borrowed from ads that worked: an opening question to the room, one person to fo
 
 ## 0:00  1. Cold open: Anna
 
-Who here has ever checked a supplier invoice line by line? [pause] Picture Anna. She runs a small café. She opens at seven, closes at six, and does the paperwork after that.
+Who here has ever checked a supplier invoice line by line? [pause] Picture Anna. She runs a small café. Every week, suppliers bring her milk, butter and bread, and every delivery ends in an invoice.
 
 ## 0:12  2. Three papers
 
@@ -21,7 +21,7 @@ Who here has ever checked a supplier invoice line by line? [pause] Picture Anna.
 
 ## 0:27  3. The line nobody checks
 
-Comparing three papers takes an evening Anna doesn't have, so she pays. [click] Twenty-five kilos billed, twenty delivered. [click] Six-forty a kilo, when six-ten was agreed.
+Big companies pay people to compare these three papers before any bill is paid. Anna is on her own, it takes an evening, so she just pays. [click] Twenty-five kilos billed, twenty delivered. [click] Six-forty a kilo, when six-ten was agreed.
 
 ## 0:42  4. 38,00 €
 
@@ -33,7 +33,7 @@ So we built Nachgezählt. [click] It reads all three papers, checks them, and wr
 
 ## 1:15  6. Why trust it
 
-Why trust it with your money? The AI only reads the papers. It does no maths. [click] Fixed rules do every euro, to the cent, and twenty-six hand-checked test cases must pass before the site goes live. Kilos against crates? It won't guess. It flags the line for you.
+Why trust it with your money? The AI only reads the papers. [click] Fixed rules do every euro, to the cent, and twenty-six hand-checked test cases must pass before the site goes live. Kilos against crates? It won't guess. It flags the line for you.
 
 ## 1:32  7. The letter
 
