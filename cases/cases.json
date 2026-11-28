@@ -243,5 +243,204 @@
       "invoiceMathsOk": true
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Olive oil: 2,9698 € billed instead of 2,6277 € per litre on 150 l, overcharge rounded once",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "l",
+          "deliveryUnit": "l",
+          "invoiceUnit": "l",
+          "item": "Olivenöl",
+          "orderedQty": 150,
+          "agreedPrice": 2.6277,
+          "deliveredQty": 150,
+          "billedQty": 150,
+          "billedPrice": 2.9698,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 445.47,
+        "vat": 31.18,
+        "gross": 476.65
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 51.31,
+      "priceOvercharge": 51.31,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Half a cent rounds up: 0,57 kg ginger at 0,50 €/kg is 0,29 €",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "item": "Ingwer",
+          "orderedQty": 0.57,
+          "agreedPrice": 0.5,
+          "deliveredQty": 0.57,
+          "billedQty": 0.57,
+          "billedPrice": 0.5,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 0.29,
+        "vat": 0.02,
+        "gross": 0.31
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "VAT rounded on each of 10 lines: 1,00 € instead of 0,95 €, still a correct invoice",
+    "input": {
+      "lines": [
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 1",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 2",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 3",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 4",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 5",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 6",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 7",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 8",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 9",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        },
+        {
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "item": "Reinigungsartikel 10",
+          "orderedQty": 1,
+          "agreedPrice": 0.5,
+          "deliveredQty": 1,
+          "billedQty": 1,
+          "billedPrice": 0.5,
+          "vatRate": 0.19
+        }
+      ],
+      "invoice": {
+        "net": 5,
+        "vat": 1,
+        "gross": 6
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team): allow up to 1 cent VAT rounding per invoice line, decided 28 Nov 2026"
   }
 ]

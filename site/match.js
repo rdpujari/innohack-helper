@@ -1,11 +1,12 @@
 // The business rules for one admin job: checking a supplier invoice against
 // what was ordered and what was delivered, before the owner pays it.
 // The AI only reads messy inputs into lines. These rules decide. Every rule has a case.
-// Money is handled in whole cents, and VAT rates in basis points, so totals never drift by a cent.
+// Money is exact: quantities in thousandths, unit prices in ten-thousandths of a euro (wholesalers bill
+// 0,285 € a piece), multiplied as whole numbers. Each amount is rounded to the cent once, half a cent up.
 
-// Suppliers often round VAT per line. Allowed difference per VAT rate, confirmed by the team (case
-// "VAT off by 1 cent from rounding").
-export const VAT_ROUNDING_CENTS_PER_RATE = 1;
+// Suppliers often round VAT on every line. Allowed difference: 1 cent per invoice line, confirmed by the
+// team (cases "VAT off by 1 cent from rounding" and "VAT rounded on each of 10 lines").
+export const VAT_ROUNDING_CENTS_PER_LINE = 1;
 
 const isMissing = (value) => value === null || value === undefined;
 
@@ -13,13 +14,14 @@ function cents(euros) {
   return Math.round(euros * 100);
 }
 
-// Unit prices keep 4 decimals (wholesalers bill 0,285 € a piece). Only line totals are rounded to cents.
 function tenThousandths(euros) {
-  return Math.round(euros * 10000);
+  return BigInt(Math.round(euros * 10000));
 }
 
-function lineCents(qty, priceTenThousandths) {
-  return Math.round((qty * priceTenThousandths) / 100);
+// Quantity × unit price in whole cents. Thousandths × ten-thousandths of a euro: 100,000 make a cent.
+function lineCents(qty, price) {
+  const product = BigInt(Math.round(qty * 1000)) * tenThousandths(price);
+  return Number((product + 50000n) / 100000n);
 }
 
 function needNumber(name, value) {
@@ -45,7 +47,7 @@ export function checkLine(line, index = 0) {
   if (isMissing(line.billedQty) || isMissing(line.billedPrice) || isMissing(line.vatRate)) {
     return { ...result, byHand: true, reason: "missing" };
   }
-  result.billedNetCents = lineCents(line.billedQty, tenThousandths(line.billedPrice));
+  result.billedNetCents = lineCents(line.billedQty, line.billedPrice);
   result.vatBasisPoints = Math.round(line.vatRate * 10000);
 
   // Different units (kg against crates) or no delivery note: never guess, a person checks.
@@ -53,14 +55,15 @@ export function checkLine(line, index = 0) {
   if (new Set(units).size > 1) return { ...result, byHand: true, reason: "units" };
   if (isMissing(line.deliveredQty)) return { ...result, byHand: true, reason: "no delivery note" };
 
+  // The overcharge is what was billed minus what was owed, each amount rounded to the cent once.
+  // Owed: what was delivered (at most what was billed), at the agreed price (at most the billed price).
+  const owedQty = Math.min(line.billedQty, line.deliveredQty);
+  const atBilledPrice = lineCents(owedQty, line.billedPrice);
   // Billed more than was delivered: the extra quantity at the billed price.
-  if (line.billedQty > line.deliveredQty) {
-    result.quantityCents = lineCents(line.billedQty - line.deliveredQty, tenThousandths(line.billedPrice));
-  }
+  result.quantityCents = result.billedNetCents - atBilledPrice;
   // Billed a higher price than agreed: the difference on what was actually delivered.
   if (!isMissing(line.agreedPrice) && tenThousandths(line.billedPrice) > tenThousandths(line.agreedPrice)) {
-    const qty = Math.min(line.billedQty, line.deliveredQty);
-    result.priceCents = lineCents(qty, tenThousandths(line.billedPrice) - tenThousandths(line.agreedPrice));
+    result.priceCents = atBilledPrice - lineCents(owedQty, line.agreedPrice);
   }
   return result;
 }
@@ -81,7 +84,7 @@ function invoiceMaths(checked, invoice) {
   const stated = { net: cents(totals.net), vat: cents(totals.vat), gross: cents(totals.gross) };
   const ok =
     netCents === stated.net &&
-    Math.abs(vatCents - stated.vat) <= VAT_ROUNDING_CENTS_PER_RATE * byRate.size &&
+    Math.abs(vatCents - stated.vat) <= VAT_ROUNDING_CENTS_PER_LINE * checked.length &&
     stated.net + stated.vat === stated.gross;
   return { ok, netCents, vatCents, stated };
 }
@@ -123,6 +126,7 @@ export function findings(input) {
   const { checked, maths } = analyse(input);
   const euro = (c) => `${(c / 100).toFixed(2).replace(".", ",")} €`;
   const unitPrice = (e) => `${e.toFixed(4).replace(/0{1,2}$/, "").replace(".", ",")} €`;
+  const qtyDe = (q) => String(q).replace(".", ",");
   const out = [];
   input.lines.forEach((line, i) => {
     const r = checked[i];
@@ -142,7 +146,7 @@ export function findings(input) {
         item,
         kind: "quantity",
         text: `${item}: ${line.billedQty} ${unit} billed, ${line.deliveredQty} ${unit} delivered. ${euro(r.quantityCents)} too much.`,
-        textDe: `${item}: ${line.billedQty} ${unit} berechnet, laut Lieferschein ${line.deliveredQty} ${unit} geliefert. Differenz ${euro(r.quantityCents)} netto.`,
+        textDe: `${item}: ${qtyDe(line.billedQty)} ${unit} berechnet, laut Lieferschein ${qtyDe(line.deliveredQty)} ${unit} geliefert. Differenz ${euro(r.quantityCents)} netto.`,
       });
     }
     if (r.priceCents > 0) {
@@ -154,6 +158,14 @@ export function findings(input) {
       });
     }
   });
+  if (maths.ok === null && checked.every((l) => l.billedNetCents !== null)) {
+    out.push({
+      item: null,
+      kind: "by hand",
+      text: "The invoice totals (net, VAT, total) could not be read. Check them by hand.",
+      textDe: "Die Rechnungssummen fehlen oder sind unleserlich. Bitte prüfen.",
+    });
+  }
   if (maths.ok === false) {
     const { netCents, vatCents, stated } = maths;
     out.push({

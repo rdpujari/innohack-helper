@@ -109,7 +109,8 @@ function runCheck() {
     const list = byId("findings");
     list.replaceChildren(...found.map((f) => Object.assign(document.createElement("li"), { textContent: f.text })));
     const complaintNeeded = result.status === "overcharged" || result.status === "invoice maths wrong";
-    byId("complaint").value = complaintNeeded ? template(found) : "";
+    // The letter only states what was found to be wrong; lines to check by hand stay with the owner.
+    byId("complaint").value = complaintNeeded ? template(found.filter((f) => f.kind !== "by hand")) : "";
     byId("writeAi").hidden = !aiLetter || !complaintNeeded;
     byId("resultStep").hidden = false;
     byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -170,7 +171,7 @@ async function writeWithClaude() {
     const { text } = await post("/api/complaint", {
       supplier: current.supplier,
       invoiceNumber: current.invoiceNumber,
-      findings: findings(input).map((f) => f.textDe),
+      findings: findings(input).filter((f) => f.kind !== "by hand").map((f) => f.textDe),
       language: "de",
     });
     byId("complaint").value = text;
