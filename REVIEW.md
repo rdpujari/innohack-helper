@@ -1,14 +1,17 @@
 # Pre-PR review
 
-Reviewed: 8cf64b5f2a6c4edd428d6849edca32637a3a2354
+Reviewed: 8e8ed1eb78c6e77b8f90f6f21e7a5332128885de
 Date: 2026-11-28
 Verdict: PASS
-Reviewer: fresh subagent (at 90c5c97); its two LOW wording fixes checked by the author
+Reviewer: fresh subagent (at 0c72fd4); its findings fixed in 8e8ed1e and checked by the author
 
-Branch docs/readme-wording: README prose made plainer (humanizer pass). The fresh review at 90c5c97 checked
-the reworded facts against site/match.js and cases/cases.json and found nothing false. Its two LOWs are fixed in
-8cf64b5: "Claude only reads" clashed with the Claude-written letter (now "Claude never sets an
-amount"), and "no amount" now reads "no overcharge amount". Docs only. `node checks/all.mjs` passes, 26 of 26.
+Branch site/editorial: the 2-minute pitch deck (pitch/) and a new product page (site/index.html with its own
+home.css; app.html and style.css unchanged). The fresh review checked every number, the e-invoice timeline,
+links, fonts and the deck logic, and found no HIGH. Fixed from its MEDIUMs: the deck opens with a question
+instead of an unbacked claim; "26 tested rules" now reads "26 test cases"; the case tiles show the real outcome
+of each case in cases.json; the letter types once per visit to its slide; "every one gets this invoice" is gone.
+Fixed LOWs: hash clamped, dead code removed, overlapping counter animations cancelled, null check in
+landing.js, OFL licence texts added. `node checks/all.mjs` passes, 26 of 26.
 
 ## Findings
-- LOW README.md:14 Two VAT rounding cases record a team decision rather than an answer worked out by hand.
+- None open.

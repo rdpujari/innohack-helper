@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nachgezählt · Pitch</title>
+<style>
+@font-face { font-family: "Unb"; src: url(fonts/unb800.woff) format("woff"); font-weight: 800; }
+@font-face { font-family: "Unb"; src: url(fonts/unb300.woff) format("woff"); font-weight: 300; }
+@font-face { font-family: "Anton"; src: url(fonts/anton.woff) format("woff"); }
+@font-face { font-family: "Mono"; src: url(fonts/jbmono700.woff) format("woff"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url(fonts/InterVariable.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "News"; src: url(fonts/Newsreader-roman.woff2) format("woff2"); }
+@font-face { font-family: "News"; src: url(fonts/Newsreader-italic.woff2) format("woff2"); font-style: italic; }
+
+:root { --red: #ff3b2f; --amber: #ffb020; --ink: #f4f1ea; --dim: #8f8a80; --green: #2fd27a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+body.cursor { cursor: default; }
+#stage {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+  transform-origin: 0 0; background: #0b0a09; color: var(--ink); font-family: Inter, system-ui, sans-serif;
+}
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .9s ease; }
+.grain { position: absolute; inset: -50%; pointer-events: none; z-index: 50; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(6) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} 100%{transform:translate(1%,3%)} }
+.vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); }
+
+/* the euro counter in the corner, like the reference deck's slide counter */
+#counter { position: absolute; right: 64px; bottom: 50px; z-index: 60; font: 700 30px Mono, monospace; color: rgba(244,241,234,.75); letter-spacing: .02em; transition: color .4s; }
+#counter small { display: block; font: 600 13px Inter; letter-spacing: .14em; text-transform: uppercase; color: rgba(244,241,234,.4); text-align: right; margin-bottom: 4px; }
+#counter.hot { color: var(--red); }
+#counter.hidden { opacity: 0; }
+
+.kicker { font: 600 22px Inter; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.big { font: 800 84px/1.02 Unb; letter-spacing: -.01em; }
+.fade { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.show { opacity: 1; transform: none; }
+
+/* 1. cold open: a receipt prints while the hook lands */
+#s1 { background: radial-gradient(ellipse 60% 80% at 72% 30%, #2a1f14 0%, #0d0b09 55%, #050404 100%); perspective: 1800px; }
+#s1 .copy { position: absolute; left: 120px; top: 0; bottom: 0; width: 980px; display: flex; flex-direction: column; justify-content: center; }
+#s1 .brand { font: 700 24px Mono; color: var(--dim); letter-spacing: .04em; }
+#s1 .brand b { color: var(--ink); }
+#s1 .hook { font: 800 100px/1.02 Unb; letter-spacing: -.015em; margin-top: 40px; }
+#s1 .hook em { font: italic 400 1.08em News; color: var(--red); letter-spacing: 0; }
+#s1 .sub { font: italic 400 38px/1.35 News; color: #cfc8ba; margin-top: 44px; }
+#s1 .roll { position: absolute; left: 1230px; top: 0; width: 520px; height: 1000px; transform: rotateX(16deg) rotateZ(-5deg); transform-origin: 50% 0; }
+#s1 .slipr { position: absolute; left: 0; right: 0; top: 0; background: #f6f3ec; color: #1b1915; font: 500 26px/1.8 Mono; padding: 80px 46px 70px;
+  box-shadow: 0 60px 120px rgba(0,0,0,.7); transform: translateY(-110%); transition: transform 3s cubic-bezier(.25,.8,.3,1) .3s;
+  clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
+#s1.on .slipr { transform: translateY(0); }
+#s1 .slipr .t { text-align: center; font-weight: 700; letter-spacing: .2em; margin-bottom: 26px; }
+#s1 .slipr .r { display: flex; justify-content: space-between; border-bottom: 1px dashed #c9c2b4; }
+#s1 .slipr .x { color: #c62a1f; position: relative; }
+#s1 .slipr .x::after { content: ""; position: absolute; left: -18px; right: -18px; top: -4px; bottom: -4px; border: 3px solid #e2372b; border-radius: 50%; transform: rotate(-4deg) scale(.6); opacity: 0; transition: all .5s cubic-bezier(.3,1.6,.5,1) 2.8s; }
+#s1.on .slipr .x::after { transform: rotate(-4deg) scale(1); opacity: 1; }
+#s1 .slipr .sum { display: flex; justify-content: space-between; font-weight: 700; margin-top: 18px; }
+
+/* 2. three papers on a counter */
+#s2 { background: radial-gradient(ellipse 90% 70% at 55% 80%, #3a2a1c 0%, #1b140e 55%, #0a0806 100%); perspective: 2200px; }
+#s2 .light { position: absolute; inset: 0; background: radial-gradient(ellipse 40% 50% at 62% 30%, rgba(255,214,160,.22), transparent 70%); animation: breathe 6s ease-in-out infinite; }
+@keyframes breathe { 50% { opacity: .7; } }
+#s2 .copy { position: absolute; left: 120px; top: 110px; width: 760px; z-index: 5; }
+#s2 .table { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(48deg) translateY(120px) translateZ(-120px); animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: rotateX(46deg) rotateZ(-2deg) translateY(110px) translateZ(-80px); } }
+.doc { position: absolute; transform-style: preserve-3d; box-shadow: 0 40px 60px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.4);
+  opacity: 0; transition: opacity .9s, transform 1.3s cubic-bezier(.2,.8,.2,1); }
+.doc.in { opacity: 1; }
+.phone { left: 820px; top: 190px; width: 300px; height: 600px; border-radius: 46px; background: #111; padding: 18px; transform: rotateZ(-12deg) translateZ(300px); }
+.phone.in { transform: rotateZ(-12deg) translateZ(4px); }
+.phone .scr { height: 100%; border-radius: 32px; background: #0d1b14; padding: 70px 18px; }
+.bubble { background: #1f5c3f; color: #e8fff1; border-radius: 18px 18px 18px 4px; padding: 16px 18px; font: 19px/1.45 Inter; }
+.bubble small { display: block; color: #9ad4b4; font-size: 14px; margin-top: 8px; text-align: right; }
+.slip { left: 1080px; top: 250px; width: 420px; height: 560px; background: linear-gradient(#f4ecd2, #e9dfbf); color: #2f3b80; padding: 34px 36px; font: 26px/1.75 "Courier New", monospace; transform: rotateZ(7deg) translateZ(300px); }
+.slip.in { transform: rotateZ(7deg) translateZ(2px); }
+.slip b { display: block; font: 700 24px Inter; color: #222; margin-bottom: 14px; }
+.slip .sig { font: italic 44px News; color: #2338a0; margin-top: 26px; transform: rotate(-6deg); }
+.inv { left: 1420px; top: 60px; width: 420px; height: 620px; background: #fbfbf8; color: #222; padding: 34px 32px; font: 19px/1.7 Inter; transform: rotateZ(-4deg) translateZ(300px); }
+.inv.in { transform: rotateZ(-4deg) translateZ(6px); }
+.inv b { display: block; font: 800 26px Unb; margin-bottom: 4px; }
+.inv .row { display: flex; justify-content: space-between; border-bottom: 1px solid #e5e2da; }
+.inv .tot { margin-top: 22px; font-weight: 700; }
+.label { position: absolute; font: 600 18px Inter; letter-spacing: .16em; text-transform: uppercase; color: #f4e4c8; opacity: 0; transition: opacity .8s .5s; }
+.doc.in + .label { opacity: .85; }
+
+/* 3. the line nobody compares */
+#s3 { background: #0b0a09; }
+#s3 .copy { position: absolute; left: 120px; top: 110px; }
+#s3 .grid { position: absolute; left: 120px; right: 120px; top: 330px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 0; }
+#s3 .h { font: 600 22px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 0 0 22px; border-bottom: 1px solid #2a2722; }
+#s3 .c { font: 700 64px Mono; padding: 34px 0; border-bottom: 1px solid #2a2722; transition: color .6s, text-shadow .6s; }
+#s3 .c small { display: block; font: 500 22px Inter; color: var(--dim); margin-top: 8px; }
+#s3 .item { font: 800 64px Unb; }
+#s3.s1 .bad, #s3.s2 .bad2 { color: var(--red); text-shadow: 0 0 40px rgba(255,59,47,.55); }
+#s3 .ok { color: var(--ink); }
+#s3 .note { position: absolute; left: 120px; bottom: 150px; font: 400 40px/1.3 News; font-style: italic; color: #cfc8ba; }
+
+/* 4. the number */
+#s4 { background: radial-gradient(ellipse at 50% 55%, #2a0b08 0%, #0b0a09 70%); display: grid; place-items: center; text-align: center; }
+#s4 .amt { font: 400 330px/0.95 Anton; color: var(--red); letter-spacing: -.01em; text-shadow: 0 0 120px rgba(255,59,47,.35); }
+#s4 .eur { font: 800 .5em Inter; margin-left: .12em; vertical-align: .55em; }
+#s4 .sub { font: 300 44px Unb; color: var(--ink); margin-top: 20px; }
+#s4 .year { margin-top: 70px; font: 400 40px/1.35 News; font-style: italic; color: #cfc8ba; }
+#s4 .year b { font: 700 52px Mono; color: var(--ink); font-style: normal; }
+
+/* 5. the product */
+#s5 { background: radial-gradient(ellipse 80% 70% at 70% 40%, #1b2a55 0%, #0d1224 50%, #07080d 100%); perspective: 2400px; }
+#s5 .copy { position: absolute; left: 120px; top: 150px; width: 760px; z-index: 2; }
+#s5 .mark { font: 800 96px/1 Unb; letter-spacing: -.02em; }
+#s5 .tag { font: 400 46px/1.25 News; font-style: italic; color: #c7d2f0; margin-top: 26px; }
+#s5 .chips { margin-top: 60px; display: flex; flex-direction: column; gap: 16px; }
+#s5 .chips span { font: 600 24px Inter; color: #dfe6ff; padding: 14px 22px; border: 1px solid rgba(200,212,255,.28); border-radius: 999px; width: max-content; background: rgba(255,255,255,.04); }
+#s5 .screen { position: absolute; left: 980px; top: 170px; width: 1180px; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 80px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+  transform: rotateY(-24deg) rotateX(8deg) translateZ(-200px) translateX(260px); opacity: 0;
+  transition: transform 1.6s cubic-bezier(.2,.8,.2,1), opacity 1.2s; }
+#s5 .screen img { display: block; width: 100%; }
+#s5 .screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.22) 45%, transparent 60%); transform: translateX(-120%); }
+#s5.s1 .screen { opacity: 1; transform: rotateY(-16deg) rotateX(6deg) translateZ(0) translateX(0); }
+#s5.s1 .screen::after { animation: sweep 2.2s 1.1s ease forwards; }
+@keyframes sweep { to { transform: translateX(120%); } }
+#s5 .speed { position: absolute; left: 120px; bottom: 120px; font: 700 34px Mono; color: var(--green); }
+
+/* 6. trust */
+#s6 { background: #f2eee6; color: #15130f; }
+#s6 .copy { position: absolute; left: 120px; top: 120px; width: 820px; }
+#s6 .big { color: #15130f; }
+#s6 .big em { font: italic 400 1em News; color: #c2281e; }
+#s6 .lines { margin-top: 50px; font: 400 32px/1.55 Inter; color: #4a453c; }
+#s6 .lines b { color: #15130f; }
+#s6 .tiles { position: absolute; right: 120px; top: 170px; width: 760px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; perspective: 1200px; }
+#s6 .legend { position: absolute; right: 120px; top: 700px; width: 760px; font: 500 18px Inter; color: #6b655a; }
+#s6 .legend b { font: 700 18px Mono; color: #1f8a4c; }
+#s6 .t { height: 104px; border-radius: 10px; background: #fff; box-shadow: 0 14px 24px rgba(40,30,10,.14); display: grid; place-items: center;
+  font: 700 26px Mono; color: #1f8a4c; opacity: 0; transform: rotateX(70deg) translateY(-40px); transition: opacity .5s, transform .7s cubic-bezier(.2,.9,.3,1.2); }
+#s6 .t.hand { color: #b26b00; background: #fff6e2; }
+#s6 .t.over { color: #c8321f; background: #fdecea; }
+#s6 .t.maths { color: #7a3fb0; background: #f2eafb; }
+#s6.s0 .t, #s6.s1 .t { opacity: 1; transform: none; }
+
+/* 7. the letter */
+#s7 { background: radial-gradient(ellipse at 40% 40%, #2b2620, #0d0b09 75%); perspective: 2000px; }
+#s7 .copy { position: absolute; left: 120px; top: 140px; width: 620px; }
+#s7 .paper { position: absolute; left: 820px; top: 90px; width: 900px; height: 900px; background: #fbf8f1; color: #1d1a15; padding: 70px 80px;
+  font: 31px/1.55 News; transform: rotateX(18deg) rotateZ(-3deg); box-shadow: 0 60px 100px rgba(0,0,0,.6); white-space: pre-wrap; }
+#s7 .paper .caret { display: inline-block; width: 3px; height: 1em; background: #c2281e; vertical-align: -3px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* 8. close */
+#s8 { background: #07070a; text-align: center; }
+#s8 .price, #s8 .end { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity .8s, transform .8s; }
+#s8 .price { gap: 34px; }
+#s8 .pr { display: flex; justify-content: space-between; align-items: baseline; gap: 80px; width: 1240px; font: italic 400 54px News; color: #cfc8ba; border-bottom: 1px solid rgba(244,241,234,.14); padding-bottom: 22px; opacity: 0; transform: translateY(20px); transition: opacity .8s, transform .8s; }
+#s8.on .pr { opacity: 1; transform: none; }
+#s8 .pr b { font: 700 52px Mono; color: var(--ink); }
+#s8 .pr.last b { font: 800 52px Unb; color: var(--red); }
+#s8 .end { opacity: 0; transform: scale(.96); }
+#s8.s1 .price { opacity: 0; transform: scale(1.04); }
+#s8.s1 .end { opacity: 1; transform: none; }
+#s8 .n { font: 400 250px/1 Anton; color: var(--ink); }
+#s8 .k { font: 600 26px Inter; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-top: 18px; }
+#s8 .line { margin-top: 90px; font: 800 78px/1.05 Unb; }
+#s8 .line em { font: italic 400 1em News; color: var(--red); }
+#s8 .cta { margin-top: 50px; font: 700 30px Mono; color: var(--green); }
+
+/* presenter overlay: N for notes, T for timer */
+#notes { position: fixed; left: 20px; right: 20px; bottom: 20px; z-index: 100; background: rgba(10,10,12,.92); color: #eee; font: 20px/1.5 Inter;
+  padding: 18px 22px; border-radius: 12px; display: none; border: 1px solid #333; }
+#notes.on { display: block; }
+#notes .meta { color: #ffb020; font: 700 16px Mono; margin-bottom: 6px; }
+#timer { position: fixed; top: 16px; right: 20px; z-index: 100; font: 700 22px Mono; color: #ffb020; background: rgba(0,0,0,.7); padding: 6px 12px; border-radius: 8px; display: none; }
+#timer.on { display: block; }
+#timer.late { color: #ff3b2f; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 -->
+  <section class="slide" id="s1" data-steps="0" data-at="0">
+    <div class="copy">
+      <div class="brand"><b>Nachgezählt</b> · #INNOHACK 2026</div>
+      <div class="hook">What if your<br />café pays for<br />butter that<br /><em>never came?</em></div>
+      <div class="sub">Would anyone notice? The invoice looks fine.</div>
+    </div>
+    <div class="roll"><div class="slipr">
+      <div class="t">RECHNUNG</div>
+      <div class="r"><span>Butter</span><span class="x">25 kg</span></div>
+      <div class="r"><span>× 6,40 €</span><span>160,00</span></div>
+      <div class="r"><span>Vollmilch 30 l</span><span>34,50</span></div>
+      <div class="r"><span>Quark 10 kg</span><span>24,00</span></div>
+      <div class="r"><span>Netto</span><span>218,50</span></div>
+      <div class="r"><span>MwSt 7 %</span><span>15,30</span></div>
+      <div class="sum"><span>BRUTTO</span><span>233,80 €</span></div>
+    </div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" id="s2" data-steps="3" data-at="12">
+    <div class="light"></div>
+    <div class="copy fade" data-show="0">
+      <div class="kicker">Thursday, 6:40 a.m.</div>
+      <div class="big" style="margin-top:22px">Three papers.<br />Three places.<br />One week apart.</div>
+    </div>
+    <div class="table">
+      <div class="doc phone" data-in="1"><div class="scr"><div class="bubble">Bitte für Donnerstag: 20 kg Butter zu 6,10 €/kg wie besprochen, 30 l Vollmilch, 10 kg Quark.<small>Mo 18:42 ✓✓</small></div></div></div>
+      <div class="doc slip" data-in="2"><b>LIEFERSCHEIN LS-5521</b>Butter 20 kg<br />Vollmilch 30 l<br />Speisequark 10 kg<div class="sig">Anna</div></div>
+      <div class="doc inv" data-in="3"><b>RECHNUNG</b><span style="color:#888;font-size:16px">RE-2026-1187 · Molkerei Musterhof</span><br /><br />
+        <div class="row"><span>Butter 25 kg × 6,40</span><span>160,00</span></div>
+        <div class="row"><span>Vollmilch 30 l × 1,15</span><span>34,50</span></div>
+        <div class="row"><span>Quark 10 kg × 2,40</span><span>24,00</span></div>
+        <div class="row tot"><span>Brutto</span><span>233,80 €</span></div></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" id="s3" data-steps="2" data-at="27">
+    <div class="copy"><div class="kicker">The line nobody checks</div><div class="big" style="margin-top:18px;font-size:72px">Comparing them takes an evening.<br />So the bill gets paid.</div></div>
+    <div class="grid">
+      <div class="h">Item</div><div class="h">WhatsApp order</div><div class="h">Delivery note</div><div class="h">Invoice</div>
+      <div class="c item">Butter</div>
+      <div class="c ok">20 kg<br />6,10 €<small>ordered, agreed per kg</small></div>
+      <div class="c ok">20 kg<br /><span style="opacity:0">-</span><small>arrived, signed</small></div>
+      <div class="c"><span class="bad">25 kg</span><br /><span class="bad2">6,40 €</span><small>billed</small></div>
+    </div>
+    <div class="note">5 kg that never arrived. 30 cents a kilo nobody agreed to.</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" id="s4" data-steps="1" data-at="42" data-euro="38">
+    <div>
+      <div class="amt">38,00<span class="eur">€</span></div>
+      <div class="sub">too much. One invoice. One supplier.</div>
+      <div class="year fade" data-show="1">Once a week, that is <b>1.976 €</b> a year<br />for butter that never came.</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" id="s5" data-steps="2" data-at="55" data-euro="38">
+    <div class="copy">
+      <div class="kicker" style="color:#8ea3d8">Introducing</div>
+      <div class="mark" style="margin-top:20px">Nachgezählt</div>
+      <div class="tag">Pay suppliers only<br />for what arrived.</div>
+      <div class="chips"><span class="fade" data-show="1">A reader for all three papers</span><span class="fade" data-show="1" style="transition-delay:.35s">A checker that knows the rules</span><span class="fade" data-show="1" style="transition-delay:.7s">A letter writer, in German</span></div>
+    </div>
+    <div class="screen"><img src="check.jpg" alt="Nachgezählt check showing 38,00 € too much" /></div>
+    <div class="speed fade" data-show="2">Read in about 8 seconds. Checked to the cent.</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" id="s6" data-steps="1" data-at="75" data-euro="38">
+    <div class="copy">
+      <div class="kicker">Why you can trust it</div>
+      <div class="big" style="margin-top:20px">The AI reads.<br /><em>Rules decide.</em></div>
+      <div class="lines fade" data-show="1">Claude only turns the papers into lines.<br /><b>Fixed rules</b> work out every euro, to the cent.<br /><b>26 test cases</b> check them, each answer worked out by hand.<br />Can't compare kilos to crates? It says <b>check by hand</b>.<br />It never guesses.</div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="legend fade" data-show="1">One tile per test case: <b>✓</b> correct · <b style="color:#c8321f">€</b> billed too much · <b style="color:#b26b00">?</b> check by hand · <b style="color:#7a3fb0">Σ</b> totals wrong</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" id="s7" data-steps="1" data-at="92" data-euro="38">
+    <div class="copy">
+      <div class="kicker">Then</div>
+      <div class="big" style="margin-top:20px">The letter<br />writes itself.</div>
+      <div class="lines fade" data-show="1" style="margin-top:40px;font:400 34px/1.45 News;font-style:italic;color:#cfc8ba">In German. With the numbers.<br />You read it, you send it.</div>
+    </div>
+    <div class="paper" id="letter"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide" id="s8" data-steps="1" data-at="106" data-euro="38">
+    <div class="price">
+      <div class="pr"><span>Butter, 20 kg</span><b>122,00 €</b></div>
+      <div class="pr" style="transition-delay:.6s"><span>A signed delivery note</span><b>0,00 €</b></div>
+      <div class="pr last" style="transition-delay:1.2s"><span>Paying only for what arrived</span><b>Nachgezählt.</b></div>
+    </div>
+    <div class="end">
+      <div class="n">239.221</div>
+      <div class="k">hospitality businesses in Germany · Destatis 2024</div>
+      <div class="line">Pay suppliers only<br />for <em>what arrived.</em></div>
+      <div class="cta">Live demo now</div>
+    </div>
+  </section>
+
+  <div id="counter" class="hidden"><small>Found too much</small><span id="euro">0,00 €</span></div>
+  <div class="vignette"></div><div class="grain"></div>
+</div>
+<div id="timer">0:00</div>
+<div id="notes"><div class="meta" id="notesMeta"></div><div id="notesText"></div></div>
+
+<script>
+// Spoken script, about 250 words for 2:00. "at" is the second each slide should start.
+const NOTES = [
+  "Quick question. Who here has ever checked a supplier invoice line by line? ... Exactly. Most café owners don't have time either.",
+  "A café orders on WhatsApp: twenty kilos of butter at six-ten, as agreed. [click] Thursday morning the driver drops the goods and a paper slip. [click] A week later, the invoice arrives by email.",
+  "Three papers, three places. Putting them side by side takes an evening nobody has. [click] So nobody sees this: twenty-five kilos billed, twenty delivered. [click] And six-forty a kilo instead of six-ten.",
+  "Thirty-eight euros too much. On one invoice. [click] Once a week, that's almost two thousand euros a year. For butter that never came.",
+  "So we built three things. [click] A reader for all three papers. A checker that knows the rules. A letter writer. Three things? No. One tool: Nachgezählt. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every business must accept since 2025. Read in about eight seconds.",
+  "Why trust it? The AI only reads. Fixed rules decide every euro, to the cent, and twenty-six test cases check them. [click] If it can't compare something, kilos against crates, it says check by hand. It never guesses.",
+  "Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it.",
+  "Butter, twenty kilos: a hundred twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one pays supplier invoices. Let me show you live.",
+];
+const LETTER = "An: Molkerei Musterhof\n\nSehr geehrte Damen und Herren,\n\nbeim Abgleich Ihrer Rechnung RE-2026-1187 ist uns aufgefallen:\n\n- Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.\n- Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.\n\nBitte senden Sie uns eine korrigierte Rechnung.\nVielen Dank.";
+
+const stage = document.getElementById("stage");
+const slides = [...document.querySelectorAll(".slide")];
+let cur = 0, step = 0, started = null, typing = null, lastSlide = -1;
+
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+}
+addEventListener("resize", fit); fit();
+
+// 26 case tiles; one case per rule, the by-hand ones in amber
+const tiles = document.getElementById("tiles");
+// one tile per case in cases/cases.json: ok, overcharged, check by hand, invoice maths wrong
+const OUTCOMES = "ok over hand maths hand hand ok over over ok ok hand ok ok hand hand hand over over hand maths maths over over over maths".split(" ");
+for (let i = 0; i < OUTCOMES.length; i++) {
+  const t = document.createElement("div");
+  t.className = "t " + OUTCOMES[i];
+  t.textContent = { ok: "✓", over: "€", hand: "?", maths: "Σ" }[OUTCOMES[i]];
+  t.style.transitionDelay = (i * 45) + "ms";
+  tiles.append(t);
+}
+
+let shown = 0, countRun = 0;
+function countTo(target) {
+  const el = document.getElementById("euro"), from = shown, t0 = performance.now(), run = ++countRun;
+  const tick = (t) => {
+    if (run !== countRun) return;
+    const p = Math.min(1, (t - t0) / 1400), v = from + (target - from) * (1 - Math.pow(1 - p, 3));
+    el.textContent = v.toFixed(2).replace(".", ",") + " €";
+    if (p < 1) requestAnimationFrame(tick); else shown = target;
+  };
+  requestAnimationFrame(tick);
+}
+
+function typeLetter(on) {
+  const box = document.getElementById("letter");
+  clearInterval(typing);
+  if (!on) { box.textContent = ""; return; }
+  let i = 0;
+  typing = setInterval(() => {
+    i += 3; box.innerHTML = LETTER.slice(0, i).replace(/&/g, "&amp;").replace(/</g, "&lt;") + '<span class="caret"></span>';
+    if (i >= LETTER.length) clearInterval(typing);
+  }, 28);
+}
+
+function render() {
+  slides.forEach((s, i) => {
+    s.classList.toggle("on", i === cur);
+    for (let k = 0; k <= 4; k++) s.classList.toggle("s" + k, i === cur && step >= k && k > 0 || (k === 0 && i === cur));
+  });
+  const s = slides[cur];
+  s.querySelectorAll("[data-show]").forEach((el) => el.classList.toggle("show", step >= +el.dataset.show));
+  s.querySelectorAll("[data-in]").forEach((el) => el.classList.toggle("in", step >= +el.dataset.in));
+  const counter = document.getElementById("counter");
+  counter.classList.toggle("hidden", cur < 2);
+  const target = cur === 2 ? (step >= 2 ? 38 : step >= 1 ? 32 : 0) : (+s.dataset.euro || 0);
+  counter.classList.toggle("hot", target > 0);
+  if (target !== shown) countTo(target);
+  if (cur !== lastSlide) typeLetter(cur === 6);
+  lastSlide = cur;
+  document.getElementById("notesMeta").textContent = `Slide ${cur + 1}/${slides.length} · step ${step}/${s.dataset.steps} · start at ${fmt(+s.dataset.at)}`;
+  document.getElementById("notesText").textContent = NOTES[cur];
+}
+
+function go(d) {
+  if (!started) started = performance.now();
+  const max = +slides[cur].dataset.steps;
+  if (d > 0) { if (step < max) step++; else if (cur < slides.length - 1) { cur++; step = 0; } }
+  else { if (step > 0) step--; else if (cur > 0) { cur--; step = +slides[cur].dataset.steps; } }
+  render();
+}
+
+const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+setInterval(() => {
+  const el = document.getElementById("timer");
+  const sec = started ? (performance.now() - started) / 1000 : 0;
+  el.textContent = fmt(sec) + " / 2:00";
+  el.classList.toggle("late", sec > +slides[cur].dataset.at + 18 || sec > 120);
+}, 250);
+
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "ArrowDown", " ", "PageDown", "Enter"].includes(e.key)) { e.preventDefault(); go(1); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(-1); }
+  else if (e.key === "n" || e.key === "N") document.getElementById("notes").classList.toggle("on");
+  else if (e.key === "t" || e.key === "T") document.getElementById("timer").classList.toggle("on");
+  else if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (e.key === "r" || e.key === "R") { cur = 0; step = 0; started = null; shown = 0; countRun++; lastSlide = -1; document.getElementById("euro").textContent = "0,00 €"; render(); }
+  else if (e.key === "Home") { cur = 0; step = 0; render(); }
+});
+addEventListener("click", () => go(1));
+addEventListener("mousemove", () => { document.body.classList.add("cursor"); clearTimeout(window._c); window._c = setTimeout(() => document.body.classList.remove("cursor"), 1500); });
+
+// #3 opens slide 3, #3.1 opens slide 3 at step 1 (for checking a single slide)
+const m = /^#(\d+)(?:\.(\d+))?$/.exec(location.hash);
+if (m) { cur = Math.max(0, Math.min(slides.length - 1, +m[1] - 1)); step = Math.min(+slides[cur].dataset.steps, +(m[2] || 0)); }
+render();
+</script>
+</body>
+</html>
