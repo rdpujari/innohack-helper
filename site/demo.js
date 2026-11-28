@@ -24,9 +24,9 @@ export const DEMOS = [
     title: "Bakery delivery: all correct",
     supplier: "Bäckerei Kornfeld",
     invoiceNumber: "2026-4410",
-    orderText: "Telefon, Di 24.11.: 60 Brötchen zu 0,45 €, 4 Bauernbrote zu 3,20 €, wie immer.",
-    deliveryText: "Lieferschein 8812: 60 Brötchen, 4 Bauernbrote",
-    invoiceText: "Rechnung 2026-4410\n60 Brötchen × 0,45 € = 27,00 €\n4 Bauernbrot × 3,20 € = 12,80 €\nNetto 39,80 €\nUSt 7 % 2,79 €\nBrutto 42,59 €",
+    orderText: "Telefon, Di 24.11.: 60 Stk Brötchen zu 0,45 €, 4 Stk Bauernbrot zu 3,20 €, wie immer.",
+    deliveryText: "Lieferschein 8812: 60 Stk Brötchen, 4 Stk Bauernbrot",
+    invoiceText: "Rechnung 2026-4410\n60 Stk Brötchen × 0,45 € = 27,00 €\n4 Stk Bauernbrot × 3,20 € = 12,80 €\nNetto 39,80 €\nUSt 7 % 2,79 €\nBrutto 42,59 €",
     lines: [
       { item: "Brötchen", orderUnit: "Stück", deliveryUnit: "Stück", invoiceUnit: "Stück", orderedQty: 60, agreedPrice: 0.45, deliveredQty: 60, billedQty: 60, billedPrice: 0.45, vatRate: 0.07 },
       { item: "Bauernbrot", orderUnit: "Stück", deliveryUnit: "Stück", invoiceUnit: "Stück", orderedQty: 4, agreedPrice: 3.2, deliveredQty: 4, billedQty: 4, billedPrice: 3.2, vatRate: 0.07 },

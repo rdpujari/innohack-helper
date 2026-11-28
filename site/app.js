@@ -83,6 +83,29 @@ function readLines() {
   });
 }
 
+// The check uses the lines table, never the document text. When a document changes after the table was
+// filled, the table is out of date: say so, and do not check until the lines are read again or corrected.
+let documentsChanged = false;
+// What the documents looked like when the lines were last filled from them (sample or extraction).
+let linesFrom = "";
+function documentsNow() {
+  const file = byId("deliveryImage").files[0];
+  return JSON.stringify([byId("orderText").value, byId("deliveryText").value, byId("invoiceText").value, file ? [file.name, file.size, file.lastModified] : null]);
+}
+function markDocumentsChanged(changed) {
+  documentsChanged = changed;
+  const note = byId("staleNote");
+  note.hidden = !changed;
+  if (!changed && byId("error").textContent === note.textContent) showError("");
+  if (changed) {
+    byId("resultStep").hidden = true;
+    for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
+    note.textContent = aiOnline
+      ? "The documents changed. Click Run check to read them again and review the new lines, or correct the lines below."
+      : "The documents changed. This public demo cannot read them: change the numbers in the lines below, or run Nachgezählt on your laptop to read documents.";
+  }
+}
+
 function loadDemo(demo) {
   setParty(demo.supplier, demo.invoiceNumber);
   byId("orderText").value = demo.orderText;
@@ -93,6 +116,8 @@ function loadDemo(demo) {
   byId("readNotes").replaceChildren();
   setLines(demo.lines, demo.invoice);
   showError("");
+  linesFrom = documentsNow();
+  markDocumentsChanged(false);
 }
 
 // Supplier and invoice number for the letter: shown in the form, so the owner can correct them.
@@ -131,6 +156,7 @@ function runCheck() {
     if (input.lines.some((l) => typeof l.vatRate === "number" && l.vatRate >= 1)) {
       throw new Error("VAT is a decimal: type 0.07 for 7 % and 0.19 for 19 %.");
     }
+    if (documentsChanged) throw new Error(byId("staleNote").textContent);
     const result = check(input);
     markCells(input.lines);
     const found = findings(input);
@@ -180,8 +206,18 @@ async function readWithClaude() {
   const button = byId("read");
   button.disabled = true;
   button.textContent = "Extracting…";
+  // While Claude reads, the lines and Run check are locked, so no hand correction is overwritten by the reading.
+  byId("check").disabled = true;
+  const lineInputs = [
+    ...byId("lines").querySelectorAll("input, button"),
+    ...byId("demos").querySelectorAll("button"),
+    ...["addLine", "net", "vat", "gross", "supplierName", "invoiceNumber"].map(byId),
+  ];
+  for (const el of lineInputs) el.disabled = true;
   try {
     const file = byId("deliveryImage").files[0];
+    // The lines answer the documents as they are now. A document edited while Claude reads keeps them out of date.
+    const sent = documentsNow();
     const reading = await post("/api/read", {
       orderText: byId("orderText").value,
       deliveryText: byId("deliveryText").value,
@@ -190,12 +226,16 @@ async function readWithClaude() {
     });
     setParty(reading.supplier, reading.invoiceNumber);
     setLines(reading.lines, reading.invoice);
+    linesFrom = sent;
+    markDocumentsChanged(documentsNow() !== sent);
     byId("readNotes").replaceChildren(...reading.notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
   } catch (problem) {
     showError(problem.message);
   } finally {
     button.disabled = !aiOnline;
     button.textContent = "Extract lines";
+    byId("check").disabled = false;
+    for (const el of lineInputs) el.disabled = false;
   }
 }
 
@@ -247,45 +287,44 @@ for (const demo of DEMOS) {
   byId("demos").append(b);
 }
 byId("addLine").addEventListener("click", () => { addRow(); byId("resultStep").hidden = true; });
-// Motion: the hero documents flatten and fan out as you scroll; sections slide in once.
-// Nothing moves when the system asks for reduced motion.
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.documentElement.classList.add("motion");
-  const stage = byId("stage");
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.55)));
-    stage.style.setProperty("--p", p.toFixed(3));
-  };
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
-  byId("stage").closest(".hero").addEventListener("pointermove", (e) => {
-    stage.style.setProperty("--mx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
-    stage.style.setProperty("--my", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
-  });
-  const seen = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add("in"); seen.unobserve(entry.target); }
-  }, { threshold: 0.08 });
-  for (const el of document.querySelectorAll(".reveal")) seen.observe(el);
-}
-// The hero button runs the dairy sample end to end and shows the findings.
-byId("heroTry").addEventListener("click", () => {
-  byId("demos").querySelector("button").click();
-  byId("check").click();
-  byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
-});
 // Any change to the lines or the invoice fields makes the shown result old: hide it until the next check.
 for (const id of ["lines", "net", "vat", "gross", "supplierName", "invoiceNumber"]) {
   byId(id).addEventListener("input", () => { byId("resultStep").hidden = true; });
+}
+// Correcting a line by hand means the owner has taken over the lines from the documents.
+byId("lines").addEventListener("input", () => { linesFrom = documentsNow(); markDocumentsChanged(false); });
+for (const id of ["orderText", "deliveryText", "invoiceText", "deliveryImage"]) {
+  const event = id === "deliveryImage" ? "change" : "input";
+  byId(id).addEventListener(event, () => markDocumentsChanged(documentsNow() !== linesFrom));
 }
 byId("deliveryImage").addEventListener("change", (e) => {
   const file = e.target.files[0];
   byId("photoName").textContent = file ? file.name : "Add a photo of the delivery note";
 });
-byId("check").addEventListener("click", runCheck);
+// Changed documents are read again before the check, so the answer always follows what the documents say now.
+byId("check").addEventListener("click", async () => {
+  if (documentsChanged && aiOnline) {
+    await readWithClaude();
+    // The owner reviews the new lines before any result: the check runs on the next click.
+    if (!documentsChanged && byId("error").textContent === "") {
+      const note = byId("staleNote");
+      note.textContent = "The lines were read again from the changed documents. Review them below, then click Run check.";
+      note.hidden = false;
+      byId("lines").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    return;
+  }
+  byId("staleNote").hidden = !documentsChanged;
+  runCheck();
+});
 byId("read").addEventListener("click", readWithClaude);
 byId("writeAi").addEventListener("click", writeWithClaude);
 byId("copy").addEventListener("click", () => navigator.clipboard.writeText(byId("complaint").value));
 loadDemo(DEMOS[0]);
 detectAi();
+
+// Linked from the product page as app.html#sample: run the dairy sample end to end and show the findings.
+if (location.hash === "#sample") {
+  byId("demos").querySelector("button").click();
+  byId("check").click();
+}
