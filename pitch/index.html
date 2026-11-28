@@ -48,7 +48,7 @@ body.cursor { cursor: default; }
 #s1 .hook { font: 800 100px/1.02 Unb; letter-spacing: -.015em; margin-top: 40px; }
 #s1 .hook em { font: italic 400 1.08em News; color: var(--red); letter-spacing: 0; }
 #s1 .sub { font: italic 400 38px/1.35 News; color: #cfc8ba; margin-top: 44px; }
-#s1 .roll { position: absolute; left: 1230px; top: 0; width: 520px; height: 1000px; transform: rotateX(16deg) rotateZ(-5deg); transform-origin: 50% 0; }
+#s1 .roll { position: absolute; left: 1200px; top: 150px; width: 520px; height: 1000px; transform: rotateX(16deg) rotateZ(-5deg); transform-origin: 50% 0; }
 #s1 .slipr { position: absolute; left: 0; right: 0; top: 0; background: #f6f3ec; color: #1b1915; font: 500 26px/1.8 Mono; padding: 80px 46px 70px;
   box-shadow: 0 60px 120px rgba(0,0,0,.7); transform: translateY(-110%); transition: transform 3s cubic-bezier(.25,.8,.3,1) .3s;
   clip-path: polygon(0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%, 80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%, 50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%, 20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%); }
@@ -70,16 +70,16 @@ body.cursor { cursor: default; }
 .doc { position: absolute; transform-style: preserve-3d; box-shadow: 0 40px 60px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.4);
   opacity: 0; transition: opacity .9s, transform 1.3s cubic-bezier(.2,.8,.2,1); }
 .doc.in { opacity: 1; }
-.phone { left: 820px; top: 190px; width: 300px; height: 600px; border-radius: 46px; background: #111; padding: 18px; transform: rotateZ(-12deg) translateZ(300px); }
+.phone { left: 760px; top: 230px; width: 280px; height: 560px; border-radius: 46px; background: #111; padding: 18px; transform: rotateZ(-12deg) translateZ(300px); }
 .phone.in { transform: rotateZ(-12deg) translateZ(4px); }
 .phone .scr { height: 100%; border-radius: 32px; background: #0d1b14; padding: 70px 18px; }
 .bubble { background: #1f5c3f; color: #e8fff1; border-radius: 18px 18px 18px 4px; padding: 16px 18px; font: 19px/1.45 Inter; }
 .bubble small { display: block; color: #9ad4b4; font-size: 14px; margin-top: 8px; text-align: right; }
-.slip { left: 1080px; top: 250px; width: 420px; height: 560px; background: linear-gradient(#f4ecd2, #e9dfbf); color: #2f3b80; padding: 34px 36px; font: 26px/1.75 "Courier New", monospace; transform: rotateZ(7deg) translateZ(300px); }
+.slip { left: 1090px; top: 260px; width: 360px; height: 520px; background: linear-gradient(#f4ecd2, #e9dfbf); color: #2f3b80; padding: 34px 36px; font: 26px/1.75 "Courier New", monospace; transform: rotateZ(7deg) translateZ(300px); }
 .slip.in { transform: rotateZ(7deg) translateZ(2px); }
 .slip b { display: block; font: 700 24px Inter; color: #222; margin-bottom: 14px; }
 .slip .sig { font: italic 44px News; color: #2338a0; margin-top: 26px; transform: rotate(-6deg); }
-.inv { left: 1420px; top: 60px; width: 420px; height: 620px; background: #fbfbf8; color: #222; padding: 34px 32px; font: 19px/1.7 Inter; transform: rotateZ(-4deg) translateZ(300px); }
+.inv { left: 1480px; top: 200px; width: 360px; height: 560px; background: #fbfbf8; color: #222; padding: 34px 32px; font: 19px/1.7 Inter; transform: rotateZ(-4deg) translateZ(300px); }
 .inv.in { transform: rotateZ(-4deg) translateZ(6px); }
 .inv b { display: block; font: 800 26px Unb; margin-bottom: 4px; }
 .inv .row { display: flex; justify-content: space-between; border-bottom: 1px solid #e5e2da; }
@@ -90,7 +90,7 @@ body.cursor { cursor: default; }
 /* 3. the line nobody compares */
 #s3 { background: #0b0a09; }
 #s3 .copy { position: absolute; left: 120px; top: 110px; }
-#s3 .grid { position: absolute; left: 120px; right: 120px; top: 330px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 0; }
+#s3 .grid { position: absolute; left: 120px; right: 120px; top: 400px; display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 0; }
 #s3 .h { font: 600 22px Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 0 0 22px; border-bottom: 1px solid #2a2722; }
 #s3 .c { font: 700 64px Mono; padding: 34px 0; border-bottom: 1px solid #2a2722; transition: color .6s, text-shadow .6s; }
 #s3 .c small { display: block; font: 500 22px Inter; color: var(--dim); margin-top: 8px; }
@@ -114,7 +114,7 @@ body.cursor { cursor: default; }
 #s5 .tag { font: 400 46px/1.25 News; font-style: italic; color: #c7d2f0; margin-top: 26px; }
 #s5 .chips { margin-top: 60px; display: flex; flex-direction: column; gap: 16px; }
 #s5 .chips span { font: 600 24px Inter; color: #dfe6ff; padding: 14px 22px; border: 1px solid rgba(200,212,255,.28); border-radius: 999px; width: max-content; background: rgba(255,255,255,.04); }
-#s5 .screen { position: absolute; left: 980px; top: 170px; width: 1180px; border-radius: 18px; overflow: hidden;
+#s5 .screen { position: absolute; left: 930px; top: 200px; width: 900px; border-radius: 18px; overflow: hidden;
   box-shadow: 0 80px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
   transform: rotateY(-24deg) rotateX(8deg) translateZ(-200px) translateX(260px); opacity: 0;
   transition: transform 1.6s cubic-bezier(.2,.8,.2,1), opacity 1.2s; }
@@ -135,7 +135,7 @@ body.cursor { cursor: default; }
 #s6 .tiles { position: absolute; right: 120px; top: 170px; width: 760px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; perspective: 1200px; }
 #s6 .legend { position: absolute; right: 120px; top: 700px; width: 760px; font: 500 18px Inter; color: #6b655a; }
 #s6 .legend b { font: 700 18px Mono; color: #1f8a4c; }
-#s6 .t { height: 104px; border-radius: 10px; background: #fff; box-shadow: 0 14px 24px rgba(40,30,10,.14); display: grid; place-items: center;
+#s6 .t { height: 86px; border-radius: 10px; background: #fff; box-shadow: 0 14px 24px rgba(40,30,10,.14); display: grid; place-items: center;
   font: 700 26px Mono; color: #1f8a4c; opacity: 0; transform: rotateX(70deg) translateY(-40px); transition: opacity .5s, transform .7s cubic-bezier(.2,.9,.3,1.2); }
 #s6 .t.hand { color: #b26b00; background: #fff6e2; }
 #s6 .t.over { color: #c8321f; background: #fdecea; }
@@ -145,7 +145,7 @@ body.cursor { cursor: default; }
 /* 7. the letter */
 #s7 { background: radial-gradient(ellipse at 40% 40%, #2b2620, #0d0b09 75%); perspective: 2000px; }
 #s7 .copy { position: absolute; left: 120px; top: 140px; width: 620px; }
-#s7 .paper { position: absolute; left: 820px; top: 90px; width: 900px; height: 900px; background: #fbf8f1; color: #1d1a15; padding: 70px 80px;
+#s7 .paper { position: absolute; left: 800px; top: 110px; width: 860px; height: 800px; background: #fbf8f1; color: #1d1a15; padding: 70px 80px;
   font: 31px/1.55 News; transform: rotateX(18deg) rotateZ(-3deg); box-shadow: 0 60px 100px rgba(0,0,0,.6); white-space: pre-wrap; }
 #s7 .paper .caret { display: inline-block; width: 3px; height: 1em; background: #c2281e; vertical-align: -3px; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -183,7 +183,7 @@ body.cursor { cursor: default; }
   <!-- 1 -->
   <section class="slide" id="s1" data-steps="0" data-at="0">
     <div class="copy">
-      <div class="brand"><b>Nachgezählt</b> · #INNOHACK 2026</div>
+      <div class="brand"><b>Nachgezählt</b> · Team Parkour · #INNOHACK 2026</div>
       <div class="hook">What if your<br />café pays for<br />butter that<br /><em>never came?</em></div>
       <div class="sub">Would anyone notice? The invoice looks fine.</div>
     </div>
@@ -256,7 +256,7 @@ body.cursor { cursor: default; }
     <div class="copy">
       <div class="kicker">Why you can trust it</div>
       <div class="big" style="margin-top:20px">The AI reads.<br /><em>Rules decide.</em></div>
-      <div class="lines fade" data-show="1">Claude only turns the papers into lines.<br /><b>Fixed rules</b> work out every euro, to the cent.<br /><b>26 test cases</b> check them, each answer worked out by hand.<br />Can't compare kilos to crates? It says <b>check by hand</b>.</div>
+      <div class="lines fade" data-show="1">Claude only turns the papers into lines.<br /><b>Fixed rules</b> work out every euro, to the cent.<br /><b>26 test cases</b> check them.<br />Every answer worked out by hand.<br />Can't compare kilos to crates? It says <b>check by hand</b>.</div>
     </div>
     <div class="tiles" id="tiles"></div>
     <div class="legend fade" data-show="1">One tile per test case: <b>✓</b> correct · <b style="color:#c8321f">€</b> billed too much · <b style="color:#b26b00">?</b> check by hand · <b style="color:#7a3fb0">Σ</b> totals wrong</div>
@@ -301,7 +301,7 @@ const NOTES = [
   "Three papers, three places. Putting them side by side takes an evening nobody has. [click] So nobody sees this: twenty-five kilos billed, twenty delivered. [click] And six-forty a kilo instead of six-ten.",
   "Thirty-eight euros too much, on one invoice. [click] If that happens every week, it's almost two thousand euros a year, from one supplier.",
   "So we built three things. [click] A reader for all three papers. A checker that knows the rules. A letter writer. Three things? No. One tool: Nachgezählt. [click] Snap the delivery note, drop in the order and the invoice, even the e-invoice XML every business must accept since 2025. Read in about eight seconds.",
-  "Why trust it? The AI only reads. Fixed rules decide every euro, to the cent, and twenty-six test cases check them. [click] If it can't compare something, kilos against crates, it says check by hand.",
+  "Why trust it? The AI only reads. Fixed rules decide every euro, to the cent. Twenty-six test cases check them, and the site only goes live when all of them pass. [click] If it can't compare something, kilos against crates, it says check by hand.",
   "Then the complaint letter writes itself, in German, with the numbers. [click] The owner reads it and sends it.",
   "Butter, twenty kilos: a hundred twenty-two euros. A signed delivery note: free. Paying only for what arrived: Nachgezählt. [click] Germany has 239,221 hospitality businesses. Every one pays supplier invoices. Let me show you live.",
 ];

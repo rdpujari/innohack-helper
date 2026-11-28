@@ -1,12 +1,14 @@
 # Pre-PR review
 
-Reviewed: 3729c804698069e3d0bff90b8b130ef159a179e0
+Reviewed: 23a2d237cf85fad2dc1ca0f1e161e7a146987340
 Date: 2026-11-28
 Verdict: PASS
-Reviewer: author (docs only, 2 lines)
+Reviewer: author (layout only, checked in screenshots of every slide step at 1920x1080)
 
-Branch docs/team: names the members of Team Parkour (Prem, Kushal, Jibin and Rohit) in README.md and PITCH.md,
-as given by the team. No code, case or check changed. `node checks/all.mjs` passes, 26 of 26.
+Branch pitch/layout: moves and resizes elements in pitch/index.html so nothing overlaps or is cut off
+(slides 1, 2, 3, 5, 6, 7), adds the team name to the title slide, and adds one true sentence to the trust
+slide notes (the pipeline only publishes when all cases pass). pitch/ is not deployed. `node checks/all.mjs`
+passes, 26 of 26.
 
 ## Findings
 - None.
