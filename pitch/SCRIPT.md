@@ -29,7 +29,7 @@ So we built three things. [click] A reader for all three papers. A checker that 
 
 ## 1:15  6. Why trust it
 
-Why trust it? The AI only reads. Fixed rules decide every euro, to the cent. Twenty-six test cases check them, and the site only goes live when all of them pass. [click] If it can't compare something, kilos against crates, it says check by hand.
+Why trust it? The AI only reads the papers. [click] Fixed rules set every euro, to the cent. Twenty-six test cases check them, and nothing goes live unless all of them pass. And kilos against crates? It won't guess. It flags the line.
 
 ## 1:32  7. The letter
 
