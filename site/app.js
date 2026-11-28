@@ -100,7 +100,9 @@ function runCheck() {
     const verdict = byId("verdict");
     verdict.className = `verdict ${result.status.replace(/ /g, "-")}`;
     verdict.textContent =
-      result.status === "overcharged" ? `${euro.format(result.overcharge)} too much on this invoice.`
+      result.status === "overcharged"
+        ? `${euro.format(result.overcharge)} too much on this invoice.` +
+          (result.linesToCheckByHand > 0 || result.invoiceMathsOk === false ? " More to check below." : "")
       : result.status === "invoice maths wrong" ? "The invoice does not add up. Check the totals and VAT."
       : result.status === "check by hand" ? "Some of this invoice cannot be compared. Check the lines below by hand."
       : "This invoice matches the order and the delivery note.";

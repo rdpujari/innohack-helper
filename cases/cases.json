@@ -3,77 +3,245 @@
     "name": "Correct invoice: butter as ordered, delivered and agreed",
     "input": {
       "lines": [
-        { "item": "Butter", "orderUnit": "kg", "deliveryUnit": "kg", "invoiceUnit": "kg", "orderedQty": 20, "agreedPrice": 6.1, "deliveredQty": 20, "billedQty": 20, "billedPrice": 6.1, "vatRate": 0.07 }
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 122.0, "vat": 8.54, "gross": 130.54 }
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 130.54
+      }
     },
-    "expected": { "status": "ok", "overcharge": 0, "invoiceMathsOk": true, "linesToCheckByHand": 0 },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0
+    },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
   },
   {
     "name": "Butter: 5 kg billed but not delivered, and 0.30 €/kg above the agreed price",
     "input": {
       "lines": [
-        { "item": "Butter", "orderUnit": "kg", "deliveryUnit": "kg", "invoiceUnit": "kg", "orderedQty": 20, "agreedPrice": 6.1, "deliveredQty": 20, "billedQty": 25, "billedPrice": 6.4, "vatRate": 0.07 }
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 25,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 160.0, "vat": 11.2, "gross": 171.2 }
+      "invoice": {
+        "net": 160,
+        "vat": 11.2,
+        "gross": 171.2
+      }
     },
-    "expected": { "status": "overcharged", "overcharge": 38, "quantityOvercharge": 32, "priceOvercharge": 6, "invoiceMathsOk": true },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 38,
+      "quantityOvercharge": 32,
+      "priceOvercharge": 6,
+      "invoiceMathsOk": true
+    },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
   },
   {
     "name": "Units differ: kg ordered, crates delivered and billed",
     "input": {
       "lines": [
-        { "item": "Tomaten", "orderUnit": "kg", "deliveryUnit": "Kiste", "invoiceUnit": "Kiste", "orderedQty": 15, "agreedPrice": 2.9, "deliveredQty": 3, "billedQty": 3, "billedPrice": 14.5, "vatRate": 0.07 }
+        {
+          "item": "Tomaten",
+          "orderUnit": "kg",
+          "deliveryUnit": "Kiste",
+          "invoiceUnit": "Kiste",
+          "orderedQty": 15,
+          "agreedPrice": 2.9,
+          "deliveredQty": 3,
+          "billedQty": 3,
+          "billedPrice": 14.5,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 43.5, "vat": 3.05, "gross": 46.55 }
+      "invoice": {
+        "net": 43.5,
+        "vat": 3.05,
+        "gross": 46.55
+      }
     },
-    "expected": { "status": "check by hand", "overcharge": 0, "linesToCheckByHand": 1 },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
   },
   {
     "name": "Invoice does not add up: VAT stated 12.00 € instead of 8.54 €",
     "input": {
       "lines": [
-        { "item": "Butter", "orderUnit": "kg", "deliveryUnit": "kg", "invoiceUnit": "kg", "orderedQty": 20, "agreedPrice": 6.1, "deliveredQty": 20, "billedQty": 20, "billedPrice": 6.1, "vatRate": 0.07 }
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 122.0, "vat": 12.0, "gross": 134.0 }
+      "invoice": {
+        "net": 122,
+        "vat": 12,
+        "gross": 134
+      }
     },
-    "expected": { "status": "invoice maths wrong", "overcharge": 0, "invoiceMathsOk": false },
+    "expected": {
+      "status": "invoice maths wrong",
+      "overcharge": 0,
+      "invoiceMathsOk": false
+    },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
   },
   {
     "name": "No delivery note: the quantity cannot be checked",
     "input": {
       "lines": [
-        { "item": "Butter", "orderUnit": "kg", "deliveryUnit": null, "invoiceUnit": "kg", "orderedQty": 20, "agreedPrice": 6.1, "deliveredQty": null, "billedQty": 20, "billedPrice": 6.1, "vatRate": 0.07 }
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": null,
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": null,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 122.0, "vat": 8.54, "gross": 130.54 }
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 130.54
+      }
     },
-    "expected": { "status": "check by hand", "overcharge": 0, "linesToCheckByHand": 1 },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1
+    },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
   },
   {
     "name": "Billed quantity missing on the invoice: check by hand, no crash",
     "input": {
       "lines": [
-        { "item": "Butter", "orderUnit": "kg", "deliveryUnit": "kg", "invoiceUnit": "kg", "orderedQty": 20, "agreedPrice": 6.1, "deliveredQty": 20, "billedQty": null, "billedPrice": 6.1, "vatRate": 0.07 }
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": null,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 122.0, "vat": 8.54, "gross": 130.54 }
+      "invoice": {
+        "net": 122,
+        "vat": 8.54,
+        "gross": 130.54
+      }
     },
-    "expected": { "status": "check by hand", "overcharge": 0, "linesToCheckByHand": 1, "invoiceMathsOk": null },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "invoiceMathsOk": null
+    },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
   },
   {
     "name": "VAT off by 1 cent from rounding: still a correct invoice",
     "input": {
       "lines": [
-        { "item": "Butter", "orderUnit": "kg", "deliveryUnit": "kg", "invoiceUnit": "kg", "orderedQty": 20, "agreedPrice": 6.1, "deliveredQty": 20, "billedQty": 20, "billedPrice": 6.1, "vatRate": 0.07 }
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        }
       ],
-      "invoice": { "net": 122.0, "vat": 8.55, "gross": 130.55 }
+      "invoice": {
+        "net": 122,
+        "vat": 8.55,
+        "gross": 130.55
+      }
     },
-    "expected": { "status": "ok", "overcharge": 0, "invoiceMathsOk": true },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true
+    },
     "confirmedBy": "Rohit (team): allow up to 1 cent VAT rounding per rate, decided 28 Nov 2026"
+  },
+  {
+    "name": "Price with three decimals: 0,289 € billed instead of 0,285 € on 1000 napkins",
+    "input": {
+      "lines": [
+        {
+          "item": "Servietten",
+          "orderUnit": "Stück",
+          "deliveryUnit": "Stück",
+          "invoiceUnit": "Stück",
+          "orderedQty": 1000,
+          "agreedPrice": 0.285,
+          "deliveredQty": 1000,
+          "billedQty": 1000,
+          "billedPrice": 0.289,
+          "vatRate": 0.19
+        }
+      ],
+      "invoice": {
+        "net": 289,
+        "vat": 54.91,
+        "gross": 343.91
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 4,
+      "priceOvercharge": 4,
+      "invoiceMathsOk": true
+    },
+    "confirmedBy": "Rohit (team), worked through by hand on paper"
   }
 ]

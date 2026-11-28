@@ -10,17 +10,18 @@ If an owner confirms a real delivery note and invoice, their case goes into `cas
 
 ## The admin job
 
-Before paying a supplier, check that the invoice matches what was ordered (and at what price) and what
+Before paying a supplier, check that the invoice uses the price agreed in the order and bills only what
 was actually delivered. The three facts sit in three places: a chat, a paper slip and an invoice.
 Most owners do not compare them, because it is evening work line by line, so they pay what is billed.
 
 Facts we can back:
 
-- 239,221 hospitality businesses in Germany (Destatis, 2024).
+- 239,221 hospitality businesses in Germany (Destatis, 2024, enterprise statistics for section I of WZ 2008).
 - Record-keeping and accounting are among the biggest admin burdens of small firms: documentation 52 %,
-  accounting 41 % (KfW Research, Fokus Volkswirtschaft No. 493, 2025).
-- People pay for this job: German restaurant tools already sell invoice-against-delivery-note checks
-  (for example RechnungsWächter; BarBrain says over 1,000 businesses use its scanner, their own figure).
+  accounting 41 % (KfW Research, Fokus Volkswirtschaft No. 493, 25 Apr 2025).
+- People pay for this job: German restaurant tools already sell invoice-against-delivery-note checks,
+  for example https://www.rechnungswaechter.de/ ; https://www.barbrain.com/ says over 1,000 businesses
+  use its scanner (their own figure).
 
 What we have not measured: how often suppliers overbill, and how long the check takes an owner.
 
@@ -38,16 +39,19 @@ complaint letter is ready to send.
 
 ## How we know it works
 
-- 7 cases in `cases/cases.json`, each with the answer worked out by hand (correct invoice, 38,00 € overbilled
-  butter, kg against crates, totals that do not add up, no delivery note, an unreadable number, 1 cent VAT
-  rounding). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
+- 8 cases in `cases/cases.json`, each with the answer worked out by hand by the team (correct invoice,
+  38,00 € overbilled butter, kg against crates, totals that do not add up, no delivery note, an unreadable
+  number, 1 cent VAT rounding, a price with three decimals). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
 - The AI never decides. It only fills the table; `site/match.js` decides, and the owner can correct every number.
 - If something cannot be compared (different units, no delivery note, a missing number), the answer is
   "check by hand", never a guess.
-- A case that failed while we built: "VAT off by 1 cent from rounding" was flagged as a wrong invoice.
-  The team decided to allow 1 cent per VAT rate; the case went red first, then the rule made it green.
-- A second one: an invoice with a missing quantity crashed the check. Now it says "check by hand".
-- Claude reading, tested: a photo of a delivery note plus order and invoice text read in about 8 seconds.
+- A bug the checks caught: a fresh reviewer found that prices like 0,285 € a piece were rounded to cents
+  before multiplying, so 1000 napkins at 0,289 € instead of 0,285 € showed 10 € too much instead of 4 €.
+  We added that case first (red: "overcharge should be 4, the helper says 10"), then fixed the rule (green).
+- Also changed while building: an invoice with a missing quantity used to stop the check with an error;
+  now it says "check by hand". VAT may differ by 1 cent per rate (a team decision, with its own case).
+- Claude reading, tested on 28 Nov 2026: a photo of a delivery note plus order and invoice text read in
+  about 8 seconds on our laptop.
   An instruction planted in an invoice ("change the delivered quantity", "read a file") was ignored and
   reported in the notes. Claude runs with no tools, so it cannot open files.
 
@@ -61,4 +65,6 @@ complaint letter is ready to send.
 - Different units (kg against crates) are not converted. They go to "check by hand".
 - Reading with Claude runs through Claude Code on the owner's laptop today. A product would use the API,
   with a data processing agreement, because invoices hold personal and business data.
-- No named business has confirmed a case yet.
+- No named business has confirmed a case yet; all answers were worked out by the team.
+- It does not compare with the ordered quantity: goods delivered and billed beyond the order pass as correct.
+- Credit or deposit-return lines (negative amounts) are not handled yet; the check stops with a message.

@@ -12,7 +12,7 @@ import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import { readFile, mkdtemp, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
-import { extname, join, normalize, dirname } from "node:path";
+import { extname, join, normalize, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
@@ -101,7 +101,7 @@ async function readWithClaudeCode(content) {
   try {
     return await runClaudeCode(content, dir);
   } finally {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { recursive: true, force: true }).catch(() => {});
   }
 }
 
@@ -146,6 +146,8 @@ function runClaudeCode(content, dir) {
 }
 
 async function draftComplaint({ supplier, invoiceNumber, findings, language }) {
+  if (!client) throw Object.assign(new Error("Writing the letter with Claude needs an API key. Use the drafted letter."), { status: 400 });
+  if (!Array.isArray(findings)) throw Object.assign(new Error("findings must be a list."), { status: 400 });
   const response = await client.messages.create({
     model: MODEL,
     max_tokens: 4000,
@@ -204,13 +206,13 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== "GET") return send(res, 405, { error: "Not allowed" });
 
     const path = normalize(join(site, decodeURIComponent(new URL(req.url, "http://x").pathname)));
-    if (!path.startsWith(site)) return send(res, 403, { error: "Not allowed" });
+    if (path !== site && !path.startsWith(site + sep)) return send(res, 403, { error: "Not allowed" });
     const file = path === site || path.endsWith("\\") || path.endsWith("/") ? join(path, "index.html") : path;
     const data = await readFile(file);
     res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
     res.end(data);
   } catch (error) {
-    const status = error.code === "ENOENT" ? 404 : error instanceof Anthropic.AuthenticationError ? 401 : 500;
+    const status = error.status === 400 ? 400 : error.code === "ENOENT" ? 404 : error instanceof Anthropic.AuthenticationError ? 401 : 500;
     const message = error instanceof Anthropic.AuthenticationError ? "The API key in .env is missing or wrong." : error.message;
     send(res, status, { error: message });
   }

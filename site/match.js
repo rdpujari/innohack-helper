@@ -13,6 +13,15 @@ function cents(euros) {
   return Math.round(euros * 100);
 }
 
+// Unit prices keep 4 decimals (wholesalers bill 0,285 € a piece). Only line totals are rounded to cents.
+function tenThousandths(euros) {
+  return Math.round(euros * 10000);
+}
+
+function lineCents(qty, priceTenThousandths) {
+  return Math.round((qty * priceTenThousandths) / 100);
+}
+
 function needNumber(name, value) {
   if (isMissing(value)) return;
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
@@ -36,7 +45,7 @@ export function checkLine(line, index = 0) {
   if (isMissing(line.billedQty) || isMissing(line.billedPrice) || isMissing(line.vatRate)) {
     return { ...result, byHand: true, reason: "missing" };
   }
-  result.billedNetCents = Math.round(line.billedQty * cents(line.billedPrice));
+  result.billedNetCents = lineCents(line.billedQty, tenThousandths(line.billedPrice));
   result.vatBasisPoints = Math.round(line.vatRate * 10000);
 
   // Different units (kg against crates) or no delivery note: never guess, a person checks.
@@ -46,12 +55,12 @@ export function checkLine(line, index = 0) {
 
   // Billed more than was delivered: the extra quantity at the billed price.
   if (line.billedQty > line.deliveredQty) {
-    result.quantityCents = Math.round((line.billedQty - line.deliveredQty) * cents(line.billedPrice));
+    result.quantityCents = lineCents(line.billedQty - line.deliveredQty, tenThousandths(line.billedPrice));
   }
   // Billed a higher price than agreed: the difference on what was actually delivered.
-  if (!isMissing(line.agreedPrice) && cents(line.billedPrice) > cents(line.agreedPrice)) {
+  if (!isMissing(line.agreedPrice) && tenThousandths(line.billedPrice) > tenThousandths(line.agreedPrice)) {
     const qty = Math.min(line.billedQty, line.deliveredQty);
-    result.priceCents = Math.round(qty * (cents(line.billedPrice) - cents(line.agreedPrice)));
+    result.priceCents = lineCents(qty, tenThousandths(line.billedPrice) - tenThousandths(line.agreedPrice));
   }
   return result;
 }
@@ -113,6 +122,7 @@ export function check(input) {
 export function findings(input) {
   const { checked, maths } = analyse(input);
   const euro = (c) => `${(c / 100).toFixed(2).replace(".", ",")} €`;
+  const unitPrice = (e) => `${e.toFixed(4).replace(/0{1,2}$/, "").replace(".", ",")} €`;
   const out = [];
   input.lines.forEach((line, i) => {
     const r = checked[i];
@@ -139,8 +149,8 @@ export function findings(input) {
       out.push({
         item,
         kind: "price",
-        text: `${item}: ${euro(cents(line.billedPrice))} per ${unit} billed, ${euro(cents(line.agreedPrice))} agreed. ${euro(r.priceCents)} too much.`,
-        textDe: `${item}: ${euro(cents(line.billedPrice))} pro ${unit} berechnet, vereinbart waren ${euro(cents(line.agreedPrice))}. Differenz ${euro(r.priceCents)} netto.`,
+        text: `${item}: ${unitPrice(line.billedPrice)} per ${unit} billed, ${unitPrice(line.agreedPrice)} agreed. ${euro(r.priceCents)} too much.`,
+        textDe: `${item}: ${unitPrice(line.billedPrice)} pro ${unit} berechnet, vereinbart waren ${unitPrice(line.agreedPrice)}. Differenz ${euro(r.priceCents)} netto.`,
       });
     }
   });
