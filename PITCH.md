@@ -1,6 +1,6 @@
 # Pitch notes: Nachgezählt
 
-Team Parkour, #INNOHACK 2026, ZOLLHOF Nuremberg.
+Team Parkour (Prem, Kushal, Jibin and Rohit), #INNOHACK 2026, ZOLLHOF Nuremberg.
 
 ## The business
 
