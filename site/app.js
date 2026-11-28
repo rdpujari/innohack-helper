@@ -113,8 +113,7 @@ function loadDemo(demo) {
   byId("orderText").value = demo.orderText;
   byId("deliveryText").value = demo.deliveryText;
   byId("invoiceText").value = demo.invoiceText;
-  byId("deliveryImage").value = "";
-  byId("photoName").textContent = "Add a photo of the delivery note";
+  for (const [input, label, text] of UPLOADS) { byId(input).value = ""; byId(label).textContent = text; }
   byId("readNotes").replaceChildren();
   setLines(demo.lines, demo.invoice);
   showError("");
@@ -185,6 +184,32 @@ function runCheck() {
     for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
     showError(problem.message);
   }
+}
+
+// Each document card has an upload. A text file or an e-invoice (.txt, .xml) goes into the box as text, so the owner
+// sees what Claude reads; only a delivery-note photo stays a file and is sent as an image.
+const UPLOADS = [
+  ["orderFile", "orderFileName", "Upload a text file (.txt)"],
+  ["deliveryImage", "photoName", "Upload a photo or file (.jpg, .png, .txt, .xml)"],
+  ["invoiceFile", "invoiceFileName", "Upload an e-invoice or text file (.xml, .txt)"],
+];
+const TEXT_BOX = { orderFile: "orderText", deliveryImage: "deliveryText", invoiceFile: "invoiceText" };
+const MAX_TEXT_FILE = 1024 * 1024;
+
+async function useUpload(inputId) {
+  const [, labelId, emptyText] = UPLOADS.find(([id]) => id === inputId);
+  const input = byId(inputId);
+  const file = input.files[0];
+  if (!file) { byId(labelId).textContent = emptyText; return; }
+  if (inputId === "deliveryImage" && file.type.startsWith("image/")) { byId(labelId).textContent = `${file.name} (read instead of the text above)`; return; }
+  input.value = "";
+  if (!/.(txt|xml)$/i.test(file.name)) { byId(labelId).textContent = emptyText; showError(`${file.name}: only .txt and .xml files can be added as text.`); return; }
+  if (file.size > MAX_TEXT_FILE) { byId(labelId).textContent = emptyText; showError(`${file.name} is over 1 MB.`); return; }
+  const box = byId(TEXT_BOX[inputId]);
+  box.value = await file.text();
+  byId(labelId).textContent = `${file.name} added as text`;
+  showError("");
+  box.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
 function fileAsDataUrl(file) {
@@ -299,10 +324,7 @@ for (const id of ["orderText", "deliveryText", "invoiceText", "deliveryImage"]) 
   const event = id === "deliveryImage" ? "change" : "input";
   byId(id).addEventListener(event, () => markDocumentsChanged(documentsNow() !== linesFrom));
 }
-byId("deliveryImage").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  byId("photoName").textContent = file ? file.name : "Add a photo of the delivery note";
-});
+for (const [id] of UPLOADS) byId(id).addEventListener("change", () => useUpload(id));
 // Changed documents are read again before the check, so the answer always follows what the documents say now.
 byId("check").addEventListener("click", async () => {
   if (documentsChanged && aiOnline) {

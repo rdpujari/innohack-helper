@@ -35,7 +35,7 @@
       <section class="block" aria-labelledby="docs-title">
         <div class="block-head">
           <h2 id="docs-title"><span class="step">1</span>Documents</h2>
-          <p class="muted">Paste the text, or add a photo of the delivery note.</p>
+          <p class="muted">Paste the text or upload the files.</p>
         </div>
         <div class="docs">
           <article class="card doc">
@@ -43,10 +43,15 @@
               <h3>Your order</h3>
               <span class="pill you">You</span>
             </header>
-            <label class="doc-body">
-              <span class="hint">WhatsApp message or phone note. It holds the agreed price.</span>
+            <div class="doc-body">
+              <label class="hint" for="orderText">WhatsApp message or phone note. It holds the agreed price.</label>
               <textarea id="orderText" rows="9"></textarea>
-            </label>
+              <label class="upload">
+                <input id="orderFile" type="file" accept=".txt,text/plain" />
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span id="orderFileName">Upload a text file (.txt)</span>
+              </label>
+            </div>
           </article>
 
           <article class="card doc">
@@ -58,9 +63,9 @@
               <label class="hint" for="deliveryText">Came with the goods.</label>
               <textarea id="deliveryText" rows="6"></textarea>
               <label class="upload">
-                <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <input id="deliveryImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif,.txt,.xml,text/plain,application/xml,text/xml" />
                 <span class="upload-icon" aria-hidden="true">↑</span>
-                <span id="photoName">Add a photo of the delivery note</span>
+                <span id="photoName">Upload a photo or file (.jpg, .png, .txt, .xml)</span>
               </label>
             </div>
           </article>
@@ -70,10 +75,15 @@
               <h3>Invoice</h3>
               <span class="pill supplier">Supplier</span>
             </header>
-            <label class="doc-body">
-              <span class="hint">Came later, by email or post.</span>
+            <div class="doc-body">
+              <label class="hint" for="invoiceText">Came later, by email or post.</label>
               <textarea id="invoiceText" rows="9"></textarea>
-            </label>
+              <label class="upload">
+                <input id="invoiceFile" type="file" accept=".xml,.txt,application/xml,text/xml,text/plain" />
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span id="invoiceFileName">Upload an e-invoice or text file (.xml, .txt)</span>
+              </label>
+            </div>
           </article>
         </div>
         <div class="action-row">
