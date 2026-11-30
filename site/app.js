@@ -183,10 +183,11 @@ function runCheck() {
       : result.status === "check by hand" ? "Some of this invoice cannot be compared. Check the lines below by hand."
       : "This invoice matches the order and the delivery note.";
     const list = byId("findings");
-    list.replaceChildren(...found.map((f) => Object.assign(document.createElement("li"), { textContent: f.text })));
+    list.replaceChildren(...found.map((f) => { const li = Object.assign(document.createElement("li"), { textContent: f.text }); li.dataset.kind = f.kind; return li; }));
     const complaintNeeded = result.status === "overcharged" || result.status === "invoice maths wrong";
     // The letter only states what was found to be wrong; lines to check by hand stay with the owner.
     byId("complaint").value = complaintNeeded ? template(found.filter((f) => f.kind !== "by hand")) : "";
+    byId("letterCard").hidden = !complaintNeeded;
     byId("writeAi").hidden = !aiLetter || !complaintNeeded;
     byId("resultStep").hidden = false;
     byId("resultStep").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -252,7 +253,7 @@ async function readWithClaude() {
   showError("");
   const button = byId("read");
   button.disabled = true;
-  button.textContent = "Extracting…";
+  button.textContent = "Reading…";
   // While Claude reads, the lines and Run check are locked, so no hand correction is overwritten by the reading.
   byId("check").disabled = true;
   const lineInputs = [
@@ -280,7 +281,7 @@ async function readWithClaude() {
     showError(problem.message);
   } finally {
     button.disabled = !aiOnline;
-    button.textContent = "Extract lines";
+    button.textContent = "Read the papers";
     byId("check").disabled = false;
     for (const el of lineInputs) el.disabled = false;
   }
@@ -307,7 +308,7 @@ async function writeWithClaude() {
     if (draftFor === invoiceNo) showError(problem.message);
   } finally {
     button.disabled = false;
-    button.textContent = "Draft with AI (German)";
+    button.textContent = "Rewrite with AI";
   }
 }
 
@@ -322,8 +323,8 @@ async function detectAi() {
   }
   byId("read").disabled = !aiOnline;
   byId("aiNote").textContent = aiOnline
-    ? "Claude extracts the lines. You review them, then fixed rules run the check."
-    : "Extraction runs on the owner's laptop. Here, pick a sample invoice or type the lines yourself.";
+    ? "The papers are read into lines. You check them, then fixed rules run the check."
+    : "Reading papers works in the laptop version. Here, pick a sample or type the lines yourself.";
 }
 
 for (const demo of DEMOS) {
@@ -375,3 +376,13 @@ if (location.hash === "#sample") {
   byId("demos").querySelector("button").click();
   byId("check").click();
 }
+// Linked as app.html#rules (product page, footer): open the rule table and show it.
+function showRules() {
+  if (location.hash !== "#rules") return;
+  byId("rules").open = true;
+  byId("rules").scrollIntoView({ block: "start" });
+}
+showRules();
+addEventListener("hashchange", showRules);
+// A click on a #rules link while the address already ends in #rules fires no hashchange.
+for (const link of document.querySelectorAll('a[href="#rules"]')) link.addEventListener("click", () => setTimeout(showRules));

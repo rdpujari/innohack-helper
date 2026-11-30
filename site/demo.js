@@ -8,7 +8,7 @@ export const DEMOS = [
     supplier: "Molkerei Musterhof",
     invoiceNumber: "RE-2026-1187",
     orderText:
-      "WhatsApp, Mo 23.11., 18:42\nHallo, bitte für Donnerstag: 20 kg Butter zu 6,10 €/kg wie besprochen, 30 l Vollmilch zu 1,15 €/l und 10 kg Quark zu 2,40 €/kg. Danke, Anna",
+      "Nachricht, Mo 23.11., 18:42\nHallo, bitte für Donnerstag: 20 kg Butter zu 6,10 €/kg wie besprochen, 30 l Vollmilch zu 1,15 €/l und 10 kg Quark zu 2,40 €/kg. Danke, Anna",
     deliveryText: "Lieferschein LS-5521, Do 26.11.\nButter 20 kg\nVollmilch 30 l\nSpeisequark 10 kg\nEmpfang quittiert: A.",
     invoiceText:
       "Rechnung RE-2026-1187, 27.11.2026\nButter 25 kg × 6,40 € = 160,00 €\nVollmilch 30 l × 1,15 € = 34,50 €\nSpeisequark 10 kg × 2,40 € = 24,00 €\nNetto 218,50 €\nUSt 7 % 15,30 €\nBrutto 233,80 €",
@@ -38,7 +38,7 @@ export const DEMOS = [
     title: "Vegetables: kg ordered, crates billed",
     supplier: "Gemüsehof Talblick",
     invoiceNumber: "GT-339",
-    orderText: "WhatsApp: 15 kg Tomaten zu 2,90 €/kg bitte bis Freitag",
+    orderText: "Nachricht: 15 kg Tomaten zu 2,90 €/kg bitte bis Freitag",
     deliveryText: "Lieferschein: Tomaten 3 Kisten",
     invoiceText: "Rechnung GT-339\nTomaten 3 Kisten × 14,50 € = 43,50 €\nNetto 43,50 €\nUSt 7 % 3,05 €\nBrutto 46,55 €",
     lines: [

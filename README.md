@@ -23,7 +23,7 @@ Built by Team Parkour at #INNOHACK 2026, ZOLLHOF Nuremberg.
 
 ## The problem
 
-A café orders butter on WhatsApp at an agreed price. The goods arrive with a paper delivery note, which the
+A café orders butter by chat message at an agreed price. The goods arrive with a paper delivery note, which the
 owner signs. The invoice comes a week later by email. To be sure the bill is right, someone has to put the three
 side by side: was this the agreed price, and did all of it arrive? Bigger companies pay staff to do that.
 In a small café it is evening work, so the bill usually gets paid as it is.
@@ -40,7 +40,7 @@ and every one of them pays supplier invoices.
 3. Fixed rules in `site/match.js` compare every line and say how much was billed too much, and why.
 4. It drafts the German letter to the supplier. You read it and send it yourself.
 
-![The check: lines from the order, the delivery note and the invoice, and the result](docs/check.jpg)
+![The check: lines from the order, the delivery note and the invoice, and the result](site/img/check.jpg)
 
 ## Why you can trust the numbers
 
@@ -64,7 +64,7 @@ npm start
 ```
 
 Open http://localhost:8787/app.html. Upload the three files from one folder in `samples/`, click
-**Extract lines**, then **Run check**.
+**Read the papers**, then **Run check**.
 
 Claude reads through the Claude API if `.env` (or the environment) sets `ANTHROPIC_API_KEY`, or
 `ANTHROPIC_PROFILE` with the name of a profile you signed in to with `ant auth login` (for example
@@ -72,13 +72,13 @@ Claude reads through the Claude API if `.env` (or the environment) sets `ANTHROP
 on its usual path, set `CLAUDE_BIN` to the `claude` program.
 
 To try only the rules, without Claude, open the [online check](https://rdpujari.github.io/innohack-helper/app.html),
-load a sample, change numbers in the table and click **Run check**. That page is static, so **Extract lines**
+load a sample, change numbers in the table and click **Run check**. That page is static, so **Read the papers**
 is off there.
 
 ## How it works
 
 ```
- WhatsApp order    ──┐
+ order (chat/mail) ──┐
  delivery note     ──┼─► Claude reads ──► lines you confirm ──► site/match.js ──► amount + letter
  (text or photo)     │   server/parse.mjs   (editable table)      fixed rules
  invoice (text/XML)──┘
