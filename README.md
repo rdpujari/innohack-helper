@@ -171,7 +171,7 @@ or a business rule are in [`CLAUDE.md`](CLAUDE.md).
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| [<img src="https://github.com/Prem-11.png?size=120" width="80" alt="Prem"><br>**Prem Sangle**](https://github.com/Prem-11) | [<img src="https://github.com/Kushal-Chandani.png?size=120" width="80" alt="Kushal"><br>**Kushal Chandani**](https://github.com/Kushal-Chandani) | **Jibin** | [<img src="https://github.com/rdpujari.png?size=120" width="80" alt="Rohit"><br>**Rohit**](https://github.com/rdpujari) |
+| [<img src="https://github.com/rdpujari.png?size=120" width="80" alt="Rohit"><br>**Rohit**](https://github.com/rdpujari) | [<img src="https://github.com/Prem-11.png?size=120" width="80" alt="Prem"><br>**Prem Sangle**](https://github.com/Prem-11) | [<img src="https://github.com/Kushal-Chandani.png?size=120" width="80" alt="Kushal"><br>**Kushal Chandani**](https://github.com/Kushal-Chandani) | **Jibin** |
 
 ## Credits
 
