@@ -1,13 +1,14 @@
 # Pre-PR review
 
-Reviewed: 7b0911a113123c2c37aa84feb3e360e8bf7b2f3e
+Reviewed: 8fdb16678d8d0ae90f5a228cdf5204dccfe7a714
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: author (one sentence in the Impressum, EN and DE)
+Reviewer: author (README and one SVG avatar; no code, case or rule touched)
 
-Branch site/impressum-wording: "private project" read oddly next to § 5 DDG and the pilot offer; the line now
-only says Nachgezählt is not an offer of the university. `node checks/all.mjs` passes, 26 of 26.
+Branch docs/readme-team: the team shows all four at 140 px in one row, in the order the owner asked (Rohit
+Pujari, Kushal Chandani, Prem Sangle, Jibin); Jibin has no GitHub account, so docs/jibin.svg is an initial on
+the site colours. Adds an "Auf Deutsch" link and a note on the EN | DE switch. `node checks/all.mjs` passes.
 
 ## Findings
 
-- German key matches the new English text.
+- Rendered through the GitHub markdown API: one row, four equal cells, names under the photos.
