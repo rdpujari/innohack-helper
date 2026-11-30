@@ -19,7 +19,7 @@ Most owners do not compare them, because it is evening work line by line, so the
 Facts we can back:
 
 - 239,221 hospitality businesses in Germany (Destatis, 2024, enterprise statistics for section I of WZ 2008).
-- Record-keeping and accounting are among the biggest admin burdens of small firms: documentation 52 %,
+- Record-keeping and accounting are among the most time-consuming red tape for small and mid-sized firms: documentation 52 %,
   accounting 41 % (KfW Research, Fokus Volkswirtschaft No. 495, 25 Apr 2025).
 - People pay for this job: German restaurant tools already sell invoice-against-delivery-note checks,
   for example https://www.rechnungswaechter.de/ ; https://www.barbrain.com/ says over 1,000 businesses
