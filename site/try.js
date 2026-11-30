@@ -47,8 +47,10 @@ function run() {
   const lines = demo.lines.map((l, i) => (i === 0 ? { ...l, billedQty, billedPrice } : l));
   const input = { lines, invoice: totals(lines) };
   const result = check(input);
-  // Each finding keeps its German text from the rules for the DE view (i18n.js).
-  const found = findings(input).map((f) => [f.text, f.textDe]);
+  // Each finding keeps its German text from the rules for the DE view (i18n.js). Only butter changes here,
+  // so the item name the rules put in front ("Butter: ") is left out.
+  const bare = (f, text) => text && text.startsWith(`${f.item}: `) ? text.slice(f.item.length + 2) : text;
+  const found = findings(input).map((f) => [bare(f, f.text), bare(f, f.textDe)]);
   if (result.status === "ok") panel.classList.add("ok");
   byId("tryKicker").textContent = HEADINGS[result.status] || "Check by hand";
   byId("tryAmount").textContent = euro(result.overcharge);
