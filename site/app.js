@@ -5,6 +5,9 @@ const { DEMOS } = await import(`./demo.js${version}`);
 
 const byId = (id) => document.getElementById(id);
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
+// What a screen reader says for each input (the column names; German comes from i18n.js).
+const LABELS = { item: "Item", orderedQty: "Ordered", orderUnit: "Order unit", agreedPrice: "Agreed €", deliveredQty: "Delivered",
+  deliveryUnit: "Delivery note unit", billedQty: "Billed", invoiceUnit: "Invoice unit", billedPrice: "Billed €", vatRate: "VAT rate" };
 const FIELDS = [
   ["item", "text"], ["orderedQty", "num"], ["orderUnit", "text"], ["agreedPrice", "num"],
   ["deliveredQty", "num"], ["deliveryUnit", "text"], ["billedQty", "num"], ["invoiceUnit", "text"],
@@ -50,7 +53,7 @@ function addRow(line = {}) {
     if (kind === "num") { input.step = "any"; if (key !== "billedQty" && key !== "billedPrice") input.min = "0"; }
     input.value = key === "agreedPrice" || key === "billedPrice" ? money(line[key]) : line[key] ?? "";
     input.addEventListener("input", () => input.classList.remove("off", "hand"));
-    input.setAttribute("aria-label", key);
+    input.setAttribute("aria-label", LABELS[key]);
     td.append(input);
     tr.append(td);
   }
@@ -104,7 +107,7 @@ function markDocumentsChanged(changed) {
     for (const input of byId("lines").querySelectorAll("input")) input.classList.remove("off", "hand");
     note.textContent = aiOnline
       ? "The documents changed. Click Run check to read them again and review the new lines, or correct the lines below."
-      : "The documents changed. This public demo cannot read them: change the numbers in the lines below, or run Nachgezählt on your laptop to read documents.";
+      : "The documents changed. This online demo cannot read them. Change the numbers in the lines below.";
   }
 }
 
@@ -314,6 +317,8 @@ async function writeWithClaude() {
 
 async function detectAi() {
   try {
+    // The online demo (GitHub Pages) has no server: do not ask, so the console stays clean.
+    if (location.hostname.endsWith("github.io")) throw new Error("online demo");
     const res = await fetch("/api/status");
     const status = res.ok ? await res.json() : {};
     aiOnline = status.ai === true;
@@ -324,7 +329,7 @@ async function detectAi() {
   byId("read").disabled = !aiOnline;
   byId("aiNote").textContent = aiOnline
     ? "The papers are read into lines. You check them, then fixed rules run the check."
-    : "Reading papers works in the laptop version. Here, pick a sample or type the lines yourself.";
+    : "Reading papers works in Nachgezählt on your own computer. Here, pick a sample or type the lines yourself.";
 }
 
 for (const demo of DEMOS) {

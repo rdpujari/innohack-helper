@@ -27,9 +27,9 @@
           <a href="#catches">What it catches</a>
           <a href="#faq">FAQ</a>
           <div class="lang-switch" role="group" aria-label="Language" hidden>
-            <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
             <span aria-hidden="true">|</span>
-            <button type="button" data-lang="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+            <button type="button" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button>
           </div>
           <a class="btn solid small" href="app.html">Check an invoice</a>
         </nav>
@@ -44,9 +44,9 @@
             <p class="lead">Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows, to the cent, what you were billed too much.</p>
             <div class="actions">
               <a class="btn solid" href="app.html">Check an invoice</a>
-              <a class="btn line" href="app.html#sample">Try a sample check</a>
+              <a class="btn line" href="app.html#sample">Try a sample</a>
             </div>
-            <p class="fine">Made for cafés, restaurants and bakeries. Your suppliers do not have to sign up or change anything.</p>
+            <p class="fine">Made for cafés, restaurants and bakeries. Your suppliers do not have to sign up or change anything. In the online demo you try a sample or type the lines yourself.</p>
           </div>
 
           <div class="pile" role="group" aria-label="An order, a delivery note and an invoice for the same dairy delivery">
@@ -70,7 +70,7 @@
                 <li class="sum"><span>Brutto</span><span>233,80 €</span></li>
               </ul>
             </figure>
-            <p class="verdict"><b data-result="total">38,00 €</b> billed too much</p>
+            <p class="verdict"><b data-result="total">38,00 €</b> billed too much, before VAT</p>
           </div>
         </div>
       </section>
@@ -79,8 +79,8 @@
         <div class="wrap">
           <h2>Every delivery ends in an invoice. Few kitchens have time to check it.</h2>
           <div class="figures">
-            <div><b>239.221</b><span>hospitality businesses in Germany</span><small>Destatis, 2024</small></div>
-            <div><b>41 %</b><span>of small firms name accounting as one of their biggest admin burdens</span><small>KfW Research, 2025</small></div>
+            <div><b>239.221</b><span>hospitality businesses in Germany</span><small>Source <a href="https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Unternehmensdemografie/Tabellen/unternehmen-wirtschaftsabschnitte.html">Destatis, 2024</a></small></div>
+            <div><b>41 %</b><span>of small and mid-sized firms count accounting rules among their most time-consuming red tape</span><small>Source <a href="https://www.kfw.de/PDF/Download-Center/Konzernthemen/Research/PDF-Dokumente-Fokus-Volkswirtschaft/Fokus-2025/Fokus-Nr.-495-April-2025-Buerokratie.pdf">KfW Research, 2025</a></small></div>
           </div>
         </div>
       </section>
@@ -156,7 +156,7 @@
             <a class="more" href="app.html#sample">Open the full check</a>
           </div>
           <div class="try-result" id="tryResult" aria-live="polite">
-            <p class="try-kicker" id="tryKicker">Billed too much</p>
+            <p class="try-kicker" id="tryKicker">Billed too much, before VAT</p>
             <p class="try-amount" id="tryAmount">38,00 €</p>
             <div class="try-bar" id="tryBar" aria-hidden="true"><span class="q" style="flex-grow: 3200"></span><span class="p" style="flex-grow: 600"></span></div>
             <ul class="try-legend" id="tryFindings">
@@ -183,7 +183,7 @@
               <p>Every line, the VAT and the total are added up again.</p>
             </section>
             <section class="outcome ok">
-              <h3>Counted as billed</h3>
+              <h3>Taken as billed</h3>
               <p>Lines that match, Pfand returns and credit lines.</p>
             </section>
             <section class="outcome hand">
@@ -205,7 +205,7 @@
             <li><b>January 2027</b><p>Suppliers with more than 800.000 € turnover in the year before must send them.</p></li>
             <li><b>January 2028</b><p>All suppliers must send e-invoices to other businesses in Germany.</p></li>
           </ol>
-          <p class="source">Source: Wachstumschancengesetz, § 14 UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.</p>
+          <p class="source">Source: Wachstumschancengesetz, § 14 and § 27 (38) UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.</p>
         </div>
       </section>
 
@@ -219,7 +219,7 @@
             <div><dt>Tested</dt><dd>Every rule has test cases with answers the team confirmed. The site goes live only when all of them pass.</dd></div>
             <div><dt>To the cent</dt><dd>Prices like 0,285 € a napkin stay exact. Each amount is rounded once, to the cent.</dd></div>
             <div><dt>Unclear lines</dt><dd>When two papers cannot be compared, the line is marked for you to check.</dd></div>
-            <div><dt>Your call</dt><dd>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
+            <div><dt>Your call</dt><dd>You check every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
           </dl>
           <a class="more" href="app.html#rules">See every rule the check uses</a>
         </div>
@@ -239,11 +239,11 @@
             </details>
             <details>
               <summary>Which documents work?</summary>
-              <p>Text from a chat, an email or a copied PDF, a photo of the delivery note, and e-invoice XML files (XRechnung, UBL, ZUGFeRD XML). A ZUGFeRD PDF is not read directly yet; upload its XML or paste the invoice text.</p>
+              <p>Text from a chat, an email or a copied PDF, a photo of the delivery note, and e-invoice XML files (XRechnung, UBL, ZUGFeRD). A ZUGFeRD PDF is not read yet. Upload its XML or paste the invoice text instead.</p>
             </details>
             <details>
               <summary>Where do my documents go?</summary>
-              <p>To read your papers, the version on your laptop sends everything you paste or upload to an AI reading service (Claude, by Anthropic), which turns it into lines. If you click "Rewrite with AI", the findings, the supplier and the invoice number are sent too. The check itself runs on your laptop. In this public demo nothing is read or sent: try a sample or type the lines yourself.</p>
+              <p>To read your papers, Nachgezählt on your own computer sends everything you paste or upload to an AI reading service (Claude, by Anthropic). It turns them into lines. If you click "Rewrite with AI", the findings, the supplier and the invoice number are sent too. The check itself runs on your computer. In this online demo nothing is read or sent. Try a sample or type the lines yourself.</p>
             </details>
             <details>
               <summary>Does it check the VAT rate?</summary>
@@ -259,7 +259,7 @@
           <p class="pilot">Three months, free. We set it up with you and check your real invoices together. Restaurants and bakeries are welcome too.</p>
           <div class="actions">
             <a class="btn solid on-dark" href="mailto:rohit.pujari@fau.de?subject=Nachgez%C3%A4hlt%20pilot&amp;body=Hello%20Rohit%2C%0D%0A%0D%0Awe%20would%20like%20to%20join%20the%20Nachgez%C3%A4hlt%20pilot%20in%20Nuremberg.%0D%0A%0D%0AOur%20business%20(name%20and%20type)%3A%20%0D%0AAddress%3A%20%0D%0APhone%3A%20%0D%0ASupplier%20invoices%20per%20month%2C%20roughly%3A%20%0D%0A%0D%0ABest%20regards%0D%0A" data-href-de="mailto:rohit.pujari@fau.de?subject=Pilot%20Nachgez%C3%A4hlt&amp;body=Hallo%20Rohit%2C%0D%0A%0D%0Awir%20m%C3%B6chten%20beim%20Pilot%20von%20Nachgez%C3%A4hlt%20in%20N%C3%BCrnberg%20mitmachen.%0D%0A%0D%0AUnser%20Betrieb%20(Name%20und%20Art)%3A%20%0D%0AAdresse%3A%20%0D%0ATelefon%3A%20%0D%0ALieferantenrechnungen%20pro%20Monat%2C%20ungef%C3%A4hr%3A%20%0D%0A%0D%0AViele%20Gr%C3%BC%C3%9Fe%0D%0A">Write to us</a>
-            <a class="btn line on-dark" href="app.html#sample">Try a sample check</a>
+            <a class="btn line on-dark" href="app.html#sample">Try a sample</a>
           </div>
         </div>
       </section>

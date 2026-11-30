@@ -101,6 +101,8 @@ html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] .figures span { hyphens:
 .figures b { display: block; font: 800 clamp(2.2rem, 3.6vw, 3rem)/1 Unb, Inter; letter-spacing: -.03em; color: var(--pen); }
 .figures span { display: block; margin-top: 10px; color: #3b4466; }
 .figures small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.figures small a { color: inherit; text-underline-offset: 3px; }
+.figures small a:hover { color: var(--pen); }
 
 /* the scene: scroll joins the three papers line by line */
 .scene { background: var(--sheet); border-block: 1px solid var(--line); }
