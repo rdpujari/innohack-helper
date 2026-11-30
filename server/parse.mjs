@@ -4,7 +4,8 @@
 // after the owner has confirmed the lines.
 //
 // Start:  node server/parse.mjs   then open http://localhost:8787
-// Reads with ANTHROPIC_API_KEY from .env (never committed, see .gitignore) when there is one.
+// Reads through the Claude API when .env (never committed, see .gitignore) or the environment sets
+// ANTHROPIC_API_KEY, or ANTHROPIC_PROFILE: the name of an `ant auth login` profile on this laptop.
 // Without a key it uses the Claude Code app on this laptop (the owner's own login), with
 // no tools, no MCP servers and no plugins: Claude can only read what it is sent.
 import http from "node:http";
@@ -24,8 +25,9 @@ const PORT = Number(process.env.PORT || 8787);
 const MODEL = "claude-opus-5-5";
 
 if (existsSync(join(root, ".env"))) process.loadEnvFile(join(root, ".env"));
-const HAS_KEY = Boolean(process.env.ANTHROPIC_API_KEY);
-const client = HAS_KEY ? new Anthropic() : null;
+// The SDK finds the key or the signed-in profile by itself; we only decide whether to use the API at all.
+const USE_API = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_PROFILE);
+const client = USE_API ? new Anthropic() : null;
 const CLAUDE_BIN =
   process.env.CLAUDE_BIN ||
   (process.platform === "win32"
@@ -95,7 +97,7 @@ async function readDocuments({ orderText, deliveryText, deliveryImage, invoiceTe
     content.push({ type: "text", text: `DELIVERY NOTE:\n${deliveryText || "(none given)"}` });
   }
   content.push({ type: "text", text: `INVOICE:\n${invoiceText || "(none given)"}` });
-  return withCreditLinesTidied(await (HAS_KEY ? readWithApi(content) : readWithClaudeCode(content)));
+  return withCreditLinesTidied(await (USE_API ? readWithApi(content) : readWithClaudeCode(content)));
 }
 
 // A credit line is taken as billed and never compared with the order or the delivery note (case "Deposit return").
@@ -205,7 +207,7 @@ async function draftComplaint({ supplier, invoiceNumber, findings, language }) {
   return response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
 }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8" };
 
 async function body(req) {
   const chunks = [];
@@ -245,7 +247,7 @@ function allowed(req) {
 const server = http.createServer(async (req, res) => {
   try {
     if (!allowed(req)) return send(res, 403, { error: "Not allowed" });
-    if (req.method === "GET" && req.url === "/api/status") return send(res, 200, { ai: HAS_KEY || existsSync(CLAUDE_BIN) || CLAUDE_BIN === "claude", via: HAS_KEY ? "api" : "claude-code", letter: HAS_KEY });
+    if (req.method === "GET" && req.url === "/api/status") return send(res, 200, { ai: USE_API || existsSync(CLAUDE_BIN) || CLAUDE_BIN === "claude", via: USE_API ? "api" : "claude-code", letter: USE_API });
     if (req.method === "POST" && req.url === "/api/read") return send(res, 200, await readDocuments(await body(req)));
     if (req.method === "POST" && req.url === "/api/complaint") return send(res, 200, { text: await draftComplaint(await body(req)) });
     if (req.method !== "GET") return send(res, 405, { error: "Not allowed" });
@@ -263,9 +265,13 @@ const server = http.createServer(async (req, res) => {
   } catch (error) {
     // Never send file paths or system details back: only our own messages.
     const notFound = error.code === "ENOENT" || error.code === "EISDIR";
-    const auth = error instanceof Anthropic.AuthenticationError;
+    // A missing or expired ant sign-in throws an SDK error that is not an API response (its message can
+    // hold a local path), so it counts as a sign-in failure too. The full message goes only to this console.
+    const auth = error instanceof Anthropic.AuthenticationError
+      || (USE_API && error instanceof Anthropic.AnthropicError && !(error instanceof Anthropic.APIError));
+    if (auth) console.error("Claude sign-in failed:", error.message);
     const status = error.status === 400 || error.status === 413 ? error.status : notFound ? 404 : auth ? 401 : 500;
-    const message = notFound ? "Not found" : auth ? "The API key in .env is missing or wrong."
+    const message = notFound ? "Not found" : auth ? "The API key in .env is wrong, or the ant sign-in is missing or expired (run: ant auth login)."
       : error.code ? "Something went wrong on this laptop. Try again." : error.message;
     send(res, status, { error: message });
   }

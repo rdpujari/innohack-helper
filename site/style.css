@@ -1,3 +1,5 @@
+/* Same look as the product page (home.css): navy ink, ballpoint blue for actions, Unbounded for titles. */
+@font-face { font-family: "Unb"; src: url("fonts/unb800.woff") format("woff"); font-weight: 800; font-display: swap; }
 @font-face {
   font-family: "Inter";
   src: url("fonts/InterVariable.woff2") format("woff2");
@@ -8,19 +10,19 @@
 
 :root {
   color-scheme: light;
-  --bg: #f4f1ea;
+  --bg: #f6f7fa;
   --card: #ffffff;
-  --line: #e3ded2;
-  --line-strong: #cfc9bc;
-  --ink: #101828;
-  --text: #344054;
-  --muted: #5b6070;
-  --navy: #16140f;
-  --navy-hover: #3d3931;
-  --accent: #16140f;
-  --focus: rgba(200, 50, 31, 0.7);
-  --you: #2f54d0;
-  --you-bg: #eef2fd;
+  --line: #dde1ec;
+  --line-strong: #c9cfe0;
+  --ink: #121a3a;
+  --text: #2c3454;
+  --muted: #59617c;
+  --navy: #121a3a;
+  --navy-hover: #2a46d1;
+  --accent: #2a46d1;
+  --focus: rgba(42, 70, 209, 0.7);
+  --you: #2a46d1;
+  --you-bg: #eef1fd;
   --supplier: #93460f;
   --supplier-bg: #fdf3ea;
   --bad: #b42318;
@@ -133,7 +135,7 @@ a:hover { text-decoration: underline; }
 /* Page head */
 .page-head { display: grid; gap: 18px; padding: 36px 0 4px; }
 .page-head { padding-top: 44px; scroll-margin-top: 0; }
-.page-head .app-title { font-size: 26px; font-weight: 650; letter-spacing: -0.025em; }
+.page-head .app-title { font: 800 30px/1.1 "Unb", var(--sans); letter-spacing: -0.03em; }
 .lead { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
 .samples { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .samples-label { font-size: 12px; font-weight: 600; color: var(--muted); }
@@ -207,7 +209,7 @@ textarea:focus, input:focus { outline: none; border-color: var(--accent); box-sh
 .btn.dark { color: #fff; background: var(--navy); }
 .btn.dark:hover:not(:disabled) { background: var(--navy-hover); }
 .btn.primary { color: #fff; background: var(--accent); padding: 12px 20px; }
-.btn.primary:hover:not(:disabled) { background: #3d3931; }
+.btn.primary:hover:not(:disabled) { background: var(--navy); }
 .btn.ghost { color: var(--text); background: var(--card); border-color: var(--line-strong); box-shadow: var(--shadow); }
 .btn.ghost:hover:not(:disabled) { background: var(--bg); }
 .btn.small { padding: 8px 12px; font-size: 13px; }
@@ -330,8 +332,8 @@ td button:hover { color: var(--bad); background: var(--bad-bg); }
 
 /* App page bar */
 .appbar { background: var(--card); border-bottom: 1px solid var(--line); }
-.appbar .brand { color: var(--ink); }
-.appbar .brand-mark { background: var(--navy); color: #fff; }
+.appbar .brand { color: var(--ink); font: 800 18px "Unb", var(--sans); letter-spacing: -0.02em; }
+.appbar .brand-mark { width: 26px; height: 26px; background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23f2df7a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
 .appbar .topnav a { color: var(--text); }
 .appbar .topnav a:hover { color: var(--ink); }
 

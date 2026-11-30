@@ -66,8 +66,9 @@ npm start
 Open http://localhost:8787/app.html. Upload the three files from one folder in `samples/`, click
 **Extract lines**, then **Run check**.
 
-Claude reads through `ANTHROPIC_API_KEY` if it is set (in the environment or in a `.env` file), and otherwise
-through the [Claude Code](https://claude.com/claude-code) app you are logged in to. If Claude Code is not found
+Claude reads through the Claude API if `.env` (or the environment) sets `ANTHROPIC_API_KEY`, or
+`ANTHROPIC_PROFILE` with the name of a profile you signed in to with `ant auth login` (for example
+`ANTHROPIC_PROFILE=default`). Otherwise it reads through the [Claude Code](https://claude.com/claude-code) app you are logged in to. If Claude Code is not found
 on its usual path, set `CLAUDE_BIN` to the `claude` program.
 
 To try only the rules, without Claude, open the [online check](https://rdpujari.github.io/innohack-helper/app.html),
