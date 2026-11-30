@@ -236,8 +236,8 @@ const DE = {
     "Deutschland",
   "Email":
     "E-Mail",
-  "Nachgezählt is a private project. It is not an offer of the university.":
-    "Nachgezählt ist ein privates Projekt und kein Angebot der Universität.",
+  "Nachgezählt is not an offer of the university.":
+    "Nachgezählt ist kein Angebot der Universität.",
   "Privacy":
     "Datenschutz",
   "Who is responsible.":
