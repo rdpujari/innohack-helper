@@ -33,8 +33,8 @@ Paste the order message, add the delivery note (text or photo) and the invoice. 
 the owner confirms the lines, and fixed rules say how much too much was billed and why. A letter to the
 supplier is drafted; the owner sends it.
 
-- Live: product page https://rdpujari.github.io/innohack-helper/ and the tool (rules and samples, no AI) https://rdpujari.github.io/innohack-helper/app.html
-- Pitch deck: https://rdpujari.github.io/innohack-helper/pitch/ (or `pitch/index.html`; F for full screen); spoken script in `pitch/SCRIPT.md`; slides as a PDF in `pitch/Nachgezaehlt-pitch.pdf`.
+- Live: product page https://rdpujari.github.io/nachgezaehlt/ and the tool (rules and samples, no AI) https://rdpujari.github.io/nachgezaehlt/app.html
+- Pitch deck: https://rdpujari.github.io/nachgezaehlt/pitch/ (or `pitch/index.html`; F for full screen); spoken script in `pitch/SCRIPT.md`; slides as a PDF in `pitch/Nachgezaehlt-pitch.pdf`.
 - With Claude reading: `node server/parse.mjs` on the owner's laptop, then http://localhost:8787/app.html
 
 What we add to the existing tools: the agreed price comes from the WhatsApp or phone order, and the
@@ -46,7 +46,7 @@ complaint letter is ready to send.
   38,00 € overbilled butter, kg against crates, totals that do not add up, no delivery note, an unreadable
   number, 1 cent VAT rounding, prices with three and four decimals, half a cent rounding up, VAT rounded
   on each of 10 lines, more delivered than ordered, a deposit-return line, extra goods at a lower price, a minus on both quantity and price, no agreed price in the order, a blank unit, an item billed but not delivered, extra quantity at a lower price, totals that are missing or do not add up). `node checks/all.mjs` runs them, and the pipeline will not publish the site unless they pass.
-  Green pipeline run on main: https://github.com/rdpujari/innohack-helper/actions/runs/46166713955
+  Green pipeline run on main: https://github.com/rdpujari/nachgezaehlt/actions/runs/46166713955
 - The AI never decides. It only fills the table; `site/match.js` decides, and the owner can correct every number.
 - If something cannot be compared (different units, no delivery note, a missing number), the answer is
   "check by hand", never a guess.
