@@ -124,9 +124,9 @@ const DE = {
   "Does it check the VAT rate?": "Prüft es den Umsatzsteuersatz?",
   "It checks that the VAT on the invoice adds up. It does not decide which rate applies to an item.":
     "Es prüft, ob die Umsatzsteuer auf der Rechnung aufgeht. Es entscheidet nicht, welcher Satz für einen Artikel gilt.",
-  "Be one of five pilot cafés in Nuremberg.": "Werden Sie eines von fünf Pilot-Cafés in Nürnberg.",
-  "Three months, free. We set it up with you and check your real invoices together. Restaurants and bakeries are welcome too.":
-    "Drei Monate, kostenlos. Wir richten es mit Ihnen ein und prüfen Ihre echten Rechnungen gemeinsam. Restaurants und Bäckereien sind auch willkommen.",
+  "Be one of five pilot businesses in Nuremberg.": "Werden Sie einer von fünf Pilotbetrieben in Nürnberg.",
+  "For cafés, restaurants and bakeries. Three months, free. We set it up with you and check your real invoices together.":
+    "Für Cafés, Restaurants und Bäckereien. Drei Monate kostenlos. Wir richten es mit Ihnen ein und prüfen Ihre echten Rechnungen gemeinsam.",
   "Write to us": "Schreiben Sie uns",
   "Impressum and privacy": "Impressum und Datenschutz",
 
