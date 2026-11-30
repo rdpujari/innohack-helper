@@ -8,214 +8,159 @@
     <meta property="og:title" content="Nachgezählt: pay suppliers only for what arrived" />
     <meta property="og:description" content="Compare the order, the delivery note and the invoice. See what was billed too much, and get the German letter to send." />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f4f1ea" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316140f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-weight='700' font-size='20' fill='%23f4f1ea' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#f6f7fa" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121a3a'/%3E%3Cpath d='M9 17l5 5 9-12' fill='none' stroke='%23f2df7a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <!-- Every load asks for fresh files (?v=time), so a browser never shows an old version of the page. -->
     <script>document.write('<link rel="stylesheet" href="home.css?v=' + Date.now() + '" />');</script>
     <noscript><link rel="stylesheet" href="home.css" /></noscript>
   </head>
   <body>
+    <a class="skip" href="#main">Skip to the content</a>
     <header class="top">
       <div class="wrap">
-        <a class="brand" href="./"><i aria-hidden="true">N</i>Nachgezählt</a>
+        <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Nachgezählt</a>
         <nav class="nav" aria-label="Page">
-          <a href="#how">How it works</a>
+          <a href="#check">How it checks</a>
           <a href="#catches">What it catches</a>
-          <a href="#now">Why now</a>
           <a href="#trust">Why trust it</a>
           <a href="#faq">Questions</a>
-          <a class="btn solid small" href="app.html">Check an invoice ↗</a>
+          <a class="btn solid small" href="app.html">Check an invoice</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="hero">
         <div class="wrap">
           <div class="hero-copy">
-            <p class="label">Invoice check for restaurants, cafés and bakeries</p>
-            <h1>Pay suppliers<br /><span class="tone">only for</span><br /><span class="serif">what arrived.</span></h1>
-            <p class="lead">Nachgezählt reads your WhatsApp order, the delivery note and the invoice, shows what was billed too much, and marks anything it cannot compare.</p>
+            <h1>Pay suppliers only for what arrived.</h1>
+            <p class="lead">Nachgezählt puts your WhatsApp order, the signed delivery note and the supplier's invoice side by side, and tells you in euros what was billed too much.</p>
             <div class="actions">
-              <a class="btn solid" href="app.html">Check an invoice ↗</a>
-              <a class="btn line" href="app.html#sample">See a sample check ↓</a>
+              <a class="btn solid" href="app.html">Check an invoice</a>
+              <a class="btn line" href="app.html#sample">Try a sample check</a>
             </div>
-            <p class="small">Works with the documents you already have. No supplier has to sign up. In this public demo, try a sample or type the lines; reading with Claude runs on your laptop.</p>
+            <p class="fine">For cafés, restaurants and bakeries. No supplier has to sign up. Reading with Claude runs on your laptop.</p>
           </div>
 
-          <div class="hero-side">
-            <div class="cols" aria-hidden="true">
-              <div>WhatsApp order<span>Lieferschein</span><span>Rechnung</span><span>E-invoice XML</span></div>
-              <div>Read<br />Checked<br />Letter written</div>
-            </div>
-            <div class="desk" id="desk">
-              <div class="sheet back" aria-hidden="true"></div>
-              <figure class="sheet" id="sheet" aria-label="Example: a dairy invoice with 38,00 € billed too much">
-                <div class="h">RECHNUNG <small>RE-2026-1187 · Molkerei Musterhof</small></div>
-                <table>
-                  <tbody>
-                    <tr><td>Butter <span class="bad">25 kg<span class="ring"></span></span></td><td class="bad">× 6,40</td><td>160,00</td></tr>
-                    <tr><td>Vollmilch 30 l</td><td>× 1,15</td><td>34,50</td></tr>
-                    <tr><td>Quark 10 kg</td><td>× 2,40</td><td>24,00</td></tr>
-                    <tr><td>MwSt 7 %</td><td></td><td>15,30</td></tr>
-                  </tbody>
-                </table>
-                <div class="total"><span>BRUTTO</span><span>233,80 €</span></div>
-                <div class="stamp">Billed too much<b>38,00 €</b>5 kg not delivered · 0,30 €/kg over</div>
-              </figure>
+          <div class="pile" aria-label="An order, a delivery note and an invoice for the same butter delivery">
+            <figure class="doc chat">
+              <figcaption>Order · WhatsApp, Monday 18:42</figcaption>
+              <p>Hallo, bitte für Donnerstag: <b>20 kg Butter zu 6,10 €/kg</b> wie besprochen, 30 l Vollmilch und 10 kg Quark. Danke, Anna</p>
+            </figure>
+            <figure class="doc slip">
+              <figcaption>Lieferschein LS-5521</figcaption>
+              <ul><li><b>Butter 20 kg</b></li><li>Vollmilch 30 l</li><li>Speisequark 10 kg</li></ul>
+              <span class="sign">Anna</span>
+            </figure>
+            <figure class="doc bill">
+              <figcaption>Rechnung RE-2026-1187</figcaption>
+              <ul>
+                <li><span>Butter <i class="ring">25 kg</i> × <i class="ring">6,40</i></span><span>160,00</span></li>
+                <li><span>Vollmilch 30 l × 1,15</span><span>34,50</span></li>
+                <li><span>Quark 10 kg × 2,40</span><span>24,00</span></li>
+                <li class="sum"><span>Brutto</span><span>233,80 €</span></li>
+              </ul>
+            </figure>
+            <p class="verdict"><b data-result="total">38,00 €</b> billed too much</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="check" aria-labelledby="check-title">
+        <div class="scene-track">
+          <div class="scene-stage">
+            <div class="wrap scene-grid">
+              <div class="captions">
+                <h2 id="check-title">Three papers, one answer.</h2>
+                <ol class="steps">
+                  <li data-step="0"><b>Claude reads each paper into lines.</b> The order from the chat, the delivery note from a photo, the invoice from text or e-invoice XML. You check the lines and correct anything it read wrong.</li>
+                  <li data-step="1"><b>Fixed rules compare every line.</b> What was agreed, what arrived and what was billed, item by item, to the cent.</li>
+                  <li data-step="2"><b>You see the difference in euros.</b> Butter that never arrived, and a price nobody agreed to.</li>
+                  <li data-step="3"><b>The letter writes itself.</b> In German, with the numbers. You read it and send it.</li>
+                </ol>
+              </div>
+
+              <div class="board" id="board">
+                <div class="cols">
+                  <div class="col-head">Ordered</div>
+                  <div class="col-head">Delivered</div>
+                  <div class="col-head">Billed</div>
+                </div>
+                <div class="rows" id="rows"></div>
+                <svg class="wires" id="wires" aria-hidden="true"></svg>
+                <div class="result" id="result">
+                  <div class="calc" id="calc"></div>
+                  <div class="letter" id="letter" lang="de"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="formats">
+      <section class="band" aria-label="Documents it reads">
         <div class="wrap">
-          <p class="label quiet" style="color:var(--dark-soft)">It reads</p>
+          <p>It reads</p>
           <ul>
-            <li>WhatsApp text</li>
-            <li>Lieferschein <span>photo or text</span></li>
-            <li>Rechnung <span>text</span></li>
-            <li>XRechnung</li>
-            <li>UBL</li>
-            <li>ZUGFeRD <span>XML</span></li>
+            <li>WhatsApp and email text</li>
+            <li>A photo of the delivery note</li>
+            <li>Invoice text from a PDF</li>
+            <li>XRechnung, UBL and ZUGFeRD XML</li>
           </ul>
-          <a href="app.html#sample">Try a sample check →</a>
         </div>
       </section>
 
-      <section class="sec reveal">
+      <section class="sec" id="catches">
         <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <p class="label">The problem</p>
-              <h2>Checking invoices is evening work, <span class="tone">so most get paid as they are.</span></h2>
-            </div>
-            <p>The agreed price is in a chat. What arrived is on a paper slip in the kitchen. The bill comes a week later. Comparing them line by line takes time nobody has after service.</p>
+          <div class="head">
+            <h2>The mistakes that cost a kitchen money.</h2>
+            <p>Six kinds of line it knows how to judge. When it cannot judge a line, it says so.</p>
           </div>
-          <div class="facts">
-            <div><b>239.221</b><span>hospitality businesses in Germany</span><small>Destatis, 2024</small></div>
-            <div><b>41 %</b><span>of small firms name accounting as one of their biggest admin burdens</span><small>KfW Research, 2025</small></div>
-          </div>
+          <ul class="catches">
+            <li class="bad"><h3>Billed more than delivered</h3><p>25 kg on the invoice, 20 kg on the delivery note. The extra 5 kg at the billed price.</p></li>
+            <li class="bad"><h3>A price above the agreed one</h3><p>6,40 € per kg billed, 6,10 € agreed in WhatsApp. The difference on every kg delivered.</p></li>
+            <li class="bad"><h3>Items that never arrived</h3><p>On the invoice, missing from the delivery note: the whole line is billed too much.</p></li>
+            <li class="maths"><h3>Totals that do not add up</h3><p>Lines, VAT per rate, net plus VAT. VAT may differ by 1 cent per line for rounding.</p></li>
+            <li class="ok"><h3>Deposit and credit lines</h3><p>Pfand returns and credits are counted as billed, so they do not show up as errors.</p></li>
+            <li class="hand"><h3>Anything it cannot compare</h3><p>Kilos against crates, a missing number, no delivery note: marked for you to check by hand.</p></li>
+          </ul>
         </div>
       </section>
 
-      <section class="sec reveal" id="how">
+      <section class="sec" id="now">
         <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <p class="label">How it works</p>
-              <h2>Three steps <span class="tone">from the papers to the letter.</span></h2>
-            </div>
-            <p>Claude reads the documents into lines. You confirm them. Fixed rules work out every euro.</p>
+          <div class="head">
+            <h2>Supplier invoices are turning into data.</h2>
+            <p>Germany is moving business invoices to structured e-invoices. Nachgezählt already reads their XML.</p>
           </div>
-          <div class="ruled c3">
-            <div>
-              <span class="no">01</span>
-              <h3>Add the documents</h3>
-              <p>Paste the WhatsApp order and the invoice, or upload the files. Add the delivery note as text or a photo.</p>
-              <span class="chip">.txt</span><span class="chip">.jpg</span><span class="chip">.png</span><span class="chip">.xml</span>
-            </div>
-            <div>
-              <span class="no">02</span>
-              <h3>Confirm the lines</h3>
-              <p>Claude puts every item side by side: ordered, delivered, billed. You correct anything it read wrong.</p>
-              <span class="chip">Ordered</span><span class="chip">Delivered</span><span class="chip">Billed</span>
-            </div>
-            <div>
-              <span class="no">03</span>
-              <h3>Send the letter</h3>
-              <p>See what was billed too much and why. Copy the German letter to your supplier and send it yourself.</p>
-              <span class="chip">German</span><span class="chip">With the numbers</span>
-            </div>
-          </div>
+          <ol class="timeline">
+            <li class="past"><b>January 2025</b><p>Every business in Germany must be able to receive e-invoices.</p></li>
+            <li><b>January 2027</b><p>Suppliers with more than 800.000 € turnover in the year before must send them.</p></li>
+            <li><b>January 2028</b><p>All suppliers must send e-invoices to other businesses in Germany.</p></li>
+          </ol>
+          <p class="source">Source: Wachstumschancengesetz, § 14 UStG. Invoices up to 250 € are exempt.</p>
         </div>
       </section>
 
-      <section class="sec reveal" id="catches">
+      <section class="sec dark" id="trust">
         <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <p class="label">What it catches</p>
-              <h2>The mistakes <span class="tone">that cost a kitchen money.</span></h2>
-            </div>
+          <div class="head">
+            <h2>The AI reads. Rules decide.</h2>
+            <p>Claude never sets an amount. Every euro on the screen comes from a small set of fixed rules, and every rule has a test case.</p>
           </div>
-          <div class="ruled c3">
-            <div><span class="tag bad">Overcharged</span><h3>Billed more than delivered</h3><p>25 kg on the invoice, 20 kg on the Lieferschein. The extra 5 kg at the billed price.</p></div>
-            <div><span class="tag bad">Overcharged</span><h3>Price above the agreed one</h3><p>6,40 € per kg billed, 6,10 € agreed in WhatsApp. The difference on every kg delivered.</p></div>
-            <div><span class="tag bad">Overcharged</span><h3>Items that never arrived</h3><p>On the invoice, missing from the delivery note: the whole line is billed too much.</p></div>
-            <div><span class="tag bad">Maths wrong</span><h3>Totals that do not add up</h3><p>Lines, VAT per rate, net plus VAT. VAT may differ by 1 cent per line for rounding.</p></div>
-            <div><span class="tag ok">Counted</span><h3>Deposit and credit lines</h3><p>Pfand returns and credits are counted as billed, so they do not show up as errors.</p></div>
-            <div><span class="tag hand">Check</span><h3>Anything unclear</h3><p>Kilos against crates, a missing number, no delivery note: marked for you to check by hand.</p></div>
-          </div>
+          <dl class="proof">
+            <div><dt>26 of 26</dt><dd>test cases pass, each answer worked out by hand. The site is only published when all of them pass.</dd></div>
+            <div><dt>To the cent</dt><dd>Amounts are counted in whole cents, also for prices like 0,285 € a napkin.</dd></div>
+            <div><dt>No guessing</dt><dd>If two papers cannot be compared, it tells you to check that line yourself.</dd></div>
+            <div><dt>Your call</dt><dd>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
+          </dl>
+          <a class="more" href="https://github.com/rdpujari/innohack-helper/blob/main/cases/cases.json">Read every rule and its test case</a>
         </div>
       </section>
 
-      <section class="sec reveal" id="now">
-        <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <p class="label">Why now</p>
-              <h2>More invoices arrive <span class="tone">as e-invoices.</span></h2>
-            </div>
-            <p>Germany is moving business invoices to structured e-invoices. Nachgezählt already reads their XML, so it handles the invoices suppliers will soon have to send.</p>
-          </div>
-          <div class="timeline">
-            <div class="now"><span class="label">In force</span><b>January 2025</b><p>Every business in Germany must be able to receive e-invoices.</p></div>
-            <div><span class="label quiet">Next</span><b>January 2027</b><p>Businesses with more than 800.000 € turnover in the year before must send e-invoices.</p></div>
-            <div><span class="label quiet">Then</span><b>January 2028</b><p>All businesses must send e-invoices to other businesses in Germany.</p></div>
-          </div>
-          <p class="source">Source: Wachstumschancengesetz, § 14 UStG. Small invoices up to 250 € are exempt.</p>
-        </div>
-      </section>
-
-      <section class="sec dark reveal" id="trust">
-        <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <p class="label" style="color:#ff6a55">Why you can trust it</p>
-              <h2>The AI reads. <span class="serif">Fixed rules decide.</span></h2>
-            </div>
-            <p>Claude never sets an amount. Every euro on the screen comes from a small set of rules, and each rule has a test case.</p>
-          </div>
-          <div class="ruled c2">
-            <div><h3>26 tested cases</h3><p>Each with an answer confirmed by the team. The site is only published when every case passes.</p></div>
-            <div><h3>Exact to the cent</h3><p>Amounts are calculated in whole cents, also for prices like 0,285 € a napkin.</p></div>
-            <div><h3>Never guesses</h3><p>If two documents cannot be compared, it tells you to check that line yourself.</p></div>
-            <div><h3>You stay in control</h3><p>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</p></div>
-          </div>
-          <a class="more" href="https://github.com/rdpujari/innohack-helper/blob/main/cases/cases.json">See every rule and its test case →</a>
-        </div>
-      </section>
-
-      <section class="sec reveal">
-        <div class="wrap letter">
-          <div class="copy">
-            <p class="label">The result</p>
-            <h2>A letter <span class="tone">your supplier can act on.</span></h2>
-            <p>Every finding with the quantity, the price and the difference in euros, written in German and ready to copy into an email or WhatsApp.</p>
-            <a class="btn line" href="app.html#sample">See the sample letter ↓</a>
-          </div>
-          <div class="paper" aria-label="Example letter to a supplier">
-            <p>An: Molkerei Musterhof</p>
-            <p>Sehr geehrte Damen und Herren,</p>
-            <p>beim Abgleich Ihrer Rechnung RE-2026-1187 mit unserer Bestellung und dem Lieferschein ist uns Folgendes aufgefallen:</p>
-            <ul>
-              <li>Butter: 25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.</li>
-              <li>Butter: 6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.</li>
-            </ul>
-            <p>Bitte senden Sie uns eine korrigierte Rechnung. Vielen Dank.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="sec reveal" id="faq">
-        <div class="wrap">
-          <div class="sec-head">
-            <div>
-              <p class="label">Questions</p>
-              <h2>Before <span class="tone">you try it.</span></h2>
-            </div>
-          </div>
+      <section class="sec" id="faq">
+        <div class="wrap faq-wrap">
+          <h2>Before you try it.</h2>
           <div class="faq">
             <details>
               <summary>Does it pay or send anything?</summary>
@@ -241,12 +186,12 @@
         </div>
       </section>
 
-      <section class="close reveal">
+      <section class="close">
         <div class="wrap">
-          <h2>Check your next invoice <span class="serif">before you pay it.</span></h2>
+          <h2>Check your next invoice before you pay it.</h2>
           <div class="actions">
-            <a class="btn solid" href="app.html">Check an invoice ↗</a>
-            <a class="btn line" href="app.html#sample">See a sample check ↓</a>
+            <a class="btn solid on-dark" href="app.html">Check an invoice</a>
+            <a class="btn line on-dark" href="app.html#sample">Try a sample check</a>
           </div>
         </div>
       </section>
@@ -254,8 +199,8 @@
 
     <footer class="foot">
       <div class="wrap">
-        <span><b>Nachgezählt</b> · Built at #INNOHACK Nuremberg, November 2026</span>
-        <span><a href="https://github.com/rdpujari/innohack-helper">Source and tests</a> · Fonts: Inter, JetBrains Mono, Newsreader (SIL Open Font License)</span>
+        <span>Nachgezählt, built by Team Parkour at #INNOHACK Nuremberg, November 2026</span>
+        <span><a href="https://github.com/rdpujari/innohack-helper">Source and tests</a> <a href="pitch/">Pitch deck</a> Fonts: Unbounded, Inter, Newsreader (SIL Open Font License)</span>
       </div>
     </footer>
 
