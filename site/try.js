@@ -30,7 +30,7 @@ function totals(lines) {
   return { net: net / 100, vat: vat / 100, gross: (net + vat) / 100 };
 }
 
-const HEADINGS = { overcharged: "Billed too much", "invoice maths wrong": "Totals do not add up", "check by hand": "Check by hand", ok: "Nothing to claim back" };
+const HEADINGS = { overcharged: "Billed too much, before VAT", "invoice maths wrong": "Totals do not add up", "check by hand": "Check by hand", ok: "Nothing to claim back" };
 const presets = [...document.querySelectorAll("#try [data-qty]")];
 const qtyInput = byId("tryQty");
 const priceInput = byId("tryPrice");

@@ -20,26 +20,26 @@ const DE = {
   "Pay suppliers only for what arrived.": "Zahlen Sie Lieferanten nur, was angekommen ist.",
   "Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows, to the cent, what you were billed too much.":
     "Nachgezählt vergleicht Ihre Bestellung, den Lieferschein und die Rechnung des Lieferanten. Es zeigt auf den Cent genau, was Ihnen zu viel berechnet wurde.",
-  "Try a sample check": "Beispielprüfung ansehen",
-  "Made for cafés, restaurants and bakeries. Your suppliers do not have to sign up or change anything.":
-    "Gemacht für Cafés, Restaurants und Bäckereien. Ihre Lieferanten müssen sich nicht anmelden und nichts ändern.",
+  "Made for cafés, restaurants and bakeries. It works with the papers your suppliers already send.":
+    "Für Cafés, Restaurants und Bäckereien. Es arbeitet mit den Belegen, die Ihre Lieferanten ohnehin schicken.",
   "An order, a delivery note and an invoice for the same dairy delivery": "Eine Bestellung, ein Lieferschein und eine Rechnung für dieselbe Molkereilieferung",
   "billed too much": "zu viel berechnet",
   "Who this is for": "Für wen das ist",
   "Every delivery ends in an invoice. Few kitchens have time to check it.": "Jede Lieferung endet mit einer Rechnung. Kaum eine Küche hat Zeit, sie zu prüfen.",
-  "hospitality businesses in Germany": "Betriebe im Gastgewerbe in Deutschland",
+  "hospitality businesses in Germany": "Unternehmen im Gastgewerbe in Deutschland",
+  "Source": "Quelle",
   "Destatis, 2024": "Destatis, 2024",
-  "of small firms name accounting as one of their biggest admin burdens": "der kleinen Unternehmen nennen die Buchhaltung als eine ihrer größten Verwaltungslasten",
+  "of small and mid-sized firms count accounting rules among their most time-consuming red tape": "der kleinen und mittleren Unternehmen zählen Vorgaben im Rechnungswesen zu ihrer aufwendigsten Bürokratie",
   "KfW Research, 2025": "KfW Research, 2025",
   "How a check works": "So läuft eine Prüfung",
   "Add your papers.": "Belege hinzufügen.",
   "Paste the order, snap the delivery note, add the invoice.": "Bestellung einfügen, Lieferschein fotografieren, Rechnung dazu.",
   "Every line is checked.": "Jede Position wird geprüft.",
   "Ordered, delivered and billed, to the cent.": "Bestellt, geliefert und berechnet, auf den Cent genau.",
-  "See the overcharge.": "Die Überberechnung sehen.",
+  "See the overcharge.": "Sehen, was zu viel ist.",
   "5 kg of butter never arrived, and each kilo cost 30 cents too much.": "5 kg Butter kamen nie an, und jedes Kilo war 30 Cent zu teuer.",
   "Send the complaint.": "Die Reklamation senden.",
-  "A ready German letter with every amount. You send it.": "Ein fertiger Brief auf Deutsch mit jedem Betrag. Sie senden ihn ab.",
+  "A ready German letter with every amount. You send it.": "Ein fertiges Reklamationsschreiben mit allen Beträgen. Sie schicken es selbst ab.",
   "Ordered": "Bestellt",
   "Delivered": "Geliefert",
   "Billed": "Berechnet",
@@ -81,9 +81,9 @@ const DE = {
   "More than arrived, a higher price than agreed, or goods that never came.": "Mehr als angekommen ist, ein höherer Preis als vereinbart oder Ware, die nie kam.",
   "Totals that do not add up": "Summen, die nicht aufgehen",
   "Every line, the VAT and the total are added up again.": "Jede Position, die Umsatzsteuer und die Gesamtsumme werden nachgerechnet.",
-  "Counted as billed": "Wie berechnet gezählt",
+  "Taken as billed": "Wie berechnet übernommen",
   "Lines that match, Pfand returns and credit lines.": "Passende Positionen, Pfandrückgaben und Gutschriften.",
-  "Yours to check": "Von Ihnen zu prüfen",
+  "Yours to check": "Selbst prüfen",
   "Kilos against crates, a missing number, no delivery note. Never guessed.": "Kilo gegen Kisten, eine fehlende Zahl, kein Lieferschein. Nie geraten.",
   "E-invoices are becoming the rule in Germany.": "E-Rechnungen werden in Deutschland zur Regel.",
   "From 2027, more and more suppliers must send e-invoices. Nachgezählt already reads their XML.":
@@ -94,19 +94,19 @@ const DE = {
   "Suppliers with more than 800.000 € turnover in the year before must send them.": "Lieferanten mit mehr als 800.000 € Umsatz im Vorjahr müssen sie senden.",
   "January 2028": "Januar 2028",
   "All suppliers must send e-invoices to other businesses in Germany.": "Alle Lieferanten müssen anderen Unternehmen in Deutschland E-Rechnungen senden.",
-  "Source: Wachstumschancengesetz, § 14 UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.":
-    "Quelle: Wachstumschancengesetz, § 14 UStG. Rechnungen bis 250 € und Kleinunternehmer nach § 19 UStG sind ausgenommen.",
+  "Source: Wachstumschancengesetz, § 14 and § 27 (38) UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.":
+    "Quelle: Wachstumschancengesetz, § 14 und § 27 Abs. 38 UStG. Rechnungen bis 250 € und Kleinunternehmer nach § 19 UStG sind ausgenommen.",
   "Every euro comes from a rule you can check.": "Jeder Euro kommt aus einer Regel, die Sie nachprüfen können.",
-  "Nachgezählt never guesses an amount. The same lines always give the same result.": "Nachgezählt rät nie einen Betrag. Dieselben Positionen ergeben immer dasselbe Ergebnis.",
+  "Nachgezählt never guesses an amount. The same lines always give the same result.": "Nachgezählt schätzt nie einen Betrag. Dieselben Positionen ergeben immer dasselbe Ergebnis.",
   "Tested": "Getestet",
   "Every rule has test cases with answers the team confirmed. The site goes live only when all of them pass.":
-    "Jede Regel hat Testfälle mit Antworten, die das Team bestätigt hat. Die Seite geht nur live, wenn alle bestehen.",
+    "Jede Regel hat Testfälle mit Antworten, die das Team bestätigt hat. Die Seite wird nur veröffentlicht, wenn alle bestehen.",
   "To the cent": "Auf den Cent",
   "Prices like 0,285 € a napkin stay exact. Each amount is rounded once, to the cent.": "Preise wie 0,285 € pro Serviette bleiben genau. Jeder Betrag wird einmal auf den Cent gerundet.",
   "Unclear lines": "Unklare Positionen",
   "When two papers cannot be compared, the line is marked for you to check.": "Wenn zwei Belege nicht vergleichbar sind, wird die Position zum Prüfen markiert.",
   "Your call": "Ihre Entscheidung",
-  "You confirm every line and send the letter yourself. Nothing is paid or sent for you.": "Sie bestätigen jede Position und senden den Brief selbst. Nichts wird für Sie bezahlt oder gesendet.",
+  "You check every line and send the letter yourself. Nothing is paid or sent for you.": "Sie prüfen jede Position und senden den Brief selbst. Nichts wird für Sie bezahlt oder gesendet.",
   "See every rule the check uses": "Alle Regeln der Prüfung ansehen",
   "Before you try it.": "Bevor Sie es ausprobieren.",
   "Does it pay or send anything?": "Bezahlt oder sendet es etwas?",
@@ -116,11 +116,11 @@ const DE = {
   "You see every line before the check runs, and you can correct any number. The check uses only the lines you confirmed.":
     "Sie sehen jede Position, bevor die Prüfung läuft, und können jede Zahl korrigieren. Die Prüfung nutzt nur die Positionen, die Sie bestätigt haben.",
   "Which documents work?": "Welche Belege funktionieren?",
-  "Text from a chat, an email or a copied PDF, a photo of the delivery note, and e-invoice XML files (XRechnung, UBL, ZUGFeRD XML). A ZUGFeRD PDF is not read directly yet; upload its XML or paste the invoice text.":
-    "Text aus einem Chat, einer E-Mail oder einem kopierten PDF, ein Foto des Lieferscheins und E-Rechnungen als XML (XRechnung, UBL, ZUGFeRD XML). Ein ZUGFeRD-PDF wird noch nicht direkt gelesen; laden Sie sein XML hoch oder fügen Sie den Rechnungstext ein.",
+  "Text from a chat, an email or a copied PDF, a photo of the delivery note, and e-invoice XML files (XRechnung, UBL, ZUGFeRD). A ZUGFeRD PDF is not read yet. Upload its XML or paste the invoice text instead.":
+    "Text aus einem Chat, einer E-Mail oder einem kopierten PDF, ein Foto des Lieferscheins und E-Rechnungen als XML (XRechnung, UBL, ZUGFeRD). Ein ZUGFeRD-PDF wird noch nicht gelesen. Laden Sie stattdessen die XML-Datei hoch oder fügen Sie den Rechnungstext ein.",
   "Where do my documents go?": "Wohin gehen meine Belege?",
-  "To read your papers, the version on your laptop sends everything you paste or upload to an AI reading service (Claude, by Anthropic), which turns it into lines. If you click \"Rewrite with AI\", the findings, the supplier and the invoice number are sent too. The check itself runs on your laptop. In this public demo nothing is read or sent: try a sample or type the lines yourself.":
-    "Um Ihre Belege zu lesen, sendet die Version auf Ihrem Laptop alles, was Sie einfügen oder hochladen, an einen KI-Lesedienst (Claude, von Anthropic), der daraus Positionen macht. Wenn Sie auf „Mit KI umschreiben“ klicken, werden auch die Ergebnisse, der Lieferant und die Rechnungsnummer gesendet. Die Prüfung selbst läuft auf Ihrem Laptop. In dieser öffentlichen Demo wird nichts gelesen oder gesendet: Probieren Sie ein Beispiel oder tippen Sie die Positionen selbst ein.",
+  "To read your papers, Nachgezählt on your own computer sends everything you paste or upload to an AI reading service (Claude, by Anthropic). It turns them into lines. If you click \"Rewrite with AI\", the findings, the supplier and the invoice number are sent too. The check itself runs on your computer. In this online demo nothing is read or sent. Try a sample or type the lines yourself.":
+    "Um Ihre Belege zu lesen, sendet Nachgezählt auf Ihrem eigenen Rechner alles, was Sie einfügen oder hochladen, an einen KI-Dienst (Claude, von Anthropic). Er macht daraus Positionen. Wenn Sie auf „Mit KI umschreiben“ klicken, werden auch die Ergebnisse, der Lieferant und die Rechnungsnummer gesendet. Die Prüfung selbst läuft auf Ihrem Rechner. In dieser Online-Demo wird nichts gelesen oder gesendet. Probieren Sie ein Beispiel oder tippen Sie die Positionen selbst ein.",
   "Does it check the VAT rate?": "Prüft es den Umsatzsteuersatz?",
   "It checks that the VAT on the invoice adds up. It does not decide which rate applies to an item.":
     "Es prüft, ob die Umsatzsteuer auf der Rechnung aufgeht. Es entscheidet nicht, welcher Satz für einen Artikel gilt.",
@@ -158,13 +158,13 @@ const DE = {
   "Read the papers": "Belege lesen",
   "Reading…": "Wird gelesen…",
   "The papers are read into lines. You check them, then fixed rules run the check.":
-    "Die Belege werden in Positionen gelesen. Sie prüfen diese, dann führen feste Regeln die Prüfung durch.",
-  "Reading papers works in the laptop version. Here, pick a sample or type the lines yourself.":
-    "Belege lesen funktioniert in der Laptop-Version. Wählen Sie hier ein Beispiel oder tippen Sie die Positionen selbst ein.",
+    "Die Belege werden in Positionen ausgelesen. Sie prüfen diese, dann führen feste Regeln die Prüfung durch.",
+  "Reading papers works in Nachgezählt on your own computer. Here, pick a sample or type the lines yourself.":
+    "Belege lesen funktioniert in Nachgezählt auf Ihrem eigenen Rechner. Wählen Sie hier ein Beispiel oder tippen Sie die Positionen selbst ein.",
   "The documents changed. Click Run check to read them again and review the new lines, or correct the lines below.":
     "Die Belege haben sich geändert. Klicken Sie auf Prüfung starten, um sie neu zu lesen und die neuen Positionen zu prüfen, oder korrigieren Sie die Positionen unten.",
-  "The documents changed. This public demo cannot read them: change the numbers in the lines below, or run Nachgezählt on your laptop to read documents.":
-    "Die Belege haben sich geändert. Diese öffentliche Demo kann sie nicht lesen: Ändern Sie die Zahlen in den Positionen unten oder nutzen Sie Nachgezählt auf Ihrem Laptop, um Belege zu lesen.",
+  "The documents changed. This online demo cannot read them. Change the numbers in the lines below.":
+    "Die Belege haben sich geändert. Diese Online-Demo kann sie nicht lesen. Ändern Sie die Zahlen in den Positionen unten.",
   "The lines were read again from the changed documents. Review them below, then click Run check.":
     "Die Positionen wurden aus den geänderten Belegen neu gelesen. Prüfen Sie sie unten und klicken Sie dann auf Prüfung starten.",
   "Check the lines": "Positionen prüfen",
@@ -175,6 +175,11 @@ const DE = {
   "Agreed €": "Vereinbart €",
   "Billed €": "Berechnet €",
   "VAT rate": "USt-Satz",
+  "Order unit": "Einheit der Bestellung",
+  "Delivery note unit": "Einheit auf dem Lieferschein",
+  "Invoice unit": "Einheit auf der Rechnung",
+  "Billed too much, before VAT": "Zu viel berechnet, netto",
+  "billed too much, before VAT": "zu viel berechnet, netto",
   "Remove line": "Position entfernen",
   "+ Add line": "+ Position hinzufügen",
   "Invoice no.": "Rechnungsnr.",
@@ -201,15 +206,12 @@ const DE = {
   "Rule": "Regel",
   "More billed than delivered": "Mehr berechnet als geliefert",
   "Extra quantity × billed price": "Mehrmenge × berechneter Preis",
-  "Overcharged": "Zu viel berechnet",
   "Price above the agreed one": "Preis über dem vereinbarten",
   "Difference × quantity billed, up to what was delivered": "Differenz × berechnete Menge, höchstens die gelieferte",
   "Totals do not add up": "Summen gehen nicht auf",
   "Lines, VAT per rate, net + VAT; 1 cent per line allowed": "Positionen, USt je Satz, netto + USt; 1 Cent pro Position erlaubt",
-  "Maths wrong": "Falsch gerechnet",
   "Units differ, or a unit is missing": "Einheiten weichen ab oder eine Einheit fehlt",
   "Never converted, never guessed": "Nie umgerechnet, nie geraten",
-  "Check": "Prüfen",
   "No delivery note, or a number on the invoice missing": "Kein Lieferschein oder eine Zahl auf der Rechnung fehlt",
   "Never guessed": "Nie geraten",
   "More delivered than ordered": "Mehr geliefert als bestellt",
@@ -226,31 +228,44 @@ const DE = {
   // Impressum and privacy (impressum.html)
   "Impressum and privacy | Nachgezählt": "Impressum und Datenschutz | Nachgezählt",
   "Impressum": "Impressum",
-  "Who runs this site": "Wer diese Seite betreibt",
-  "Information under § 5 DDG.": "Angaben gemäß § 5 DDG.",
-  "Germany": "Deutschland",
-  "Email": "E-Mail",
-  "Rohit Pujari and Prem Sangle": "Rohit Pujari und Prem Sangle",
-  "Nachgezählt was built by Team Parkour at #INNOHACK 2026 in Nuremberg. It is a team project and not an offer of the university.":
-    "Nachgezählt wurde von Team Parkour beim #INNOHACK 2026 in Nürnberg gebaut. Es ist ein Teamprojekt und kein Angebot der Universität.",
-  "Privacy": "Datenschutz",
-  "Rohit Pujari and Prem Sangle, at the address above, are jointly responsible for this site.": "Gemeinsam verantwortlich für diese Seite sind Rohit Pujari und Prem Sangle, Anschrift wie oben.",
-  "Hosting.": "Hosting.",
-  "The site is hosted on GitHub Pages by GitHub, Inc. When you open a page, GitHub logs your IP address to deliver the site and keep it secure. The legal basis is our legitimate interest in a working, secure site (Art. 6 (1) f GDPR). Details are in the":
-    "Die Seite wird von GitHub, Inc. auf GitHub Pages gehostet. Wenn Sie eine Seite öffnen, speichert GitHub Ihre IP-Adresse, um die Seite auszuliefern und sicher zu halten. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden, sicheren Seite (Art. 6 Abs. 1 lit. f DSGVO). Einzelheiten stehen in der",
-  "GitHub privacy statement": "Datenschutzerklärung von GitHub",
-  "No tracking.": "Kein Tracking.",
+  "Who runs this site":
+    "Anbieter",
+  "Information under § 5 DDG.":
+    "Angaben gemäß § 5 DDG.",
+  "Germany":
+    "Deutschland",
+  "Email":
+    "E-Mail",
+  "Nachgezählt is a private project. It is not an offer of the university.":
+    "Nachgezählt ist ein privates Projekt und kein Angebot der Universität.",
+  "Privacy":
+    "Datenschutz",
+  "Who is responsible.":
+    "Verantwortlicher.",
+  "Rohit Pujari, at the address and email above.":
+    "Rohit Pujari, Anschrift und E-Mail wie oben.",
+  "Hosting.":
+    "Hosting.",
+  "The site is hosted on GitHub Pages by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you open a page, GitHub processes your IP address and technical details of the request, such as date, time and page. GitHub needs them to deliver the site and keep it secure. The legal basis is our legitimate interest in a working, secure site (Art. 6 (1) (f) GDPR). Data may be processed in the USA. GitHub is certified under the EU-U.S. Data Privacy Framework, so the transfer rests on the adequacy decision of the EU Commission (Art. 45 GDPR). How long GitHub keeps the data is set out in the":
+    "Die Seite wird auf GitHub Pages von GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, gehostet. Wenn Sie eine Seite öffnen, verarbeitet GitHub Ihre IP-Adresse und technische Angaben zum Abruf, etwa Datum, Uhrzeit und Seite. GitHub braucht sie, um die Seite auszuliefern und abzusichern. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden, sicheren Seite (Art. 6 Abs. 1 lit. f DSGVO). Die Daten können in den USA verarbeitet werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert, die Übermittlung stützt sich daher auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Wie lange GitHub die Daten speichert, steht in der",
+  "GitHub privacy statement":
+    "Datenschutzerklärung von GitHub",
+  "No tracking.":
+    "Kein Tracking.",
   "The site sets no cookies and uses no analytics. Fonts and scripts load from this site only.":
-    "Die Seite setzt keine Cookies und nutzt keine Analysewerkzeuge. Schriften und Skripte werden nur von dieser Seite geladen.",
-  "The demo.": "Die Demo.",
+    "Die Seite setzt keine Cookies und nutzt keine Analysedienste. Schriften und Skripte werden nur von dieser Seite geladen.",
+  "The demo.":
+    "Die Demo.",
   "The public check runs in your browser. What you type or load there is not sent to us or to anyone else.":
     "Die öffentliche Prüfung läuft in Ihrem Browser. Was Sie dort eingeben oder laden, wird weder an uns noch an andere gesendet.",
-  "Email.": "E-Mail.",
-  "If you write to us, we use your address and your message only to answer you, and delete them when they are no longer needed.":
-    "Wenn Sie uns schreiben, nutzen wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten, und löschen sie, sobald sie nicht mehr gebraucht werden.",
-  "Your rights.": "Ihre Rechte.",
-  "You can ask what data we hold about you, and have it corrected or deleted. You can also complain to a data protection authority. In Bavaria this is the Bayerisches Landesamt für Datenschutzaufsicht.":
-    "Sie können erfragen, welche Daten wir über Sie speichern, und sie berichtigen oder löschen lassen. Sie können sich auch bei einer Datenschutzaufsichtsbehörde beschweren. In Bayern ist das das Bayerische Landesamt für Datenschutzaufsicht.",
+  "Email.":
+    "E-Mail.",
+  "If you write to us, we use your address and your message only to answer you. The legal basis is our legitimate interest in answering (Art. 6 (1) (f) GDPR), or steps before a pilot agreement (Art. 6 (1) (b) GDPR). Your email reaches us through the mail service of the university. We delete it when it is no longer needed.":
+    "Wenn Sie uns schreiben, nutzen wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten. Rechtsgrundlage ist unser berechtigtes Interesse an einer Antwort (Art. 6 Abs. 1 lit. f DSGVO) oder die Anbahnung einer Pilotvereinbarung (Art. 6 Abs. 1 lit. b DSGVO). Ihre E-Mail erreicht uns über den E-Mail-Dienst der Universität. Wir löschen sie, sobald sie nicht mehr gebraucht wird.",
+  "Your rights.":
+    "Ihre Rechte.",
+  "You can ask what data we hold about you. You can have it corrected, deleted or restricted, and get it in a common format (Art. 15 to 18 and 20 GDPR). You can object to processing based on our legitimate interest (Art. 21 GDPR). You can also complain to a data protection authority (Art. 77 GDPR). In Bavaria this is the Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.":
+    "Sie können Auskunft über Ihre Daten verlangen. Sie können sie berichtigen, löschen oder einschränken lassen und in einem gängigen Format erhalten (Art. 15 bis 18 und 20 DSGVO). Sie können einer Verarbeitung widersprechen, die auf unserem berechtigten Interesse beruht (Art. 21 DSGVO). Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO). In Bayern ist das das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.",
 };
 
 // Texts the scripts build with a number or a file name in them.
