@@ -122,7 +122,7 @@ const DE = {
   "Three months, free. We set it up with you and check your real invoices together. Restaurants and bakeries are welcome too.":
     "Drei Monate, kostenlos. Wir richten es mit Ihnen ein und prüfen Ihre echten Rechnungen gemeinsam. Restaurants und Bäckereien sind auch willkommen.",
   "Write to us": "Schreiben Sie uns",
-  "Or email rohit.pujari@fau.de": "Oder per E-Mail an rohit.pujari@fau.de",
+  "Or email rohit.pujari@fau.de or prem.pr.sangle@fau.de": "Oder per E-Mail an rohit.pujari@fau.de oder prem.pr.sangle@fau.de",
   "Impressum and privacy": "Impressum und Datenschutz",
 
   // The tool (app.html, app.js)
@@ -225,10 +225,12 @@ const DE = {
   "Information under § 5 DDG.": "Angaben gemäß § 5 DDG.",
   "Germany": "Deutschland",
   "Email": "E-Mail",
+  "and": "und",
+  "Rohit Pujari and Prem Sangle": "Rohit Pujari und Prem Sangle",
   "Nachgezählt was built by Team Parkour at #INNOHACK 2026 in Nuremberg. It is a team project and not an offer of the university.":
     "Nachgezählt wurde von Team Parkour beim #INNOHACK 2026 in Nürnberg gebaut. Es ist ein Teamprojekt und kein Angebot der Universität.",
   "Privacy": "Datenschutz",
-  "Rohit Pujari, at the address above, is responsible for this site.": "Verantwortlich für diese Seite ist Rohit Pujari, Anschrift wie oben.",
+  "Rohit Pujari and Prem Sangle, at the address above, are jointly responsible for this site.": "Gemeinsam verantwortlich für diese Seite sind Rohit Pujari und Prem Sangle, Anschrift wie oben.",
   "Hosting.": "Hosting.",
   "The site is hosted on GitHub Pages by GitHub, Inc. When you open a page, GitHub logs your IP address to deliver the site and keep it secure. The legal basis is our legitimate interest in a working, secure site (Art. 6 (1) f GDPR). Details are in the":
     "Die Seite wird von GitHub, Inc. auf GitHub Pages gehostet. Wenn Sie eine Seite öffnen, speichert GitHub Ihre IP-Adresse, um die Seite auszuliefern und sicher zu halten. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden, sicheren Seite (Art. 6 Abs. 1 lit. f DSGVO). Einzelheiten stehen in der",
