@@ -207,7 +207,7 @@ async function draftComplaint({ supplier, invoiceNumber, findings, language }) {
   return response.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
 }
 
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain; charset=utf-8" };
 
 async function body(req) {
   const chunks = [];
@@ -265,9 +265,13 @@ const server = http.createServer(async (req, res) => {
   } catch (error) {
     // Never send file paths or system details back: only our own messages.
     const notFound = error.code === "ENOENT" || error.code === "EISDIR";
-    const auth = error instanceof Anthropic.AuthenticationError;
+    // A missing or expired ant sign-in throws an SDK error that is not an API response (its message can
+    // hold a local path), so it counts as a sign-in failure too. The full message goes only to this console.
+    const auth = error instanceof Anthropic.AuthenticationError
+      || (USE_API && error instanceof Anthropic.AnthropicError && !(error instanceof Anthropic.APIError));
+    if (auth) console.error("Claude sign-in failed:", error.message);
     const status = error.status === 400 || error.status === 413 ? error.status : notFound ? 404 : auth ? 401 : 500;
-    const message = notFound ? "Not found" : auth ? "The API key or the ant sign-in in .env is missing, wrong or expired (run: ant auth login)."
+    const message = notFound ? "Not found" : auth ? "The API key in .env is wrong, or the ant sign-in is missing or expired (run: ant auth login)."
       : error.code ? "Something went wrong on this laptop. Try again." : error.message;
     send(res, status, { error: message });
   }

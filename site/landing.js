@@ -17,7 +17,9 @@ const price = (n) => `${n.toFixed(4).replace(/0{1,2}$/, "").replace(".", ",")} â
 const qty = (n, unit) => `${String(n).replace(".", ",")} ${unit}`;
 
 // If anything fails, leave the page as plain text: no scroll track, no half-built board.
+let failed = false;
 function fail(err) {
+  failed = true;
   document.documentElement.classList.remove("motion");
   document.getElementById("board")?.classList.remove("ready");
   console.error("NachgezÃ¤hlt scene:", err);
@@ -140,6 +142,7 @@ if (rows && board && wires && calc && letter) {
   }
 
   function start() {
+    if (failed) return;
     removeEventListener("scroll", onScroll);
     if (reduce.matches || !wide.matches) return finished();
     steps.forEach((li) => li.classList.remove("on"));
