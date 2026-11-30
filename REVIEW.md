@@ -1,9 +1,9 @@
 # Pre-PR review
 
-Reviewed: 26cccdcbca523d21b4979cc3655969b5dbff770b
+Reviewed: e028d4c1dd084598625b7f6292e4aefdb7e14b48
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: author (links only: innohack-helper replaced by nachgezaehlt in README, PITCH and CONTRIBUTING; no code, case or rule touched)
+Reviewer: author (one line of copy on the product page and its i18n key; same meaning and source, no code, case or rule touched)
 
-The repo was renamed to rdpujari/nachgezaehlt; the site is now https://rdpujari.github.io/nachgezaehlt/.
-Old site links are forwarded by the rdpujari.github.io redirect repo. `node checks/all.mjs` passes.
+The KfW figure now reads "of small and medium firms say accounting rules are among the red tape that takes them
+the most time". The German text is unchanged. `node checks/all.mjs` passes.
