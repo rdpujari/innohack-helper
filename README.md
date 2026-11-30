@@ -157,6 +157,7 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
 site/app.html|js     the tool: documents, the line table, the result and the letter
 site/index.html      the product page; landing.js draws the scroll scene, try.js runs the live check
+site/i18n.js         the EN | DE switch in the header: the German text for every page (?lang=de)
 server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
 cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
 checks/              runs the cases, catches a changed answer, scans for filler, tests itself
@@ -176,12 +177,21 @@ or a business rule are in [`CLAUDE.md`](CLAUDE.md).
 
 <div align="center">
 
-<a href="https://github.com/rdpujari"><img src="https://github.com/rdpujari.png?size=460" width="220" height="220" alt="Rohit Pujari"></a>
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/rdpujari"><img src="https://github.com/rdpujari.png?size=460" width="220" height="220" alt="Rohit Pujari"></a>
+      <h2><a href="https://github.com/rdpujari">Rohit Pujari</a></h2>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Prem-11"><img src="https://github.com/Prem-11.png?size=460" width="220" height="220" alt="Prem Sangle"></a>
+      <h2><a href="https://github.com/Prem-11">Prem Sangle</a></h2>
+    </td>
+  </tr>
+</table>
 
-<h2><a href="https://github.com/rdpujari">Rohit Pujari</a></h2>
-
-| [<img src="https://github.com/Prem-11.png?size=160" width="80" alt="Prem Sangle"><br>Prem Sangle](https://github.com/Prem-11) | [<img src="https://github.com/Kushal-Chandani.png?size=160" width="80" alt="Kushal Chandani"><br>Kushal Chandani](https://github.com/Kushal-Chandani) | Jibin |
-|:---:|:---:|:---:|
+| [<img src="https://github.com/Kushal-Chandani.png?size=160" width="80" alt="Kushal Chandani"><br>Kushal Chandani](https://github.com/Kushal-Chandani) | Jibin |
+|:---:|:---:|
 
 </div>
 
