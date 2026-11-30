@@ -1,22 +1,20 @@
 # Pre-PR review
 
-Reviewed: f5cd08aaaf476ad4713d37af84091ccc76e96947
+Reviewed: 985bbc0c9376e7991f873bb9b47be43571759650
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: author (README, images, logo and issue templates; no code, case or rule touched)
+Reviewer: author (HTML, CSS and copy only; no JS, case or rule touched)
 
-Branch docs/readme-pro: README with the tally logo, badges in the site colours, a 2x product image with the
-current nav, the live check mentioned under "What it does", current font credits and project layout (try.js,
-landing.js, logo), "chat apps" instead of WhatsApp in the limits, and a team block with Rohit Pujari's photo
-(220 px) and name (h2) above Prem Sangle, Kushal Chandani and Jibin (80 px). Two issue templates (wrong
-result, idea) and a 1280 x 640 social preview image for the repo settings. `node checks/all.mjs` passes,
-26 of 26.
+Branch site/pilot-impressum: the closing section of the product page becomes the pilot offer (five cafés in
+Nuremberg, three months, free) with a mailto link to rohit.pujari@fau.de. New page site/impressum.html with the
+§ 5 DDG details (Rohit Pujari, c/o FAU, Schlossplatz 4, 91054 Erlangen) and a short privacy section. Footer
+links to it from index.html and app.html. `node checks/all.mjs` passes, 26 of 26.
 
 ## Findings
 
-- Checked GitHub's own rendering of the branch README: the photo keeps width 220, the name renders as a
-  heading, the teammates' table renders below it.
-- Prose edited only (humanizer pass on all 13 sections); commands, paths, link targets and numbers unchanged;
-  the "does not do yet" list and "No restaurant has confirmed a case yet" stay.
-- Font credits match site/fonts and pitch/fonts (Inter, Unbounded, Newsreader; Anton and JetBrains Mono in the
-  pitch deck only).
+- Privacy claims checked against the code: no cookies, no localStorage, no third-party requests; fonts are
+  local. On the static site app.js only calls /api/status (same origin, no data); reading and "Rewrite with
+  AI" stay off because status.ai and status.letter are not true.
+- FAU address confirmed from FAU's own imprint pages. The user chose it for now; it should be replaced by an
+  address where legal post reaches Rohit before the pilot is promoted.
+- Screenshots at 1440 and 390 px: pilot section, buttons and footer fit; legal page hyphens fixed (tnum off).
