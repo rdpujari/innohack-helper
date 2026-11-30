@@ -1,18 +1,30 @@
 // Product page: the "How it checks" scene. The rows, the amounts and the letter all come from the real
 // rules (match.js) run on the dairy sample (demo.js), so the page can never show a number the tool
 // would not. Scrolling through the scene draws the lines between the three papers, marks what does not
-// match, adds up the difference and writes the letter. With reduced motion, on small screens, or if
-// anything here fails, the scene shows its finished state and the page stays readable.
+// match, adds up the difference and writes the letter. With reduced motion or on small or short screens
+// the scene shows its finished state. Without JS, or if anything here fails, the board stays hidden and
+// the four steps read as plain text (see home.css: the scroll track exists only under html.motion).
 import { DEMOS } from "./demo.js";
 import { checkLine, check, findings } from "./match.js";
 
 const demo = DEMOS.find((d) => d.id === "overcharged");
 const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
-const price = (n) => `${n.toFixed(2).replace(".", ",")} €`;
+// Unit prices as match.js writes them: up to 4 decimals, at least 2 (0,285 €, 6,10 €).
+const price = (n) => `${n.toFixed(4).replace(/0{1,2}$/, "").replace(".", ",")} €`;
 const qty = (n, unit) => `${String(n).replace(".", ",")} ${unit}`;
 
+try {
+  build();
+} catch (err) {
+  // Leave the page as plain text: no scroll track, no half-built board.
+  document.documentElement.classList.remove("motion");
+  console.error("Nachgezählt scene:", err);
+}
+
+function build() {
 const result = check(demo);
-const found = findings(demo).filter((f) => f.kind === "quantity" || f.kind === "price");
+// The same findings the tool puts in its letter: everything except lines to check by hand.
+const found = findings(demo).filter((f) => f.kind !== "by hand");
 for (const el of document.querySelectorAll('[data-result="total"]')) el.textContent = euro(result.overcharge);
 
 const rows = document.getElementById("rows");
@@ -40,20 +52,25 @@ if (rows && board && wires && calc && letter) {
   if (result.priceOvercharge > 0) parts.push(`<div><span>Above the agreed price</span><b>${euro(result.priceOvercharge)}</b></div>`);
   calc.innerHTML = `${parts.join("")}<div class="total"><span>Billed too much</span><b data-count="${result.overcharge}">${euro(result.overcharge)}</b></div>`;
 
-  // The letter, built the same way as in the tool.
+  // The letter, built the same way as in the tool (app.js template()).
   letter.innerHTML = [
+    `<p>An: ${demo.supplier}</p>`,
     `<p>Sehr geehrte Damen und Herren,</p>`,
     `<p>beim Abgleich Ihrer Rechnung ${demo.invoiceNumber} mit unserer Bestellung und dem Lieferschein ist uns Folgendes aufgefallen:</p>`,
     `<ul>${found.map((f) => `<li>${f.textDe}</li>`).join("")}</ul>`,
     `<p>Bitte senden Sie uns eine korrigierte Rechnung. Vielen Dank.</p>`,
+    `<p>Mit freundlichen Grüßen</p>`,
   ].join("");
+  board.classList.add("ready");
 
   const ns = "http://www.w3.org/2000/svg";
   const scene = document.getElementById("check");
   const steps = [...document.querySelectorAll(".steps li")];
   const counter = calc.querySelector("[data-count]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const wide = matchMedia("(min-width: 980px)");
+  // Scroll mode needs the two-column layout (home.css stacks it at 1080px and below) and room for
+  // the whole board in one screen.
+  const wide = matchMedia("(min-width: 1081px) and (min-height: 760px)");
   let paths = [];
 
   // Draw one curve from each cell to the next one in its row.
@@ -95,7 +112,7 @@ if (rows && board && wires && calc && letter) {
   }
 
   function finished() {
-    scene.classList.add("static");
+    document.documentElement.classList.remove("motion");
     board.dataset.step = "3";
     steps.forEach((li) => li.classList.add("on"));
     if (counter) counter.textContent = euro(result.overcharge);
@@ -116,7 +133,6 @@ if (rows && board && wires && calc && letter) {
   function start() {
     removeEventListener("scroll", onScroll);
     if (reduce.matches || !wide.matches) return finished();
-    scene.classList.remove("static");
     steps.forEach((li) => li.classList.remove("on"));
     document.documentElement.classList.add("motion");
     requestAnimationFrame(() => { layout(); onScroll(); });
@@ -127,7 +143,8 @@ if (rows && board && wires && calc && letter) {
   reduce.addEventListener("change", start);
   wide.addEventListener("change", start);
   // Redraw the lines when the size changes. A finished (static) scene keeps its finished state.
-  const redraw = () => { layout(); if (scene.classList.contains("static")) paths.forEach((p) => (p.style.strokeDashoffset = "0")); else onScroll(); };
+  const redraw = () => { layout(); if (!document.documentElement.classList.contains("motion")) paths.forEach((p) => (p.style.strokeDashoffset = "0")); else onScroll(); };
   addEventListener("resize", redraw);
   document.fonts?.ready.then(redraw);
+}
 }

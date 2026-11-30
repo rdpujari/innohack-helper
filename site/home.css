@@ -26,6 +26,7 @@ a { color: inherit; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 99; }
 .skip:focus { left: 12px; }
 :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 4px; }
+.close :focus-visible, .dark :focus-visible, .band :focus-visible { outline-color: #fff; }
 
 h1, h2, h3 { margin: 0; }
 h1, h2 { font-family: Unb, Inter, sans-serif; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
@@ -73,7 +74,8 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 .sign { display: block; margin-top: 14px; font: italic 30px News, Georgia, serif; color: var(--pen); transform: rotate(-6deg); }
 .bill { right: 0; top: 64px; width: 300px; padding: 22px 24px; background: var(--sheet); transform: rotate(-1.5deg); }
 .bill li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
-.bill li.sum { border-bottom: 0; font-weight: 700; padding-top: 12px; }
+.bill li.sub { padding: 4px 0; border-bottom: 0; font-size: 13px; color: var(--muted); }
+.bill li.sum { border-bottom: 0; border-top: 1px solid var(--line); font-weight: 700; padding-top: 10px; }
 .ring { font-style: normal; color: var(--red); position: relative; }
 .ring::after { content: ""; position: absolute; inset: -4px -7px; border: 2px solid var(--red); border-radius: 50%; transform: rotate(-4deg); }
 .verdict { position: absolute; right: 20px; bottom: 26px; margin: 0; padding: 16px 22px; background: var(--ink); color: #fff; border-radius: 14px;
@@ -82,18 +84,21 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 
 /* the scene: scroll joins the three papers line by line */
 .scene { background: var(--sheet); border-block: 1px solid var(--line); }
-.scene-track { height: 340vh; }
-.scene-stage { position: sticky; top: 66px; height: calc(100vh - 66px); display: flex; align-items: center; }
+/* Without the motion class (no JS, reduced motion, small or short screens) the scene is a plain section. */
+.scene-stage { padding: 96px 0; }
+html.motion .scene-track { height: 340vh; }
+html.motion .scene-stage { position: sticky; top: 66px; height: calc(100vh - 66px); display: flex; align-items: center; padding: 0; }
 .scene-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; width: 100%; }
 .steps { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: s; }
 .steps li { counter-increment: s; position: relative; padding: 14px 0 14px 46px; color: var(--muted); border-top: 1px solid var(--line); transition: color .3s; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 14px; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line);
   display: grid; place-items: center; font-size: 13px; font-weight: 700; transition: background .3s, border-color .3s, color .3s; }
 .steps li b { display: block; color: var(--muted); font-weight: 650; transition: color .3s; }
-.steps li.on { color: #2c3454; }
-.steps li.on b { color: var(--ink); }
-.steps li.on::before { background: var(--pen); border-color: var(--pen); color: #fff; }
+html:not(.motion) .steps li, .steps li.on { color: #2c3454; }
+html:not(.motion) .steps li b, .steps li.on b { color: var(--ink); }
+html:not(.motion) .steps li::before, .steps li.on::before { background: var(--pen); border-color: var(--pen); color: #fff; }
 
+.board:not(.ready) { display: none; }
 .board { position: relative; padding: 24px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); }
 .cols, .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
 .col-head { font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 4px 10px; }
@@ -109,7 +114,7 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 
 /* step 1: the rules compare. Wrong cells go red, right rows get a tick. */
 .board[data-step="1"] .row.off .cell:last-child, .board[data-step="2"] .row.off .cell:last-child, .board[data-step="3"] .row.off .cell:last-child { border-color: var(--red); background: #fff1f0; }
-.board[data-step="1"] .bad, .board[data-step="2"] .bad, .board[data-step="3"] .bad { color: var(--red); font-weight: 750; }
+.board[data-step="1"] .bad, .board[data-step="2"] .bad, .board[data-step="3"] .bad { color: #b8241d; font-weight: 750; }
 .board[data-step="1"] .wires path.bad, .board[data-step="2"] .wires path.bad, .board[data-step="3"] .wires path.bad { stroke: var(--red); }
 .row:not(.off) .cell:last-child::after { content: ""; position: absolute; right: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; opacity: 0; transition: opacity .35s;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%231d8a55' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
@@ -117,8 +122,8 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 
 /* steps 2 and 3: the sum, then the letter */
 .result { display: grid; grid-template-columns: .85fr 1.4fr; gap: 16px; margin-top: 18px; align-items: start; }
-.calc, .letter { opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s; }
-.board[data-step="2"] .calc, .board[data-step="3"] .calc, .board[data-step="3"] .letter { opacity: 1; transform: none; }
+html.motion .calc, html.motion .letter { opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s; }
+html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc, html.motion .board[data-step="3"] .letter { opacity: 1; transform: none; }
 .calc { background: var(--ink); color: #dfe4f5; border-radius: 14px; padding: 16px 18px; font-size: 14px; }
 .calc div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; }
 .calc b { white-space: nowrap; }
@@ -181,12 +186,6 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 .foot .wrap { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .foot a { margin-right: 14px; }
 
-/* no motion: the scene is a plain section showing its finished state */
-.scene.static .scene-track { height: auto; }
-.scene.static .scene-stage { position: static; height: auto; padding: 96px 0; }
-.scene.static .steps li { color: #2c3454; }
-.scene.static .steps li b { color: var(--ink); }
-.scene.static .steps li::before { background: var(--pen); border-color: var(--pen); color: #fff; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
 @media (max-width: 1080px) {

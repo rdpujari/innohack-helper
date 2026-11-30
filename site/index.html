@@ -39,25 +39,27 @@
               <a class="btn solid" href="app.html">Check an invoice</a>
               <a class="btn line" href="app.html#sample">Try a sample check</a>
             </div>
-            <p class="fine">For cafés, restaurants and bakeries. No supplier has to sign up. Reading with Claude runs on your laptop.</p>
+            <p class="fine">For cafés, restaurants and bakeries. No supplier has to sign up. In this public demo, try a sample or type the lines; reading with Claude runs on your laptop.</p>
           </div>
 
-          <div class="pile" aria-label="An order, a delivery note and an invoice for the same butter delivery">
-            <figure class="doc chat">
-              <figcaption>Order · WhatsApp, Monday 18:42</figcaption>
-              <p>Hallo, bitte für Donnerstag: <b>20 kg Butter zu 6,10 €/kg</b> wie besprochen, 30 l Vollmilch und 10 kg Quark. Danke, Anna</p>
+          <div class="pile" role="group" aria-label="An order, a delivery note and an invoice for the same dairy delivery">
+            <figure class="doc chat" lang="de">
+              <figcaption>WhatsApp, Mo 23.11., 18:42</figcaption>
+              <p>Hallo, bitte für Donnerstag: <b>20 kg Butter zu 6,10 €/kg</b> wie besprochen, 30 l Vollmilch zu 1,15 €/l und 10 kg Quark zu 2,40 €/kg. Danke, Anna</p>
             </figure>
-            <figure class="doc slip">
+            <figure class="doc slip" lang="de">
               <figcaption>Lieferschein LS-5521</figcaption>
               <ul><li><b>Butter 20 kg</b></li><li>Vollmilch 30 l</li><li>Speisequark 10 kg</li></ul>
               <span class="sign">Anna</span>
             </figure>
-            <figure class="doc bill">
+            <figure class="doc bill" lang="de">
               <figcaption>Rechnung RE-2026-1187</figcaption>
               <ul>
                 <li><span>Butter <i class="ring">25 kg</i> × <i class="ring">6,40</i></span><span>160,00</span></li>
                 <li><span>Vollmilch 30 l × 1,15</span><span>34,50</span></li>
-                <li><span>Quark 10 kg × 2,40</span><span>24,00</span></li>
+                <li><span>Speisequark 10 kg × 2,40</span><span>24,00</span></li>
+                <li class="sub"><span>Netto</span><span>218,50</span></li>
+                <li class="sub"><span>USt 7 %</span><span>15,30</span></li>
                 <li class="sum"><span>Brutto</span><span>233,80 €</span></li>
               </ul>
             </figure>
@@ -104,7 +106,7 @@
           <ul>
             <li>WhatsApp and email text</li>
             <li>A photo of the delivery note</li>
-            <li>Invoice text from a PDF</li>
+            <li>Invoice text copied from a PDF</li>
             <li>XRechnung, UBL and ZUGFeRD XML</li>
           </ul>
         </div>
@@ -114,7 +116,7 @@
         <div class="wrap">
           <div class="head">
             <h2>The mistakes that cost a kitchen money.</h2>
-            <p>Six kinds of line it knows how to judge. When it cannot judge a line, it says so.</p>
+            <p>Six things it checks. When it cannot judge a line, it says so.</p>
           </div>
           <ul class="catches">
             <li class="bad"><h3>Billed more than delivered</h3><p>25 kg on the invoice, 20 kg on the delivery note. The extra 5 kg at the billed price.</p></li>
@@ -149,7 +151,7 @@
             <p>Claude never sets an amount. Every euro on the screen comes from a small set of fixed rules, and every rule has a test case.</p>
           </div>
           <dl class="proof">
-            <div><dt>26 of 26</dt><dd>test cases pass, each answer worked out by hand. The site is only published when all of them pass.</dd></div>
+            <div><dt>26 of 26</dt><dd>test cases pass, each answer confirmed by the team. The site is only published when all of them pass.</dd></div>
             <div><dt>To the cent</dt><dd>Amounts are counted in whole cents, also for prices like 0,285 € a napkin.</dd></div>
             <div><dt>No guessing</dt><dd>If two papers cannot be compared, it tells you to check that line yourself.</dd></div>
             <div><dt>Your call</dt><dd>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
