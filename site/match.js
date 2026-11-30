@@ -120,17 +120,26 @@ const isCredit = (line) => line.billedQty < 0 || line.billedPrice < 0;
 
 // The lines with each empty agreed price filled from the memory. A filled line carries agreedFrom
 // (when and from which invoice), so the findings and the letter can say where the price came from.
+// The memory is only used where nothing else decides the price:
+//   - not for an item that was never ordered: a person checks it (case "an item that was never ordered")
+//   - not for an item that has an agreed price on another line of this invoice (case "agreed price on another line")
+//   - not where the units differ: the line goes to a person anyway, and a blue price there would only confuse.
+// A remembered price that is not a number above 0 is skipped: a bad entry must not stop the check.
 export function recallPrices({ supplier, lines, priceMemory }) {
   const memory = new Map();
   for (const entry of Array.isArray(priceMemory) ? priceMemory : []) {
-    if (!entry || typeof entry !== "object") continue;
-    needNumber(`price memory: ${entry.item}`, entry.price);
+    if (!entry || typeof entry !== "object" || typeof entry.price !== "number" || !Number.isFinite(entry.price) || entry.price <= 0) continue;
     const key = priceKey(entry.supplier, entry.item, entry.unit);
-    if (key && typeof entry.price === "number") memory.set(key, entry);
+    if (key) memory.set(key, entry);
   }
+  const agreedHere = new Set(lines.filter((l) => !isMissing(l.agreedPrice)).map((l) => priceKey(supplier, l.item, priceUnit(l))));
+  const sameUnits = (line) => new Set([line.orderUnit, line.deliveryUnit, line.invoiceUnit]
+    .filter((u) => typeof u === "string" && u.trim() !== "").map((u) => u.trim())).size <= 1;
   return lines.map((line) => {
-    if (!isMissing(line.agreedPrice) || isCredit(line)) return line;
-    const entry = memory.get(priceKey(supplier, line.item, priceUnit(line)));
+    if (!isMissing(line.agreedPrice) || isCredit(line) || isMissing(line.orderedQty) || line.orderedQty === 0 || !sameUnits(line)) return line;
+    const key = priceKey(supplier, line.item, priceUnit(line));
+    if (agreedHere.has(key)) return line;
+    const entry = memory.get(key);
     if (!entry) return line;
     const agreedFrom = { savedOn: entry.savedOn || null, invoiceNumber: entry.invoiceNumber || null, source: entry.source === "accepted" ? "accepted" : "agreed" };
     return { ...line, agreedPrice: entry.price, agreedFrom };
@@ -140,7 +149,8 @@ export function recallPrices({ supplier, lines, priceMemory }) {
 // What this invoice adds to the memory when the owner clicks to remember it:
 //   - every agreed price from the order (not one that came from the memory: it keeps its first date)
 //   - a billed price without an agreed one only on the lines the owner ticked (acceptedLines, counted from 0)
-//   - never a credit line, and never an item that has two different prices on the same invoice.
+//   - never a credit line, never a price of 0, and never an item that has two different prices on the same invoice.
+// Each entry also says which line it came from (index, not stored), so the screen can tick the right line.
 export function pricesToRemember(input) {
   const lines = recallPrices(input);
   const accepted = new Set(Array.isArray(input.acceptedLines) ? input.acceptedLines : []);
@@ -156,7 +166,7 @@ export function pricesToRemember(input) {
       price = line.billedPrice;
       source = "accepted";
     }
-    if (price === null) return;
+    if (price === null || !(price > 0)) return;
     const key = priceKey(input.supplier, line.item, priceUnit(line));
     if (!key) return;
     const before = found.get(key);
@@ -164,10 +174,12 @@ export function pricesToRemember(input) {
       if (before.price !== price) clash.add(key);
       return;
     }
-    found.set(key, {
+    const entry = {
       supplier: input.supplier.trim(), item: line.item.trim(), unit: priceUnit(line).trim(), price,
       savedOn: input.savedOn || null, invoiceNumber: input.invoiceNumber || null, source,
-    });
+    };
+    Object.defineProperty(entry, "index", { value: i, enumerable: false });
+    found.set(key, entry);
   });
   return [...found].filter(([key]) => !clash.has(key)).map(([, entry]) => entry);
 }

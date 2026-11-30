@@ -188,17 +188,17 @@
       <details class="card rules" id="rules">
         <summary>How the check decides <span class="muted small">Each rule has a tested case.</span></summary>
         <table>
-          <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
+          <thead><tr><th>On the invoice</th><th>What Nachgezählt does</th><th>Result</th></tr></thead>
           <tbody>
-            <tr><td>More billed than delivered</td><td>Extra quantity × billed price</td><td><span class="pill bad">Billed too much</span></td></tr>
-            <tr><td>Price above the agreed one</td><td>Difference × quantity billed, up to what was delivered</td><td><span class="pill bad">Billed too much</span></td></tr>
-            <tr><td>Totals do not add up</td><td>Lines, VAT per rate, net + VAT; 1 cent per line allowed</td><td><span class="pill bad">Totals do not add up</span></td></tr>
-            <tr><td>Units differ, or a unit is missing</td><td>Never converted, never guessed</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>No delivery note, or a number on the invoice missing</td><td>Never guessed</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>More delivered than ordered</td><td>You may have accepted it</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>No agreed price in the order</td><td>Price checked by you; extra quantity still counted</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>No agreed price, but you remembered one</td><td>Used only for the same supplier, item and unit, shown in blue; you can change it</td><td>Compared like an agreed price</td></tr>
-            <tr><td>Credit or deposit line (below 0)</td><td>Taken as billed</td><td><span class="pill ok">OK</span></td></tr>
+            <tr><td>More billed than delivered</td><td>Counts the extra quantity at the billed price</td><td><span class="pill bad">Billed too much</span></td></tr>
+            <tr><td>A higher price than agreed</td><td>Counts the difference on what was delivered</td><td><span class="pill bad">Billed too much</span></td></tr>
+            <tr><td>Totals that do not add up</td><td>Adds up the lines and the VAT for each rate. Allows 1 cent per line for rounding</td><td><span class="pill bad">Totals do not add up</span></td></tr>
+            <tr><td>Different units, or no unit</td><td>Never converts kilos to crates, never guesses</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>No delivery note, or a number it cannot read</td><td>Never guesses</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>More delivered than ordered</td><td>You may have accepted the extra at the door</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>No agreed price</td><td>You check the price. Extra quantity still counts</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>No agreed price, but you remembered one</td><td>Uses it for the same supplier, item and unit only. It shows in blue and you can change it</td><td><span class="pill you">Checked like an agreed price</span></td></tr>
+            <tr><td>A credit or deposit return (minus amount)</td><td>Takes it as billed</td><td><span class="pill ok">OK</span></td></tr>
             <tr><td>Billed less than owed</td><td>No complaint</td><td><span class="pill ok">OK</span></td></tr>
           </tbody>
         </table>

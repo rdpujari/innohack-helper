@@ -55,7 +55,8 @@ function addRow(line = {}) {
     input.addEventListener("input", () => input.classList.remove("off", "hand"));
     if (key === "agreedPrice") {
       if (line.agreedFrom) markRemembered(input, line.agreedFrom);
-      input.addEventListener("input", () => { forget(input); updateMemoNote(); });
+      // Changing or clearing a remembered price is the owner's choice: it is not filled again for this line.
+      input.addEventListener("input", () => { if (input.dataset.from) input.dataset.noMemory = "1"; forget(input); updateMemoNote(); });
     }
     input.setAttribute("aria-label", LABELS[key]);
     td.append(input);
@@ -432,7 +433,8 @@ const entryKey = (e) => priceKey(e.supplier, e.item, e.unit);
 // New entries replace older ones for the same supplier, item and unit.
 function addToMemory(entries) {
   const byKey = new Map(memory.map((e) => [entryKey(e), e]));
-  for (const e of entries) byKey.set(entryKey(e), e);
+  // Delete first, so an updated price counts as the newest when the memory is full.
+  for (const e of entries) { byKey.delete(entryKey(e)); byKey.set(entryKey(e), e); }
   const next = [...byKey.values()].slice(-MEMORY_MAX);
   if (!storeMemory(next)) return false;
   memory = next;
@@ -444,22 +446,30 @@ const priceText = (p) => `${money(p).replace(".", ",")} €`;
 const dateText = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
 const today = () => new Date().toLocaleDateString("sv-SE");
 
+// Blue is not the only sign: the field also says where its price came from, for screen readers.
 function markRemembered(input, from) {
   input.dataset.from = JSON.stringify(from);
   input.classList.add("memo");
+  input.setAttribute("title", "From your price memory");
+  input.setAttribute("aria-describedby", "memoNote");
 }
 function forget(input) {
   delete input.dataset.from;
   input.classList.remove("memo");
+  input.removeAttribute("title");
+  input.removeAttribute("aria-describedby");
 }
 
 // Fills the empty agreed prices the memory has for this supplier. resetRows: rows whose remembered price may
-// no longer fit (the supplier, item or unit changed); their remembered price is taken out first.
-function applyMemory(resetRows = []) {
+// no longer fit; their remembered price is taken out first. newLine: the supplier, item or unit changed, so the
+// owner's earlier choice to clear a remembered price no longer applies either.
+function applyMemory(resetRows = [], { newLine = true } = {}) {
   const rows = [...byId("lines").tBodies[0].rows];
   for (const tr of resetRows) {
     const cell = tr.querySelector('input[data-key="agreedPrice"]');
-    if (cell && cell.dataset.from) { cell.value = ""; forget(cell); }
+    if (!cell) continue;
+    if (newLine) delete cell.dataset.noMemory;
+    if (cell.dataset.from) { cell.value = ""; forget(cell); byId("resultStep").hidden = true; }
   }
   let filled;
   try {
@@ -469,7 +479,7 @@ function applyMemory(resetRows = []) {
   }
   filled.forEach((line, i) => {
     const cell = rows[i].querySelector('input[data-key="agreedPrice"]');
-    if (!line.agreedFrom || cell.dataset.from) return;
+    if (!line.agreedFrom || cell.dataset.from || cell.dataset.noMemory) return;
     cell.value = money(line.agreedPrice);
     markRemembered(cell, line.agreedFrom);
     cell.classList.remove("off", "hand");
@@ -500,12 +510,11 @@ function showMemoryChoices(input) {
   byId("memoryCard").hidden = all.length === 0 && !(hasPrices && !input.supplier);
   byId("remember").hidden = all.length === 0;
   list.replaceChildren(...all.map((e) => {
-    const index = input.lines.findIndex((l) => priceKey(input.supplier, l.item, l.orderUnit && l.orderUnit.trim() ? l.orderUnit : l.invoiceUnit) === entryKey(e));
     const li = document.createElement("li");
     const label = document.createElement("label");
     const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: e.source === "agreed" });
     box.dataset.source = e.source;
-    box.dataset.index = String(index);
+    box.dataset.index = String(e.index);
     box.dataset.key = entryKey(e);
     const what = Object.assign(document.createElement("span"), { textContent: `${e.item}: ${priceText(e.price)} per ${e.unit}` });
     what.dataset.de = `${e.item}: ${priceText(e.price)} pro ${e.unit}`;
@@ -545,17 +554,18 @@ function showMemory() {
     const tr = document.createElement("tr");
     const from = e.invoiceNumber ? `${e.invoiceNumber}, ${dateText(e.savedOn)}` : dateText(e.savedOn);
     const unitText = `${priceText(e.price)} per ${e.unit}`;
+    // Names and numbers keep their own text in German too (data-de), so an item called "Price" stays "Price".
     for (const [value, de] of [[e.supplier], [e.item], [unitText, `${priceText(e.price)} pro ${e.unit}`], [from]]) {
       const td = Object.assign(document.createElement("td"), { textContent: value });
-      if (de) td.dataset.de = de;
+      td.dataset.de = de || value;
       tr.append(td);
     }
     const td = document.createElement("td");
     const remove = Object.assign(document.createElement("button"), { type: "button", className: "quiet small", textContent: "×" });
-    remove.setAttribute("aria-label", `Remove ${e.item}`);
+    remove.setAttribute("aria-label", `Remove ${e.item} (${e.supplier})`);
     remove.addEventListener("click", () => {
       const next = memory.filter((m) => entryKey(m) !== entryKey(e));
-      if (storeMemory(next)) { memory = next; showMemory(); }
+      if (storeMemory(next)) { memory = next; showMemory(); refreshLines(); }
     });
     td.append(remove);
     tr.append(td);
@@ -586,7 +596,7 @@ byId("memoryFile").addEventListener("change", async () => {
   if (entries.length === 0) { status.textContent = "This file has no prices Nachgezählt can read."; return; }
   if (!addToMemory(entries)) { status.textContent = "This browser does not allow saving. The check still works."; return; }
   status.textContent = entries.length === 1 ? "Loaded 1 price." : `Loaded ${entries.length} prices.`;
-  applyMemory();
+  refreshLines();
 });
 
 // Deleting everything takes two clicks, without a browser dialog.
@@ -601,8 +611,13 @@ byId("memoryClear").addEventListener("click", () => {
   clearTimeout(clearArmed);
   clearArmed = null;
   button.textContent = "Delete all";
-  if (storeMemory([])) { memory = []; showMemory(); byId("memoryFileStatus").textContent = "All remembered prices were deleted."; }
+  if (storeMemory([])) { memory = []; showMemory(); refreshLines(); byId("memoryFileStatus").textContent = "All remembered prices were deleted."; }
 });
+
+// After the memory changed (loaded, removed, deleted), every remembered price in the lines is looked up again.
+function refreshLines() {
+  applyMemory([...byId("lines").tBodies[0].rows], { newLine: false });
+}
 
 // A new supplier, item or unit can make a remembered price wrong: take it out, then look again.
 byId("supplierName").addEventListener("change", () => applyMemory([...byId("lines").tBodies[0].rows]));
