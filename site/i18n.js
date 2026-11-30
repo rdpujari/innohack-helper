@@ -18,8 +18,8 @@ const DE = {
   "FAQ": "FAQ",
   "Check an invoice": "Rechnung prüfen",
   "Pay suppliers only for what arrived.": "Zahlen Sie Lieferanten nur, was angekommen ist.",
-  "Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows you in euros what you were billed too much.":
-    "Nachgezählt vergleicht Ihre Bestellung, den Lieferschein und die Rechnung des Lieferanten. Es zeigt Ihnen in Euro, was Ihnen zu viel berechnet wurde.",
+  "Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows, to the cent, what you were billed too much.":
+    "Nachgezählt vergleicht Ihre Bestellung, den Lieferschein und die Rechnung des Lieferanten. Es zeigt auf den Cent genau, was Ihnen zu viel berechnet wurde.",
   "Try a sample check": "Beispielprüfung ansehen",
   "Made for cafés, restaurants and bakeries. Your suppliers do not have to sign up or change anything.":
     "Gemacht für Cafés, Restaurants und Bäckereien. Ihre Lieferanten müssen sich nicht anmelden und nichts ändern.",
