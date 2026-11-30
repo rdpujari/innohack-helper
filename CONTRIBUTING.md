@@ -41,8 +41,8 @@ npm start          # http://localhost:8787/app.html
    gh pr create
    ```
 
-6. Wait for every check on the pull request to go green, then merge. Every merge to `main` that passes the checks goes live
-   on GitHub Pages: the product page, the tool and the pitch deck.
+6. Wait for every check on the pull request to go green, then merge. With GitHub Pages switched on, every merge to `main` that
+   passes the checks goes live: the product page, the tool and the pitch deck.
 
 ## Change a business rule
 
@@ -57,7 +57,8 @@ A rule decides money, so it starts with a case, not with code:
 
 - Change an `expected` value or delete a case to make a check pass. If a case looks wrong, ask the person
   who confirmed it.
-- Edit `cases/retired.json` or a `confirmedBy` entry for someone else.
+- Edit `cases/retired.json` or a `confirmedBy` entry yourself. Those record what a person in the business agreed
+  to. Ask that person to make the change.
 - Invent prices, rates, rules or `confirmedBy` entries.
 - Weaken or remove a check, the hook or the pipeline to get to green.
 - Leave filler in `site/` or `pitch/`: unfinished markers, sample text, or promises of features that are not there.

@@ -7,7 +7,6 @@ A café's order, delivery note and invoice side by side, and the euros billed to
 
 [![Pipeline](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml)
 [![Live site](https://img.shields.io/badge/live-rdpujari.github.io-c8321f)](https://rdpujari.github.io/innohack-helper/)
-[![Test cases](https://img.shields.io/badge/test%20cases-26%20of%2026-2f8a4c)](cases/cases.json)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-3c873a)](https://nodejs.org)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-16140f)](LICENSE)
 
@@ -47,7 +46,8 @@ and every one of them pays supplier invoices.
 
 Claude only reads. It never sets an amount: every euro on the screen comes from `site/match.js`.
 
-The rules are checked by 26 test cases in `cases/cases.json`, each with an answer the team worked out by hand.
+The rules are checked by 26 test cases in `cases/cases.json`. Each answer was worked out by hand by the team, or
+records a team decision (such as allowing 1 cent of VAT rounding per line).
 `node checks/all.mjs` runs them. A Claude Code hook runs the same checks after every edit, and the pipeline
 publishes the site only when all of them pass. When the rules cannot compare a line (kilograms against
 crates, a missing unit, no delivery note), the line says "check by hand" and gets no amount.
@@ -111,7 +111,8 @@ node checks/all.mjs
 
 This runs the 26 cases, a check that no confirmed answer changed silently, a scan of the site and the pitch deck
 for leftover filler, and a self-test of the checks themselves. `node tools/basic-ci.mjs` adds the repository
-checks the pull requests run: valid JSON, no secrets, no large files and a passing pre-PR review.
+checks the pull requests run: valid JSON, no secrets, no `.env` file and no large files. With `BASE_REF` set,
+as in `CONTRIBUTING.md`, it also checks for a passing pre-PR review.
 
 The `samples/` folder tests the whole path, Claude included. `samples/README.md` lists the expected result
 of each set. All six give that result from the text files, from the delivery-note photo and from the XML invoice.
@@ -128,7 +129,9 @@ Press F for full screen, N for the speaker notes and T for the timer. The spoken
 |---|---|---|
 | ![Slide 1](docs/pitch/slide-1.jpg) | ![Slide 2](docs/pitch/slide-2.jpg) | ![Slide 3](docs/pitch/slide-3.jpg) |
 | ![Slide 4](docs/pitch/slide-4.jpg) | ![Slide 5](docs/pitch/slide-5.jpg) | ![Slide 6](docs/pitch/slide-6.jpg) |
-| ![Slide 7](docs/pitch/slide-7.jpg) | ![Slide 8](docs/pitch/slide-8.jpg) | ![Slide 9](docs/pitch/slide-9.jpg) |
+| ![Slide 7](docs/pitch/slide-7.jpg) | ![Slide 8](docs/pitch/slide-8.jpg) | ![Slide 8 after the click](docs/pitch/slide-9.jpg) |
+
+The deck has 8 slides; the last image is slide 8 after its click.
 
 The business case, the sources and what we have not measured yet are in [`PITCH.md`](PITCH.md).
 
