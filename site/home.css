@@ -83,6 +83,15 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
   font-size: 15px; box-shadow: 0 20px 40px -16px rgba(18,26,58,.5); transform: rotate(2deg); }
 .verdict b { display: block; font: 800 34px/1.1 Unb, Inter; letter-spacing: -.02em; color: var(--carbon); }
 
+/* two sourced numbers: who has the problem */
+.facts { padding: 0 0 96px; }
+.facts .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; border-top: 1px solid var(--line); padding-top: 56px; }
+.facts h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); max-width: 16em; }
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.figures b { display: block; font: 800 clamp(2.2rem, 3.6vw, 3rem)/1 Unb, Inter; letter-spacing: -.03em; color: var(--pen); }
+.figures span { display: block; margin-top: 10px; color: #3b4466; }
+.figures small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+
 /* the scene: scroll joins the three papers line by line */
 .scene { background: var(--sheet); border-block: 1px solid var(--line); }
 /* Without the motion class (no JS, reduced motion, small or short screens) the scene is a plain section. */
@@ -191,7 +200,7 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
 
 @media (max-width: 1080px) {
   .nav a:not(.btn) { display: none; }
-  .hero .wrap, .scene-grid, .sec .head, .faq-wrap { grid-template-columns: 1fr; }
+  .hero .wrap, .scene-grid, .sec .head, .faq-wrap, .facts .wrap { grid-template-columns: 1fr; }
   .scene-grid { gap: 36px; }
   .catches, .proof { grid-template-columns: 1fr 1fr; }
 }
