@@ -29,7 +29,7 @@ side by side: was this the agreed price, and did all of it arrive? Bigger compan
 In a small café it is evening work, so the bill usually gets paid as it is.
 
 The example in this repo: 20 kg ordered at 6,10 €, 20 kg delivered, 25 kg billed at 6,40 €.
-That is 38,00 € too much on one invoice. Germany has 239 221 hospitality businesses (Destatis, 2024),
+That is 38,00 € too much on one invoice. Germany has 239.221 hospitality businesses (Destatis, 2024),
 and every one of them pays supplier invoices.
 
 ## What it does
