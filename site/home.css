@@ -85,7 +85,8 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 
 /* two sourced numbers: who has the problem */
 .facts { padding: 0 0 96px; }
-.facts .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; border-top: 1px solid var(--line); padding-top: 56px; }
+.facts .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; padding-top: 56px;
+  background: linear-gradient(var(--line), var(--line)) 32px 0 / calc(100% - 64px) 1px no-repeat; }
 .facts h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); max-width: 16em; }
 .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .figures b { display: block; font: 800 clamp(2.2rem, 3.6vw, 3rem)/1 Unb, Inter; letter-spacing: -.03em; color: var(--pen); }
@@ -210,6 +211,7 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
+  .facts .wrap { background-position: 18px 0; background-size: calc(100% - 36px) 1px; }
   .hero { padding: 40px 0 64px; }
   .pile { height: 600px; }
   .chat { width: 260px; }
