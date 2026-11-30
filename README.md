@@ -59,7 +59,7 @@ Claude only reads. Every euro on the screen comes from `site/match.js`, never fr
 a team decision (such as allowing 1 cent of VAT rounding per line). `node checks/all.mjs` runs them. A Claude
 Code hook runs the same checks after every edit, and the pipeline publishes the site only when all of them pass.
 When the rules cannot compare a line (kilograms against crates, a missing unit, no delivery note), the line says
-"check by hand" and gets no amount.
+"check by hand" and gets no amount. A line with no agreed price is marked too, but extra quantity still counts.
 
 ## Quick start
 
@@ -108,10 +108,11 @@ A few rules decide what happens at the edges:
 - Amounts are exact. Quantities are counted in thousandths and prices in ten-thousandths of a euro, and each
   amount is rounded once, to the cent.
 - When a line cannot be compared (kilograms against crates, a missing unit, no delivery note), it is marked
-  "check by hand" and gets no overcharge amount.
+  "check by hand" and gets no overcharge amount. With no agreed price, you check the price yourself, and
+  extra quantity still counts.
 - Invoice totals are checked too: lines against net, VAT per rate, and net + VAT against gross. VAT may differ
   by 1 cent per line, because suppliers round VAT on each line.
-- Deposit returns and credits are counted as billed.
+- Deposit returns and credits are taken as billed.
 
 ## Tests
 
@@ -141,7 +142,7 @@ Press F for full screen, N for the speaker notes and T for the timer. The spoken
 | ![Slide 4](docs/pitch/slide-4.jpg) | ![Slide 5](docs/pitch/slide-5.jpg) | ![Slide 6](docs/pitch/slide-6.jpg) |
 | ![Slide 7](docs/pitch/slide-7.jpg) | ![Slide 8](docs/pitch/slide-8.jpg) | ![Slide 8 after the click](docs/pitch/slide-9.jpg) |
 
-The deck has 8 slides; the last image is slide 8 after its click.
+The deck has 8 slides. The last image is slide 8 after its click.
 
 The business case, the sources and what we have not measured yet are in [`PITCH.md`](PITCH.md).
 
@@ -153,7 +154,7 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 - It does not convert units. Kilograms against crates go to "check by hand".
 - Claude reads on your own computer. A hosted version would need a data processing agreement, because
   invoices hold business data.
-- No restaurant has confirmed a case yet. The team worked out every answer by hand.
+- No restaurant has confirmed a case yet. The team worked out or decided every answer.
 
 ## Project layout
 
