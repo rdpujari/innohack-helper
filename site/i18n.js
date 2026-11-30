@@ -29,7 +29,7 @@ const DE = {
   "hospitality businesses in Germany": "Unternehmen im Gastgewerbe in Deutschland",
   "Source": "Quelle",
   "Destatis, 2024": "Destatis, 2024",
-  "of small and mid-sized firms count accounting rules among their most time-consuming red tape": "der kleinen und mittleren Unternehmen zählen Vorgaben im Rechnungswesen zu ihrer aufwendigsten Bürokratie",
+  "of small and medium firms say accounting rules are among the red tape that takes them the most time": "der kleinen und mittleren Unternehmen zählen Vorgaben im Rechnungswesen zu ihrer aufwendigsten Bürokratie",
   "KfW Research, 2025": "KfW Research, 2025",
   "How a check works": "So läuft eine Prüfung",
   "Add your papers.": "Belege hinzufügen.",
