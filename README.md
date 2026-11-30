@@ -31,7 +31,7 @@ side by side and ask two questions: was this the agreed price, and did all of it
 staff to do that. In a small café it is evening work, so the bill usually gets paid as it is.
 
 The example in this repo: 20 kg ordered at 6,10 €, 20 kg delivered, 25 kg billed at 6,40 €.
-That is 38,00 € too much on one invoice. Germany has 239.221 hospitality businesses (Destatis, 2024),
+That is 38,00 € too much on one invoice. Germany has 239.221 hospitality businesses ([Destatis, 2024](https://www.destatis.de/DE/Themen/Branchen-Unternehmen/Unternehmen/Unternehmensdemografie/Tabellen/unternehmen-wirtschaftsabschnitte.html)),
 and every one of them pays supplier invoices.
 
 ## What it does
@@ -42,8 +42,8 @@ and every one of them pays supplier invoices.
 3. Fixed rules in `site/match.js` compare every line and say how much was billed too much, and why.
 4. It drafts the German letter to the supplier. You read it and send it yourself.
 
-On the product page, the section "Try it on this invoice" runs the same rules live: change what the dairy
-billed for butter and the amount updates.
+The product page has a live check, "Try it on this invoice". Pick an example or change what the dairy billed
+for butter. The same rules split the overcharge into kilos that never arrived and a price above the agreed one.
 
 ![The check: lines from the order, the delivery note and the invoice, and the result](site/img/check.jpg)
 
@@ -147,7 +147,7 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 - It does not read a ZUGFeRD PDF. Upload its XML, or paste the invoice text.
 - It checks that the VAT adds up. It does not check which VAT rate applies to an item.
 - It does not convert units. Kilograms against crates go to "check by hand".
-- Claude reads on your laptop. A hosted version would need a data processing agreement, because
+- Claude reads on your own computer. A hosted version would need a data processing agreement, because
   invoices hold business data.
 - No restaurant has confirmed a case yet. The team worked out every answer by hand.
 
@@ -157,6 +157,7 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
 site/app.html|js     the tool: documents, the line table, the result and the letter
 site/index.html      the product page; landing.js draws the scroll scene, try.js runs the live check
+site/impressum.html  the Impressum and privacy notes
 site/i18n.js         the EN | DE switch in the header: the German text for every page (?lang=de)
 server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
 cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
@@ -166,6 +167,12 @@ pitch/               the pitch deck, its spoken script and a PDF of the slides
 docs/                screenshots, slide images, the logo and the starter kit guide
 PITCH.md             the business case, how we know it works, and what it does not do yet
 ```
+
+## Pilot
+
+We are looking for five cafés, restaurants or bakeries in Nuremberg to use Nachgezählt for three months, free.
+We set it up with you and check your real invoices together. Write to
+[rohit.pujari@fau.de](mailto:rohit.pujari@fau.de?subject=Nachgez%C3%A4hlt%20pilot).
 
 ## Contributing
 
@@ -177,21 +184,12 @@ or a business rule are in [`CLAUDE.md`](CLAUDE.md).
 
 <div align="center">
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/rdpujari"><img src="https://github.com/rdpujari.png?size=460" width="220" height="220" alt="Rohit Pujari"></a>
-      <h2><a href="https://github.com/rdpujari">Rohit Pujari</a></h2>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Prem-11"><img src="https://github.com/Prem-11.png?size=460" width="220" height="220" alt="Prem Sangle"></a>
-      <h2><a href="https://github.com/Prem-11">Prem Sangle</a></h2>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/rdpujari"><img src="https://github.com/rdpujari.png?size=460" width="220" height="220" alt="Rohit Pujari"></a>
 
-| [<img src="https://github.com/Kushal-Chandani.png?size=160" width="80" alt="Kushal Chandani"><br>Kushal Chandani](https://github.com/Kushal-Chandani) | Jibin |
-|:---:|:---:|
+<h2><a href="https://github.com/rdpujari">Rohit Pujari</a></h2>
+
+| [<img src="https://github.com/Kushal-Chandani.png?size=160" width="80" alt="Kushal Chandani"><br>Kushal Chandani](https://github.com/Kushal-Chandani) | [<img src="https://github.com/Prem-11.png?size=160" width="80" alt="Prem Sangle"><br>Prem Sangle](https://github.com/Prem-11) | Jibin |
+|:---:|:---:|:---:|
 
 </div>
 
