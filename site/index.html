@@ -134,28 +134,34 @@
           <div class="try-copy">
             <h2 id="try-title">Try it on this invoice.</h2>
             <p>Change what the dairy billed for butter. The check runs again with the same rules as the app.</p>
-            <dl class="try-facts">
-              <div><dt>Ordered</dt><dd>20 kg at 6,10 €</dd></div>
-              <div><dt>Delivered</dt><dd>20 kg</dd></div>
-            </dl>
-            <div class="try-inputs">
-              <div class="stepper">
-                <label for="tryQty">Billed kg</label>
-                <div><button type="button" data-for="tryQty" data-step="-1" aria-label="1 kg less" disabled>−</button><input id="tryQty" inputmode="decimal" value="25" autocomplete="off" disabled /><button type="button" data-for="tryQty" data-step="1" aria-label="1 kg more" disabled>+</button></div>
-              </div>
-              <div class="stepper">
-                <label for="tryPrice">Billed price per kg (€)</label>
-                <div><button type="button" data-for="tryPrice" data-step="-0.1" aria-label="10 cents less" disabled>−</button><input id="tryPrice" inputmode="decimal" value="6,40" autocomplete="off" disabled /><button type="button" data-for="tryPrice" data-step="0.1" aria-label="10 cents more" disabled>+</button></div>
-              </div>
+            <div class="try-presets" role="group" aria-label="Examples">
+              <button type="button" data-qty="25" data-price="6,40" aria-pressed="true" disabled>This invoice</button>
+              <button type="button" data-qty="20" data-price="6,10" aria-pressed="false" disabled>Correct bill</button>
+              <button type="button" data-qty="25" data-price="6,10" aria-pressed="false" disabled>Too many kilos</button>
+              <button type="button" data-qty="20" data-price="6,40" aria-pressed="false" disabled>Higher price</button>
             </div>
+            <table class="try-table">
+              <thead><tr><td></td><th scope="col">Ordered</th><th scope="col">Delivered</th><th scope="col">Billed</th></tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Kilos</th><td>20</td><td>20</td>
+                  <td><div class="stepper"><button type="button" data-for="tryQty" data-step="-1" aria-label="1 kg less" disabled>−</button><input id="tryQty" inputmode="numeric" value="25" autocomplete="off" aria-label="Billed kg" disabled /><button type="button" data-for="tryQty" data-step="1" aria-label="1 kg more" disabled>+</button></div></td>
+                </tr>
+                <tr>
+                  <th scope="row">Price per kg</th><td>6,10 €</td><td class="none">–</td>
+                  <td><div class="stepper"><button type="button" data-for="tryPrice" data-step="-0.1" aria-label="10 cents less" disabled>−</button><input id="tryPrice" inputmode="decimal" value="6,40" autocomplete="off" aria-label="Billed price per kg (€)" disabled /><button type="button" data-for="tryPrice" data-step="0.1" aria-label="10 cents more" disabled>+</button></div></td>
+                </tr>
+              </tbody>
+            </table>
             <a class="more" href="app.html#sample">Open the full check</a>
           </div>
           <div class="try-result" id="tryResult">
             <p class="try-kicker" id="tryKicker">Billed too much</p>
             <p class="try-amount" id="tryAmount" aria-live="polite" aria-atomic="true">38,00 €</p>
-            <ul id="tryFindings">
-              <li>25 kg billed, 20 kg delivered. 32,00 € too much.</li>
-              <li>6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.</li>
+            <div class="try-bar" id="tryBar" aria-hidden="true"><span class="q" style="flex-grow: 3200"></span><span class="p" style="flex-grow: 600"></span></div>
+            <ul class="try-legend" id="tryFindings">
+              <li class="q"><b>32,00 €</b><span>5 kg billed but not delivered</span></li>
+              <li class="p"><b>6,00 €</b><span>0,30 € per kg above the agreed price</span></li>
             </ul>
           </div>
         </div>
@@ -207,12 +213,12 @@
         <div class="wrap">
           <div class="head">
             <h2>Every euro comes from a rule you can check.</h2>
-            <p>Nachgezählt never guesses an amount. Every rule it uses has a test case.</p>
+            <p>Nachgezählt never guesses an amount. The same papers always give the same result.</p>
           </div>
           <dl class="proof">
-            <div><dt>Tested</dt><dd>Every case has an answer the team confirmed. The site goes live only when all of them pass.</dd></div>
-            <div><dt>To the cent</dt><dd>Amounts are counted in whole cents, also for prices like 0,285 € a napkin.</dd></div>
-            <div><dt>Unclear lines</dt><dd>If two papers cannot be compared, it tells you to check that line yourself.</dd></div>
+            <div><dt>Tested</dt><dd>Every rule has test cases with answers the team worked out by hand. The site goes live only when all of them pass.</dd></div>
+            <div><dt>To the cent</dt><dd>Prices like 0,285 € a napkin stay exact. Each amount is rounded once, to the cent.</dd></div>
+            <div><dt>Unclear lines</dt><dd>When two papers cannot be compared, the line is marked for you to check. It gets no amount.</dd></div>
             <div><dt>Your call</dt><dd>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
           </dl>
           <a class="more" href="app.html#rules">See every rule the check uses</a>

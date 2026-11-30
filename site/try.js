@@ -1,8 +1,9 @@
 // Product page: "Try it on this invoice". The visitor changes what the dairy billed for butter and the
 // real rules (match.js) check the dairy sample (demo.js) again. The invoice totals are worked out from the
 // edited lines with the rules' own line amounts, as a correct invoice would print them, so the result is
-// about the butter line only. Without JS, or if anything here fails, the section keeps the sample's result
-// from the HTML and the inputs stay disabled.
+// about the butter line only. The result shows the overcharge as a bar in two parts (more kilos billed than
+// delivered, a higher price than agreed), taken from check() itself. Without JS, or if anything here fails,
+// the section keeps the sample's result from the HTML and the inputs stay disabled.
 const version = new URL(import.meta.url).search;
 const { DEMOS } = await import(`./demo.js${version}`);
 const { checkLine, check, findings } = await import(`./match.js${version}`);
@@ -11,6 +12,7 @@ const demo = DEMOS.find((d) => d.id === "overcharged");
 if (!demo) throw new Error("Nachgezählt try-it: the dairy sample is missing");
 const byId = (id) => document.getElementById(id);
 const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
+const butter = demo.lines[0];
 
 // Whole kilos and euro prices with up to 2 decimals, 0 to 99. Anything else is not a number here.
 const FORMATS = { tryQty: { pattern: /^\d{1,2}$/, decimals: 0 }, tryPrice: { pattern: /^\d{1,2}([.,]\d{1,2})?$/, decimals: 2 } };
@@ -29,6 +31,7 @@ function totals(lines) {
 }
 
 const HEADINGS = { overcharged: "Billed too much", "invoice maths wrong": "Totals do not add up", "check by hand": "Check by hand", ok: "Nothing to claim back" };
+const presets = [...document.querySelectorAll("#try [data-qty]")];
 const qtyInput = byId("tryQty");
 const priceInput = byId("tryPrice");
 const panel = byId("tryResult");
@@ -42,24 +45,65 @@ function run() {
     byId("tryKicker").textContent = billedQty === null ? "Enter whole kilos from 0 to 99" : "Enter a price from 0 to 99 €";
     byId("tryAmount").textContent = "…";
     byId("tryFindings").replaceChildren();
+    byId("tryBar").replaceChildren();
+    markPreset(null, null);
     return;
   }
   const lines = demo.lines.map((l, i) => (i === 0 ? { ...l, billedQty, billedPrice } : l));
   const input = { lines, invoice: totals(lines) };
   const result = check(input);
-  // Each finding keeps its German text from the rules for the DE view (i18n.js). Only butter changes here,
-  // so the item name the rules put in front ("Butter: ") is left out.
-  const bare = (f, text) => text && text.startsWith(`${f.item}: `) ? text.slice(f.item.length + 2) : text;
-  const found = findings(input).map((f) => [bare(f, f.text), bare(f, f.textDe)]);
   if (result.status === "ok") panel.classList.add("ok");
   byId("tryKicker").textContent = HEADINGS[result.status] || "Check by hand";
   byId("tryAmount").textContent = euro(result.overcharge);
-  const items = found.length ? found : [["Nothing on this invoice is billed too much."]];
-  byId("tryFindings").replaceChildren(...items.map(([text, de]) => {
-    const li = Object.assign(document.createElement("li"), { textContent: text });
-    if (de) li.dataset.de = de;
+  markPreset(billedQty, billedPrice);
+
+  // The two parts come from check(): never below 0, and together they are the overcharge.
+  const parts = [];
+  if (result.status === "overcharged") {
+    const lower = billedPrice < butter.agreedPrice ? [", less the lower price", ", abzüglich des niedrigeren Preises"] : ["", ""];
+    const extraKg = billedQty - butter.deliveredQty;
+    const perKg = euro((Math.round(billedPrice * 100) - Math.round(butter.agreedPrice * 100)) / 100);
+    if (result.quantityOvercharge > 0) parts.push(["q", result.quantityOvercharge,
+      `${extraKg} kg billed but not delivered${lower[0]}`, `${extraKg} kg berechnet, aber nicht geliefert${lower[1]}`]);
+    if (result.priceOvercharge > 0) parts.push(["p", result.priceOvercharge,
+      `${perKg} per kg above the agreed price`, `${perKg} pro kg über dem vereinbarten Preis`]);
+  }
+  byId("tryBar").replaceChildren(...parts.map(([kind, amount]) => {
+    const seg = Object.assign(document.createElement("span"), { className: kind });
+    seg.style.flexGrow = String(Math.round(amount * 100));
+    return seg;
+  }));
+  // Anything else (not expected for this sample) shows the rules' own findings, without the item name.
+  const bare = (f, text) => text && text.startsWith(`${f.item}: `) ? text.slice(f.item.length + 2) : text;
+  const rows = parts.length ? parts
+    : result.status === "ok" ? [["", null, "Nothing on this invoice is billed too much."]]
+    : findings(input).map((f) => ["", null, bare(f, f.text), bare(f, f.textDe)]);
+  byId("tryFindings").replaceChildren(...rows.map(([kind, amount, text, de]) => {
+    const li = document.createElement("li");
+    if (kind) li.className = kind;
+    if (amount !== null) li.append(Object.assign(document.createElement("b"), { textContent: euro(amount) }));
+    const label = document.createElement("span");
+    if (de) label.dataset.de = de;
+    label.textContent = text;
+    li.append(label);
     return li;
   }));
+}
+
+// The example that matches what is entered is shown as pressed.
+function markPreset(qty, price) {
+  for (const p of presets) {
+    const on = qty !== null && Number(p.dataset.qty) === qty && Number(p.dataset.price.replace(",", ".")) === price;
+    p.setAttribute("aria-pressed", String(on));
+  }
+}
+
+for (const p of presets) {
+  p.addEventListener("click", () => {
+    qtyInput.value = p.dataset.qty;
+    priceInput.value = p.dataset.price;
+    run();
+  });
 }
 
 for (const button of document.querySelectorAll("#try [data-for]")) {
