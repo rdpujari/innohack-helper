@@ -20,8 +20,8 @@ const DE = {
   "Pay suppliers only for what arrived.": "Zahlen Sie Lieferanten nur, was angekommen ist.",
   "Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows, to the cent, what you were billed too much.":
     "Nachgezählt vergleicht Ihre Bestellung, den Lieferschein und die Rechnung des Lieferanten. Es zeigt auf den Cent genau, was Ihnen zu viel berechnet wurde.",
-  "Made for cafés, restaurants and bakeries. Your suppliers do not have to sign up or change anything. In the online demo you try a sample or type the lines yourself.":
-    "Für Cafés, Restaurants und Bäckereien. Ihre Lieferanten müssen sich nicht anmelden und nichts ändern. In der Online-Demo probieren Sie ein Beispiel oder tippen die Positionen selbst ein.",
+  "Made for cafés, restaurants and bakeries. It works with the papers your suppliers already send.":
+    "Für Cafés, Restaurants und Bäckereien. Es arbeitet mit den Belegen, die Ihre Lieferanten ohnehin schicken.",
   "An order, a delivery note and an invoice for the same dairy delivery": "Eine Bestellung, ein Lieferschein und eine Rechnung für dieselbe Molkereilieferung",
   "billed too much": "zu viel berechnet",
   "Who this is for": "Für wen das ist",
