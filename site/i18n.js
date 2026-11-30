@@ -18,8 +18,8 @@ const DE = {
   "FAQ": "FAQ",
   "Check an invoice": "Rechnung prüfen",
   "Pay suppliers only for what arrived.": "Zahlen Sie Lieferanten nur, was angekommen ist.",
-  "Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows you in euros what you were billed too much.":
-    "Nachgezählt vergleicht Ihre Bestellung, den Lieferschein und die Rechnung des Lieferanten. Es zeigt Ihnen in Euro, was Ihnen zu viel berechnet wurde.",
+  "Nachgezählt compares your order, the delivery note and the supplier's invoice. It shows, to the cent, what you were billed too much.":
+    "Nachgezählt vergleicht Ihre Bestellung, den Lieferschein und die Rechnung des Lieferanten. Es zeigt auf den Cent genau, was Ihnen zu viel berechnet wurde.",
   "Try a sample check": "Beispielprüfung ansehen",
   "Made for cafés, restaurants and bakeries. Your suppliers do not have to sign up or change anything.":
     "Gemacht für Cafés, Restaurants und Bäckereien. Ihre Lieferanten müssen sich nicht anmelden und nichts ändern.",
@@ -54,7 +54,6 @@ const DE = {
   "Try it on this invoice.": "Probieren Sie es an dieser Rechnung aus.",
   "Change what the dairy billed for butter. The check runs again with the same rules as the app.":
     "Ändern Sie, was die Molkerei für Butter berechnet hat. Die Prüfung läuft erneut, mit denselben Regeln wie in der App.",
-  "20 kg at 6,10 €": "20 kg zu 6,10 €",
   "Billed kg": "Berechnete kg",
   "Billed price per kg (€)": "Berechneter Preis pro kg (€)",
   "1 kg less": "1 kg weniger",
@@ -63,8 +62,15 @@ const DE = {
   "10 cents more": "10 Cent mehr",
   "Open the full check": "Die ganze Prüfung öffnen",
   "Billed too much": "Zu viel berechnet",
-  "25 kg billed, 20 kg delivered. 32,00 € too much.": "25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.",
-  "6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.": "6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.",
+  "Examples": "Beispiele",
+  "This invoice": "Diese Rechnung",
+  "Correct bill": "Korrekte Rechnung",
+  "Too many kilos": "Zu viele Kilo",
+  "Higher price": "Höherer Preis",
+  "Kilos": "Kilo",
+  "Price per kg": "Preis pro kg",
+  "5 kg billed but not delivered": "5 kg berechnet, aber nicht geliefert",
+  "0,30 € per kg above the agreed price": "0,30 € pro kg über dem vereinbarten Preis",
   "Enter whole kilos from 0 to 99": "Ganze Kilo von 0 bis 99 eingeben",
   "Enter a price from 0 to 99 €": "Einen Preis von 0 bis 99 € eingeben",
   "Nothing to claim back": "Nichts zurückzufordern",
@@ -91,14 +97,14 @@ const DE = {
   "Source: Wachstumschancengesetz, § 14 UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.":
     "Quelle: Wachstumschancengesetz, § 14 UStG. Rechnungen bis 250 € und Kleinunternehmer nach § 19 UStG sind ausgenommen.",
   "Every euro comes from a rule you can check.": "Jeder Euro kommt aus einer Regel, die Sie nachprüfen können.",
-  "Nachgezählt never guesses an amount. Every rule it uses has a test case.": "Nachgezählt rät nie einen Betrag. Jede Regel, die es nutzt, hat einen Testfall.",
+  "Nachgezählt never guesses an amount. The same lines always give the same result.": "Nachgezählt rät nie einen Betrag. Dieselben Positionen ergeben immer dasselbe Ergebnis.",
   "Tested": "Getestet",
-  "Every case has an answer the team confirmed. The site goes live only when all of them pass.":
-    "Jeder Fall hat eine Antwort, die das Team bestätigt hat. Die Seite geht nur live, wenn alle bestehen.",
+  "Every rule has test cases with answers the team confirmed. The site goes live only when all of them pass.":
+    "Jede Regel hat Testfälle mit Antworten, die das Team bestätigt hat. Die Seite geht nur live, wenn alle bestehen.",
   "To the cent": "Auf den Cent",
-  "Amounts are counted in whole cents, also for prices like 0,285 € a napkin.": "Beträge werden in ganzen Cent gerechnet, auch bei Preisen wie 0,285 € pro Serviette.",
+  "Prices like 0,285 € a napkin stay exact. Each amount is rounded once, to the cent.": "Preise wie 0,285 € pro Serviette bleiben genau. Jeder Betrag wird einmal auf den Cent gerundet.",
   "Unclear lines": "Unklare Positionen",
-  "If two papers cannot be compared, it tells you to check that line yourself.": "Wenn zwei Belege nicht vergleichbar sind, sagt es Ihnen, dass Sie diese Position selbst prüfen sollen.",
+  "When two papers cannot be compared, the line is marked for you to check.": "Wenn zwei Belege nicht vergleichbar sind, wird die Position zum Prüfen markiert.",
   "Your call": "Ihre Entscheidung",
   "You confirm every line and send the letter yourself. Nothing is paid or sent for you.": "Sie bestätigen jede Position und senden den Brief selbst. Nichts wird für Sie bezahlt oder gesendet.",
   "See every rule the check uses": "Alle Regeln der Prüfung ansehen",
