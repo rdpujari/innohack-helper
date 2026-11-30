@@ -183,7 +183,7 @@ function runCheck() {
       : result.status === "check by hand" ? "Some of this invoice cannot be compared. Check the lines below by hand."
       : "This invoice matches the order and the delivery note.";
     const list = byId("findings");
-    list.replaceChildren(...found.map((f) => { const li = Object.assign(document.createElement("li"), { textContent: f.text }); li.dataset.kind = f.kind; return li; }));
+    list.replaceChildren(...found.map((f) => { const li = Object.assign(document.createElement("li"), { textContent: f.text }); li.dataset.kind = f.kind; li.dataset.de = f.textDe; return li; }));
     const complaintNeeded = result.status === "overcharged" || result.status === "invoice maths wrong";
     // The letter only states what was found to be wrong; lines to check by hand stay with the owner.
     byId("complaint").value = complaintNeeded ? template(found.filter((f) => f.kind !== "by hand")) : "";

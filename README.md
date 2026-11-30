@@ -157,6 +157,7 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
 site/app.html|js     the tool: documents, the line table, the result and the letter
 site/index.html      the product page; landing.js draws the scroll scene, try.js runs the live check
+site/i18n.js         the EN | DE switch in the header: the German text for every page (?lang=de)
 server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
 cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
 checks/              runs the cases, catches a changed answer, scans for filler, tests itself

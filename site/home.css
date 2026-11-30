@@ -55,6 +55,15 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
 .nav a:not(.btn) { text-decoration: none; color: var(--muted); }
 .nav a:not(.btn):hover { color: var(--ink); }
 
+/* Language switch: EN | DE. Shown by i18n.js; the language in use is ink and bold. */
+.lang-switch { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--line); }
+.lang-switch[hidden] { display: none; }
+.lang-switch button { border: 0; background: none; padding: 6px 6px; border-radius: 6px; cursor: pointer; font: 600 14px Inter, system-ui, sans-serif; color: var(--muted); letter-spacing: .02em; }
+.lang-switch button:hover { color: var(--ink); }
+.lang-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 800; }
+/* German has long words: let them break with a hyphen instead of running off a phone screen. */
+html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] .figures span { hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: break-word; }
+
 /* hero: the three papers as they lie on the counter */
 .hero { padding: 72px 0 96px; }
 .hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
@@ -249,6 +258,10 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
   .wires { display: none; }
 }
 @media (max-width: 640px) {
+  .nav { gap: 6px; }
+  .lang-switch { gap: 2px; }
+  .lang-switch button { padding: 6px 3px; }
+  .nav .btn.small { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
   .outcomes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .try-inputs { grid-template-columns: minmax(0, 1fr); }
   .try-result { padding: 28px; min-height: 0; }
@@ -272,4 +285,21 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
   .result, .proof, .timeline { grid-template-columns: 1fr; }
   .timeline::before { display: none; }
   .sec { padding: 80px 0; }
+}
+
+@media (max-width: 420px) {
+  .top .brand { font-size: 16px; gap: 8px; }
+  .top .mark { width: 22px; height: 22px; border-radius: 6px; }
+}
+
+@media (max-width: 380px) {
+  .top .wrap { padding: 0 12px; }
+  .top .brand { font-size: 14px; }
+  .lang-switch span { display: none; }
+  .nav .btn.small { padding: 7px 8px; font-size: 13px; }
+}
+
+/* The smallest phones have no room for the button next to the switch. The same link is in the page and the footer. */
+@media (max-width: 340px) {
+  .nav .btn.small { display: none; }
 }

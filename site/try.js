@@ -47,12 +47,17 @@ function run() {
   const lines = demo.lines.map((l, i) => (i === 0 ? { ...l, billedQty, billedPrice } : l));
   const input = { lines, invoice: totals(lines) };
   const result = check(input);
-  const found = findings(input).map((f) => f.text);
+  // Each finding keeps its German text from the rules for the DE view (i18n.js).
+  const found = findings(input).map((f) => [f.text, f.textDe]);
   if (result.status === "ok") panel.classList.add("ok");
   byId("tryKicker").textContent = HEADINGS[result.status] || "Check by hand";
   byId("tryAmount").textContent = euro(result.overcharge);
-  const items = found.length ? found : ["Nothing on this invoice is billed too much."];
-  byId("tryFindings").replaceChildren(...items.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+  const items = found.length ? found : [["Nothing on this invoice is billed too much."]];
+  byId("tryFindings").replaceChildren(...items.map(([text, de]) => {
+    const li = Object.assign(document.createElement("li"), { textContent: text });
+    if (de) li.dataset.de = de;
+    return li;
+  }));
 }
 
 for (const button of document.querySelectorAll("#try [data-for]")) {
