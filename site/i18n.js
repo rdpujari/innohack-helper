@@ -97,14 +97,14 @@ const DE = {
   "Source: Wachstumschancengesetz, § 14 UStG. Invoices up to 250 € and small businesses under § 19 UStG are exempt.":
     "Quelle: Wachstumschancengesetz, § 14 UStG. Rechnungen bis 250 € und Kleinunternehmer nach § 19 UStG sind ausgenommen.",
   "Every euro comes from a rule you can check.": "Jeder Euro kommt aus einer Regel, die Sie nachprüfen können.",
-  "Nachgezählt never guesses an amount. The same papers always give the same result.": "Nachgezählt rät nie einen Betrag. Dieselben Belege ergeben immer dasselbe Ergebnis.",
+  "Nachgezählt never guesses an amount. The same lines always give the same result.": "Nachgezählt rät nie einen Betrag. Dieselben Positionen ergeben immer dasselbe Ergebnis.",
   "Tested": "Getestet",
-  "Every rule has test cases with answers the team worked out by hand. The site goes live only when all of them pass.":
-    "Jede Regel hat Testfälle mit Antworten, die das Team von Hand ausgerechnet hat. Die Seite geht nur live, wenn alle bestehen.",
+  "Every rule has test cases with answers the team confirmed. The site goes live only when all of them pass.":
+    "Jede Regel hat Testfälle mit Antworten, die das Team bestätigt hat. Die Seite geht nur live, wenn alle bestehen.",
   "To the cent": "Auf den Cent",
   "Prices like 0,285 € a napkin stay exact. Each amount is rounded once, to the cent.": "Preise wie 0,285 € pro Serviette bleiben genau. Jeder Betrag wird einmal auf den Cent gerundet.",
   "Unclear lines": "Unklare Positionen",
-  "When two papers cannot be compared, the line is marked for you to check. It gets no amount.": "Wenn zwei Belege nicht vergleichbar sind, wird die Position zum Prüfen markiert. Sie bekommt keinen Betrag.",
+  "When two papers cannot be compared, the line is marked for you to check.": "Wenn zwei Belege nicht vergleichbar sind, wird die Position zum Prüfen markiert.",
   "Your call": "Ihre Entscheidung",
   "You confirm every line and send the letter yourself. Nothing is paid or sent for you.": "Sie bestätigen jede Position und senden den Brief selbst. Nichts wird für Sie bezahlt oder gesendet.",
   "See every rule the check uses": "Alle Regeln der Prüfung ansehen",
