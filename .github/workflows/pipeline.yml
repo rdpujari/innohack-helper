@@ -77,6 +77,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # The pitch deck goes live next to the site, at /pitch/. The slop scan reads it too.
+      - name: Add the pitch deck
+        run: cp -r pitch site/pitch
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

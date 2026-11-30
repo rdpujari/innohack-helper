@@ -1,18 +1,56 @@
+<div align="center">
+
 # Nachgezählt
 
-Check a supplier invoice before you pay it.
+**Check a supplier invoice before you pay it.**<br>
+A café's order, delivery note and invoice side by side, and the euros billed too much.
 
-A café orders by WhatsApp, the goods arrive with a paper delivery note, and the invoice comes a week later.
-Nachgezählt puts the three side by side. Claude reads the documents into lines, you confirm the lines, and a
-small set of fixed, tested rules says how much was billed too much and why. It then drafts a German letter
-to the supplier (from a fixed template, or written by Claude when an API key is set), which you send yourself.
+[![Pipeline](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml)
+[![Live site](https://img.shields.io/badge/live-rdpujari.github.io-c8321f)](https://rdpujari.github.io/innohack-helper/)
+[![Test cases](https://img.shields.io/badge/test%20cases-26%20of%2026-2f8a4c)](cases/cases.json)
+[![Node 22+](https://img.shields.io/badge/node-22%2B-3c873a)](https://nodejs.org)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-16140f)](LICENSE)
+
+[Product page](https://rdpujari.github.io/innohack-helper/) ·
+[Try the check](https://rdpujari.github.io/innohack-helper/app.html) ·
+[Pitch deck](https://rdpujari.github.io/innohack-helper/pitch/) ·
+[Pitch PDF](pitch/Nachgezaehlt-pitch.pdf)
+
+Built by Team Parkour at #INNOHACK 2026, ZOLLHOF Nuremberg.
 
 ![The product page](docs/home.jpg)
 
+</div>
+
+## The problem
+
+A café orders butter on WhatsApp at an agreed price. The goods arrive with a paper delivery note, which the
+owner signs. The invoice comes a week later by email. To be sure the bill is right, someone has to put the three
+side by side: was this the agreed price, and did all of it arrive? Bigger companies pay staff to do that.
+In a small café it is evening work, so the bill usually gets paid as it is.
+
+The example in this repo: 20 kg ordered at 6,10 €, 20 kg delivered, 25 kg billed at 6,40 €.
+That is 38,00 € too much on one invoice. Germany has 239,221 hospitality businesses (Destatis, 2024),
+and every one of them pays supplier invoices.
+
+## What it does
+
+1. You add the three papers: the order (text), the delivery note (text or a photo) and the invoice (text or
+   e-invoice XML).
+2. Claude reads them into lines. You see the lines in a table and correct anything it read wrong.
+3. Fixed rules in `site/match.js` compare every line and say how much was billed too much, and why.
+4. It drafts the German letter to the supplier. You read it and send it yourself.
+
 ![The check: lines from the order, the delivery note and the invoice, and the result](docs/check.jpg)
 
-Claude never sets an amount. Every euro on the screen comes from `site/match.js`, and each rule in it has
-a test case whose answer the team worked out by hand.
+## Why you can trust the numbers
+
+Claude only reads. It never sets an amount: every euro on the screen comes from `site/match.js`.
+
+The rules are checked by 26 test cases in `cases/cases.json`, each with an answer the team worked out by hand.
+`node checks/all.mjs` runs them. A Claude Code hook runs the same checks after every edit, and the pipeline
+publishes the site only when all of them pass. When the rules cannot compare a line (kilograms against
+crates, a missing unit, no delivery note), the line says "check by hand" and gets no amount.
 
 ## Quick start
 
@@ -32,8 +70,9 @@ Claude reads through `ANTHROPIC_API_KEY` if it is set (in the environment or in 
 through the [Claude Code](https://claude.com/claude-code) app you are logged in to. If Claude Code is not found
 on its usual path, set `CLAUDE_BIN` to the `claude` program.
 
-To try only the rules, without Claude: open https://rdpujari.github.io/innohack-helper/app.html, load a sample,
-change numbers in the table and click **Run check**. That page is static, so **Extract lines** is off there.
+To try only the rules, without Claude, open the [online check](https://rdpujari.github.io/innohack-helper/app.html),
+load a sample, change numbers in the table and click **Run check**. That page is static, so **Extract lines**
+is off there.
 
 ## How it works
 
@@ -50,9 +89,9 @@ For each line, the rules compare three numbers:
 - **owed** = delivered quantity (delivery note, at most the billed quantity) × agreed price (order)
 - **too much** = billed − owed, split into a quantity part and a price part
 
-Example, the "Dairy delivery" sample on the page: 25 kg butter billed at 6,40 €, 20 kg delivered, 6,10 € agreed.
-5 kg × 6,40 € = 32,00 € for butter that never arrived, plus 20 kg × 0,30 € = 6,00 € above the agreed price.
-Together that is 38,00 € too much.
+In the "Dairy delivery" sample, 25 kg of butter is billed at 6,40 €, 20 kg was delivered and 6,10 € was agreed.
+5 kg × 6,40 € = 32,00 € is for butter that never arrived, and 20 kg × 0,30 € = 6,00 € is above the agreed
+price. Together that is 38,00 € too much.
 
 A few rules decide what happens at the edges:
 
@@ -64,32 +103,34 @@ A few rules decide what happens at the edges:
   1 cent per line, because suppliers round VAT on each line.
 - Deposit returns and credits are counted as billed.
 
-## Files
-
-```
-site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
-site/app.html|js     the tool: documents, the line table, the result and the letter
-site/index.html      the product page
-server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
-cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
-checks/              runs the cases, catches a changed answer, scans the site for filler, tests itself
-samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
-pitch/               the 2-minute pitch deck (one HTML file) and its spoken script
-PITCH.md             the business case, how we know it works, and what it does not do yet
-```
-
 ## Tests
 
 ```
 node checks/all.mjs
 ```
 
-This runs the 26 cases, a check that no confirmed answer changed silently, a scan of the site for leftover
-filler, and a self-test of the checks themselves. A Claude Code hook (`.claude/settings.json`) runs the same
-checks after every edit. The pipeline (`.github/workflows/pipeline.yml`) publishes the site only when they pass.
+This runs the 26 cases, a check that no confirmed answer changed silently, a scan of the site and the pitch deck
+for leftover filler, and a self-test of the checks themselves. `node tools/basic-ci.mjs` adds the repository
+checks the pull requests run: valid JSON, no secrets, no large files and a passing pre-PR review.
 
 The `samples/` folder tests the whole path, Claude included. `samples/README.md` lists the expected result
 of each set. All six give that result from the text files, from the delivery-note photo and from the XML invoice.
+
+## Pitch
+
+The 2-minute pitch is one HTML file, `pitch/index.html`, live at
+[rdpujari.github.io/innohack-helper/pitch](https://rdpujari.github.io/innohack-helper/pitch/).
+Press F for full screen, N for the speaker notes and T for the timer. The spoken script is in
+[`pitch/SCRIPT.md`](pitch/SCRIPT.md), and a PDF of the slides is in
+[`pitch/Nachgezaehlt-pitch.pdf`](pitch/Nachgezaehlt-pitch.pdf).
+
+| | | |
+|---|---|---|
+| ![Slide 1](docs/pitch/slide-1.jpg) | ![Slide 2](docs/pitch/slide-2.jpg) | ![Slide 3](docs/pitch/slide-3.jpg) |
+| ![Slide 4](docs/pitch/slide-4.jpg) | ![Slide 5](docs/pitch/slide-5.jpg) | ![Slide 6](docs/pitch/slide-6.jpg) |
+| ![Slide 7](docs/pitch/slide-7.jpg) | ![Slide 8](docs/pitch/slide-8.jpg) | ![Slide 9](docs/pitch/slide-9.jpg) |
+
+The business case, the sources and what we have not measured yet are in [`PITCH.md`](PITCH.md).
 
 ## What it does not do yet
 
@@ -101,9 +142,35 @@ of each set. All six give that result from the text files, from the delivery-not
   invoices hold business data.
 - No restaurant has confirmed a case yet. The team worked out every answer by hand.
 
-More in `PITCH.md`.
+## Project layout
+
+```
+site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
+site/app.html|js     the tool: documents, the line table, the result and the letter
+site/index.html      the product page
+server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
+cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
+checks/              runs the cases, catches a changed answer, scans for filler, tests itself
+samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
+pitch/               the pitch deck, its spoken script and a PDF of the slides
+docs/                screenshots, slide images and the starter kit guide
+PITCH.md             the business case, how we know it works, and what it does not do yet
+```
+
+## Contributing
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before your first change. In short: work on a branch, keep
+`node checks/all.mjs` green, run the pre-PR review, and open a pull request. The rules for changing an answer
+or a business rule are in [`CLAUDE.md`](CLAUDE.md).
+
+## Team Parkour
+
+| | | | |
+|:---:|:---:|:---:|:---:|
+| [<img src="https://github.com/Prem-11.png?size=120" width="80" alt="Prem"><br>**Prem Sangle**](https://github.com/Prem-11) | [<img src="https://github.com/Kushal-Chandani.png?size=120" width="80" alt="Kushal"><br>**Kushal Chandani**](https://github.com/Kushal-Chandani) | **Jibin** | [<img src="https://github.com/rdpujari.png?size=120" width="80" alt="Rohit"><br>**Rohit**](https://github.com/rdpujari) |
 
 ## Credits
 
-Built by Team Parkour (Prem, Kushal, Jibin and Rohit) at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
-`docs/STARTER_KIT.md`). Fonts: Inter, JetBrains Mono, Newsreader, Unbounded and Anton (SIL Open Font License). MIT licence, see `LICENSE`.
+Built at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
+`docs/STARTER_KIT.md`). Fonts: Inter, JetBrains Mono, Newsreader, Unbounded and Anton, under the SIL Open Font
+License. The code is under the MIT licence, see [`LICENSE`](LICENSE).
