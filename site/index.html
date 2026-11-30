@@ -143,9 +143,9 @@
             </div>
             <a class="more" href="app.html#sample">Open the full check</a>
           </div>
-          <div class="try-result" id="tryResult" aria-live="polite">
+          <div class="try-result" id="tryResult">
             <p class="try-kicker" id="tryKicker">Billed too much</p>
-            <p class="try-amount" id="tryAmount">38,00 €</p>
+            <p class="try-amount" id="tryAmount" aria-live="polite" aria-atomic="true">38,00 €</p>
             <ul id="tryFindings">
               <li>Butter: 25 kg billed, 20 kg delivered. 32,00 € too much.</li>
               <li>Butter: 6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.</li>
@@ -175,7 +175,7 @@
             </section>
             <section class="outcome hand">
               <h3>Yours to check</h3>
-              <p>Kilos against crates or a missing number. Never guessed.</p>
+              <p>Kilos against crates, a missing number, no delivery note. Never guessed.</p>
             </section>
           </div>
         </div>
