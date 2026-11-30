@@ -20,7 +20,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 Inter, system-ui, sans-serif;
-  font-feature-settings: "tnum" 1, "cv11" 1; -webkit-font-smoothing: antialiased; }
+  font-feature-settings: "cv11" 1; -webkit-font-smoothing: antialiased; }
+/* Same-width digits only where numbers sit in columns. On the whole page they also widen hyphens ("mid - sized"). */
+.doc, .try-table, .stepper, .try-result, table, input { font-variant-numeric: tabular-nums; }
 a { color: inherit; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 99; }
@@ -245,7 +247,7 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
 .close .pilot { max-width: 34em; margin: 22px 0 0; font-size: 19px; color: #dfe4ff; }
 
 /* Impressum and privacy (impressum.html) */
-.legal { max-width: 46em; font-feature-settings: "cv11" 1; }
+.legal { max-width: 46em; }
 .legal h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 40px; }
 .legal h2 { font-size: 24px; letter-spacing: -.02em; margin: 48px 0 12px; }
 .legal p, .legal ul { margin: 0 0 14px; color: #3b4466; }

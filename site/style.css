@@ -40,7 +40,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1, "cv11" 1; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; font-feature-settings: "cv11" 1; }
+/* Same-width digits only where numbers sit in columns (tables and inputs below); on all text they widen hyphens. */
 h1, h2, h3 { margin: 0; color: var(--ink); }
 a { color: var(--accent); }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
@@ -159,6 +160,25 @@ td button:hover { color: var(--bad); background: var(--bad-bg); }
 .fields input.wide { width: 200px; }
 #invoiceNumber { width: 140px; }
 .vat-note { margin-top: 10px; }
+td input.memo { color: var(--you); background: var(--you-bg); border-color: #b9c6f3; }
+.memo-note { margin: 8px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 14px; color: var(--you); background: var(--you-bg); border: 1px solid #d6dffb; }
+.memory { margin-top: 18px; padding: 0 0 18px; }
+.memory > p { margin: 14px 0 0; padding: 0 20px; }
+.memory-choices { list-style: none; margin: 12px 0 0; padding: 0 20px; }
+.memory-choices li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.memory-choices label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; cursor: pointer; font-size: 15px; color: var(--ink); }
+.memory-choices input { align-self: center; width: 17px; height: 17px; accent-color: var(--you); }
+.memory-choices .muted { font-size: 13.5px; }
+.memory-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px 20px 0; }
+.memory-box { margin-top: 18px; }
+.memory-body { padding: 16px 20px 20px; }
+.memory-body > p { margin: 0 0 12px; }
+.memory-body .memory-actions { padding: 14px 0 0; }
+.memory-body th { text-align: left; padding: 8px 12px; font-size: 13px; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
+.memory-box td:first-child { font-weight: 500; }
+.upload-btn { position: relative; cursor: pointer; }
+.upload-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.upload-btn:focus-within { outline: 2px solid var(--you); outline-offset: 2px; }
 
 /* Step 3: the result. The colour on the left says what kind of answer it is. */
 .result { padding: 22px 24px; border-left: 6px solid var(--line-strong); }

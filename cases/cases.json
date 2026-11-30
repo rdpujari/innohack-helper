@@ -941,5 +941,618 @@
       "invoiceMathsOk": false
     },
     "confirmedBy": "Rohit (team), worked through by hand on paper"
+  },
+  {
+    "name": "Price memory: no agreed price in the order, the remembered price is used",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 6,
+      "quantityOvercharge": 0,
+      "priceOvercharge": 6,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: an empty agreed price is filled from the price memory for the same supplier, item and unit"
+  },
+  {
+    "name": "Price memory: a price remembered for another supplier is not used",
+    "input": {
+      "supplier": "Molkerei Talblick",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a remembered price is only used for the same supplier"
+  },
+  {
+    "name": "Price memory: a price remembered for another unit is not used",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "Kiste",
+          "price": 30,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a remembered price is only used for the same unit, never converted"
+  },
+  {
+    "name": "Price memory: a different item name is never matched",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Süßrahmbutter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: item names must match exactly apart from case and spaces, never guessed"
+  },
+  {
+    "name": "Price memory: supplier, item and unit match regardless of case and extra spaces",
+    "input": {
+      "supplier": " molkerei  MUSTERHOF ",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "  BUTTER ",
+          "orderUnit": "KG",
+          "deliveryUnit": "KG",
+          "invoiceUnit": "KG",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "overcharged",
+      "overcharge": 6,
+      "priceOvercharge": 6,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: upper and lower case and extra spaces do not matter when matching"
+  },
+  {
+    "name": "Price memory: no supplier name, no remembered price is used",
+    "input": {
+      "supplier": "",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: without a supplier name the price memory is not used"
+  },
+  {
+    "name": "Price memory: the agreed price in the order wins over a remembered one",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.4,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a price agreed in the order is always used before a remembered one"
+  },
+  {
+    "name": "Price memory: billed below the remembered price is no complaint",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 5.9,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 118,
+        "vat": 8.26,
+        "gross": 126.26
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "overcharge": 0,
+      "invoiceMathsOk": true,
+      "linesToCheckByHand": 0,
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a remembered price works like an agreed one: billing less is no complaint"
+  },
+  {
+    "name": "Price memory: what is remembered after a check",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "acceptedLines": [
+        1,
+        3
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 6.1,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Kaffee",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 2,
+          "agreedPrice": null,
+          "deliveredQty": 2,
+          "billedQty": 2,
+          "billedPrice": 12.4,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Quark",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": null,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 2.4,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Pfand",
+          "orderUnit": null,
+          "deliveryUnit": null,
+          "invoiceUnit": "Kiste",
+          "orderedQty": null,
+          "agreedPrice": null,
+          "deliveredQty": null,
+          "billedQty": -5,
+          "billedPrice": 1.5,
+          "vatRate": 0.19
+        }
+      ]
+    },
+    "expected": {
+      "pricesToRemember": "Butter kg 6.1 agreed; Kaffee kg 12.4 accepted"
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: agreed prices are remembered; a line without one only when the owner ticks it; credit lines never"
+  },
+  {
+    "name": "Price memory: a remembered price is not saved again as newly agreed",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "pricesToRemember": "",
+      "pricesFromMemory": 1
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a price filled from the memory keeps its first date and invoice"
+  },
+  {
+    "name": "Price memory: the same item at two different agreed prices is not remembered",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 6.1,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.1,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 6.4,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ]
+    },
+    "expected": {
+      "pricesToRemember": ""
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: two different prices for the same item on one invoice are never guessed between"
+  },
+  {
+    "name": "Price memory: not used when the same item has an agreed price on another line",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": null,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        },
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 10,
+          "agreedPrice": 6.4,
+          "deliveredQty": 10,
+          "billedQty": 10,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: if the order agrees a price for the item on this invoice, the memory is not used for it"
+  },
+  {
+    "name": "Price memory: an item that was never ordered is not filled",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "priceMemory": [
+        {
+          "supplier": "Molkerei Musterhof",
+          "item": "Butter",
+          "unit": "kg",
+          "price": 6.1,
+          "savedOn": "2026-11-27",
+          "invoiceNumber": "RE-2026-1187",
+          "source": "agreed"
+        }
+      ],
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": null,
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": null,
+          "agreedPrice": null,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 6.4,
+          "vatRate": 0.07
+        }
+      ],
+      "invoice": {
+        "net": 128,
+        "vat": 8.96,
+        "gross": 136.96
+      }
+    },
+    "expected": {
+      "status": "check by hand",
+      "overcharge": 0,
+      "linesToCheckByHand": 1,
+      "pricesFromMemory": 0
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: the memory only fills lines that were ordered; an item never ordered is checked by a person"
+  },
+  {
+    "name": "Price memory: an agreed price of 0 is not remembered",
+    "input": {
+      "supplier": "Molkerei Musterhof",
+      "lines": [
+        {
+          "item": "Butter",
+          "orderUnit": "kg",
+          "deliveryUnit": "kg",
+          "invoiceUnit": "kg",
+          "orderedQty": 20,
+          "agreedPrice": 0,
+          "deliveredQty": 20,
+          "billedQty": 20,
+          "billedPrice": 0,
+          "vatRate": 0.07
+        }
+      ]
+    },
+    "expected": {
+      "pricesToRemember": ""
+    },
+    "confirmedBy": "Rohit (team), decided 30 Nov 2026; rule: a price of 0 (a free item) is never remembered"
   }
 ]

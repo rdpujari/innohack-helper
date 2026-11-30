@@ -148,6 +148,7 @@
           </div>
         </div>
         <p class="muted small vat-note">VAT rate as a decimal: 0.07 for 7 %, 0.19 for 19 %.</p>
+        <p id="memoNote" class="memo-note" hidden>Agreed prices in blue come from your price memory. Change one if the price was renegotiated.</p>
       </section>
 
       <section class="block" id="resultStep" aria-labelledby="result-title" hidden>
@@ -170,25 +171,60 @@
           <textarea id="complaint" rows="11" aria-label="Dispute letter"></textarea>
           <p class="muted small">Nothing is sent from here. You read it and send it yourself.</p>
         </div>
+        <div class="card memory" id="memoryCard" hidden>
+          <header class="card-head">
+            <h3>Remember prices for next time</h3>
+          </header>
+          <p class="muted small">When this supplier's next order has no price, these fill in. They are saved only in this browser, on this device.</p>
+          <ul id="memoryChoices" class="memory-choices"></ul>
+          <div class="memory-actions">
+            <button id="remember" type="button" class="btn primary small">Remember ticked prices</button>
+            <span id="memoryStatus" class="muted small" role="status"></span>
+          </div>
+        </div>
         <button id="nextCheck" type="button" class="btn ghost next-check">Check another invoice</button>
       </section>
 
       <details class="card rules" id="rules">
         <summary>How the check decides <span class="muted small">Each rule has a tested case.</span></summary>
         <table>
-          <thead><tr><th>On the invoice</th><th>Rule</th><th>Result</th></tr></thead>
+          <thead><tr><th>On the invoice</th><th>What Nachgezählt does</th><th>Result</th></tr></thead>
           <tbody>
-            <tr><td>More billed than delivered</td><td>Extra quantity × billed price</td><td><span class="pill bad">Billed too much</span></td></tr>
-            <tr><td>Price above the agreed one</td><td>Difference × quantity billed, up to what was delivered</td><td><span class="pill bad">Billed too much</span></td></tr>
-            <tr><td>Totals do not add up</td><td>Lines, VAT per rate, net + VAT; 1 cent per line allowed</td><td><span class="pill bad">Totals do not add up</span></td></tr>
-            <tr><td>Units differ, or a unit is missing</td><td>Never converted, never guessed</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>No delivery note, or a number on the invoice missing</td><td>Never guessed</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>More delivered than ordered</td><td>You may have accepted it</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>No agreed price in the order</td><td>Price checked by you; extra quantity still counted</td><td><span class="pill hand">Check by hand</span></td></tr>
-            <tr><td>Credit or deposit line (below 0)</td><td>Taken as billed</td><td><span class="pill ok">OK</span></td></tr>
+            <tr><td>More billed than delivered</td><td>Counts the extra quantity at the billed price</td><td><span class="pill bad">Billed too much</span></td></tr>
+            <tr><td>A higher price than agreed</td><td>Counts the difference on what was delivered</td><td><span class="pill bad">Billed too much</span></td></tr>
+            <tr><td>Totals that do not add up</td><td>Adds up the lines and the VAT for each rate. Allows 1 cent per line for rounding</td><td><span class="pill bad">Totals do not add up</span></td></tr>
+            <tr><td>Different units, or no unit</td><td>Never converts kilos to crates, never guesses</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>No delivery note, or a number it cannot read</td><td>Never guesses</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>More delivered than ordered</td><td>You may have accepted the extra at the door</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>No agreed price</td><td>You check the price. Extra quantity still counts</td><td><span class="pill hand">Check by hand</span></td></tr>
+            <tr><td>No agreed price, but you remembered one</td><td>Uses it for the same supplier, item and unit only. It shows in blue and you can change it</td><td><span class="pill you">Checked like an agreed price</span></td></tr>
+            <tr><td>A credit or deposit return (minus amount)</td><td>Takes it as billed</td><td><span class="pill ok">OK</span></td></tr>
             <tr><td>Billed less than owed</td><td>No complaint</td><td><span class="pill ok">OK</span></td></tr>
           </tbody>
         </table>
+      </details>
+
+      <details class="card rules memory-box" id="memory">
+        <summary>Your price memory <span class="muted small" id="memoryCount"></span></summary>
+        <div class="memory-body">
+          <p class="muted small">Saved only in this browser, on this device. Nothing is sent. Download a file to keep a copy or to move the prices to another device.</p>
+          <p id="memoryEmpty" class="muted">No prices remembered yet. After a check, tick the prices and click Remember ticked prices.</p>
+          <div class="scroll">
+            <table id="memoryTable" hidden>
+              <thead><tr><th>Supplier</th><th>Item</th><th>Price</th><th>From</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="memory-actions">
+            <button id="memoryDownload" type="button" class="btn ghost small">Download as a file</button>
+            <label class="btn ghost small upload-btn">
+              <input id="memoryFile" type="file" accept=".json,application/json" />
+              Load from a file
+            </label>
+            <button id="memoryClear" type="button" class="btn ghost small">Delete all</button>
+            <span id="memoryFileStatus" class="muted small" role="status"></span>
+          </div>
+        </div>
       </details>
     </main>
 

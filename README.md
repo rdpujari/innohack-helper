@@ -42,6 +42,8 @@ and every one of them pays supplier invoices.
 2. Claude reads them into lines. You see the lines in a table and correct anything it read wrong.
 3. Fixed rules in `site/match.js` compare every line and say how much was billed too much, and why.
 4. It drafts the German letter to the supplier. You read it and send it yourself.
+5. After the check you can save the prices for next time. When the supplier's next order gives no price, the
+   saved price fills in, in blue, and you can change it. The prices stay in your browser on that device.
 
 The product page has a live check, "Try it on this invoice". Pick an example or change what the dairy billed
 for butter. The same rules split the overcharge into kilos that never arrived and a price above the agreed one.
@@ -55,7 +57,7 @@ carries over to the other pages.
 
 Claude only reads. Every euro on the screen comes from `site/match.js`, never from the model.
 
-26 test cases in `cases/cases.json` check the rules. The team worked out each answer by hand, or the case records
+37 test cases in `cases/cases.json` check the rules. The team worked out each answer by hand, or the case records
 a team decision (such as allowing 1 cent of VAT rounding per line). `node checks/all.mjs` runs them. A Claude
 Code hook runs the same checks after every edit, and the pipeline publishes the site only when all of them pass.
 When the rules cannot compare a line (kilograms against crates, a missing unit, no delivery note), the line says
@@ -113,6 +115,9 @@ A few rules decide what happens at the edges:
 - Invoice totals are checked too: lines against net, VAT per rate, and net + VAT against gross. VAT may differ
   by 1 cent per line, because suppliers round VAT on each line.
 - Deposit returns and credits are taken as billed.
+- A saved price is only used when the order has no agreed price, and only for the same supplier, item and unit.
+  Upper and lower case and extra spaces do not matter. Similar names, other units and a blank supplier get no
+  saved price. A billed price is saved only when you tick it.
 
 ## Tests
 
@@ -120,7 +125,7 @@ A few rules decide what happens at the edges:
 node checks/all.mjs
 ```
 
-This runs the 26 cases, a check that no confirmed answer changed silently, a scan of the site and the pitch deck
+This runs the 37 cases, a check that no confirmed answer changed silently, a scan of the site and the pitch deck
 for leftover filler, and a self-test of the checks themselves. `node tools/basic-ci.mjs` adds the repository
 checks the pull requests run: valid JSON, no secrets, no `.env` file and no large files. With `BASE_REF` set,
 as in `CONTRIBUTING.md`, it also checks for a passing pre-PR review.
@@ -165,7 +170,7 @@ site/index.html      the product page; landing.js draws the scroll scene, try.js
 site/impressum.html  the Impressum and privacy notes
 site/i18n.js         the EN | DE switch in the header: the German text for every page (?lang=de)
 server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
-cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
+cases/cases.json     37 cases, each with the answer worked out by hand and who confirmed it
 checks/              runs the cases, catches a changed answer, scans for filler, tests itself
 samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
 pitch/               the pitch deck, its spoken script and a PDF of the slides
