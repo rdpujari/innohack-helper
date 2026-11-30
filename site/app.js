@@ -308,7 +308,7 @@ async function writeWithClaude() {
     if (draftFor === invoiceNo) showError(problem.message);
   } finally {
     button.disabled = false;
-    button.textContent = "Write a fuller letter";
+    button.textContent = "Rewrite with AI";
   }
 }
 
@@ -384,3 +384,5 @@ function showRules() {
 }
 showRules();
 addEventListener("hashchange", showRules);
+// A click on a #rules link while the address already ends in #rules fires no hashchange.
+for (const link of document.querySelectorAll('a[href="#rules"]')) link.addEventListener("click", () => setTimeout(showRules));

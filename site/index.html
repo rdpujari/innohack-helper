@@ -85,10 +85,10 @@
               <div class="captions">
                 <h2 id="check-title">How a check works</h2>
                 <ol class="steps">
-                  <li data-step="0"><b>Add the three papers</b> Paste your order from chat, email or a phone note, take a photo of the delivery note and add the invoice. Nachgezählt turns them into lines, and you correct anything read wrong.</li>
-                  <li data-step="1"><b>Every line is compared</b> Ordered, delivered and billed, item by item, to the cent.</li>
-                  <li data-step="2"><b>See what you were overcharged</b> In this delivery: 5 kg of butter billed but not delivered, and 30 cents more per kilo than agreed.</li>
-                  <li data-step="3"><b>Send the complaint</b> A German letter to the supplier with every amount in it. You read it, then send it.</li>
+                  <li data-step="0"><b>Add the three papers.</b> Paste your order from chat, email or a phone note, take a photo of the delivery note and add the invoice. The laptop version turns them into lines, and you correct anything read wrong.</li>
+                  <li data-step="1"><b>Every line is compared.</b> Ordered, delivered and billed, item by item, to the cent.</li>
+                  <li data-step="2"><b>See what you were overcharged.</b> In this delivery: 5 kg of butter billed but not delivered, and 30 cents more per kilo than agreed.</li>
+                  <li data-step="3"><b>Send the complaint.</b> A German letter to the supplier with every amount in it. You read it, then send it.</li>
                 </ol>
               </div>
 
@@ -117,7 +117,7 @@
             <li>Orders by chat, email or phone note</li>
             <li>Photos of delivery notes</li>
             <li>Invoice text from a PDF</li>
-            <li>E-invoices: XRechnung, UBL, ZUGFeRD</li>
+            <li>E-invoices: XRechnung, UBL, ZUGFeRD (XML)</li>
           </ul>
         </div>
       </section>
@@ -126,7 +126,7 @@
         <div class="wrap">
           <div class="head">
             <h2 id="shot-title">What you see after a check</h2>
-            <p>Each line from the order, the delivery note and the invoice, with the wrong numbers marked and the amount to claim back.</p>
+            <p>The three papers side by side, line by line. Wrong numbers are marked in red, and the amount to claim back is shown below them.</p>
           </div>
           <figure class="frame">
             <img src="img/check.jpg" width="1280" height="630" loading="lazy" alt="The check in Nachgezählt: butter billed 25 kg against 20 kg delivered and 6,40 € against 6,10 € agreed, marked in red; result: 38,00 € too much on this invoice." />
@@ -139,7 +139,7 @@
         <div class="wrap">
           <div class="head">
             <h2>The mistakes that cost a kitchen money.</h2>
-            <p>Every line ends in one of four places. When a line cannot be judged, it says so.</p>
+            <p>Every check ends in one of four results. When a line cannot be judged, it says so.</p>
           </div>
           <div class="outcomes">
             <section class="outcome bad">
@@ -156,7 +156,7 @@
             </section>
             <section class="outcome ok">
               <h3>Counted as billed</h3>
-              <ul><li>Pfand returns and credit lines, so they never show up as errors.</li></ul>
+              <ul><li>Lines that match, Pfand returns and credit lines. None of them shows up as an error.</li></ul>
             </section>
             <section class="outcome hand">
               <h3>Yours to check</h3>
@@ -169,8 +169,8 @@
       <section class="sec" id="now">
         <div class="wrap">
           <div class="head">
-            <h2>Supplier invoices are turning into data.</h2>
-            <p>Germany is moving business invoices to structured e-invoices. Nachgezählt already reads their XML.</p>
+            <h2>E-invoices are becoming the rule in Germany.</h2>
+            <p>From 2027, more and more suppliers must send e-invoices. Nachgezählt already reads their XML.</p>
           </div>
           <ol class="timeline">
             <li class="past"><b>January 2025</b><p>Every business in Germany must be able to receive e-invoices.</p></li>
@@ -188,9 +188,9 @@
             <p>Nachgezählt never guesses an amount. Reading the papers and judging them are two separate steps, and every rule that judges has a test case.</p>
           </div>
           <dl class="proof">
-            <div><dt>Every case</dt><dd>has an answer confirmed by the team and must pass. The site is only published when all of them pass.</dd></div>
+            <div><dt>Tested</dt><dd>Every case has an answer the team confirmed. The site goes live only when all of them pass.</dd></div>
             <div><dt>To the cent</dt><dd>Amounts are counted in whole cents, also for prices like 0,285 € a napkin.</dd></div>
-            <div><dt>No guessing</dt><dd>If two papers cannot be compared, it tells you to check that line yourself.</dd></div>
+            <div><dt>Unclear lines</dt><dd>If two papers cannot be compared, it tells you to check that line yourself.</dd></div>
             <div><dt>Your call</dt><dd>You confirm every line and send the letter yourself. Nothing is paid or sent for you.</dd></div>
           </dl>
           <a class="more" href="app.html#rules">See every rule the check uses</a>
@@ -215,7 +215,7 @@
             </details>
             <details>
               <summary>Where do my documents go?</summary>
-              <p>To read a photo or a file, the version on your laptop sends it to an AI reading service (Claude, by Anthropic). The service only turns the papers into lines; the check runs on your laptop. In this public demo nothing is read or sent: try a sample or type the lines yourself.</p>
+              <p>To read your papers, the version on your laptop sends everything you paste or upload to an AI reading service (Claude, by Anthropic), which turns it into lines. If you click "Rewrite with AI", the findings, the supplier and the invoice number are sent too. The check itself runs on your laptop. In this public demo nothing is read or sent: try a sample or type the lines yourself.</p>
             </details>
             <details>
               <summary>Does it check the VAT rate?</summary>
