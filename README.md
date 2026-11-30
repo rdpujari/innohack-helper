@@ -7,16 +7,16 @@
 **Check a supplier invoice before you pay it.**<br>
 A café's order, delivery note and invoice side by side, and the euros billed too much.
 
-[![Pipeline](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml)
-[![Live site](https://img.shields.io/badge/live-rdpujari.github.io-2a46d1)](https://rdpujari.github.io/innohack-helper/)
+[![Pipeline](https://github.com/rdpujari/nachgezaehlt/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/rdpujari/nachgezaehlt/actions/workflows/pipeline.yml)
+[![Live site](https://img.shields.io/badge/live-rdpujari.github.io-2a46d1)](https://rdpujari.github.io/nachgezaehlt/)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-121a3a)](https://nodejs.org)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-121a3a)](LICENSE)
 
-[Product page](https://rdpujari.github.io/innohack-helper/) ·
-[Try the check](https://rdpujari.github.io/innohack-helper/app.html) ·
-[Pitch deck](https://rdpujari.github.io/innohack-helper/pitch/) ·
+[Product page](https://rdpujari.github.io/nachgezaehlt/) ·
+[Try the check](https://rdpujari.github.io/nachgezaehlt/app.html) ·
+[Pitch deck](https://rdpujari.github.io/nachgezaehlt/pitch/) ·
 [Pitch PDF](pitch/Nachgezaehlt-pitch.pdf) ·
-[Auf Deutsch](https://rdpujari.github.io/innohack-helper/?lang=de)
+[Auf Deutsch](https://rdpujari.github.io/nachgezaehlt/?lang=de)
 
 Built by Team Parkour at #INNOHACK 2026, ZOLLHOF Nuremberg.
 
@@ -68,8 +68,8 @@ When the rules cannot compare a line (kilograms against crates, a missing unit, 
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```
-git clone https://github.com/rdpujari/innohack-helper.git
-cd innohack-helper
+git clone https://github.com/rdpujari/nachgezaehlt.git
+cd nachgezaehlt
 npm install
 npm start
 ```
@@ -82,7 +82,7 @@ Claude reads through the Claude API if `.env` (or the environment) sets `ANTHROP
 `ANTHROPIC_PROFILE=default`). Otherwise it reads through the [Claude Code](https://claude.com/claude-code) app
 you are logged in to. If Claude Code is not on its usual path, set `CLAUDE_BIN` to the `claude` program.
 
-To try only the rules, without Claude, open the [online check](https://rdpujari.github.io/innohack-helper/app.html),
+To try only the rules, without Claude, open the [online check](https://rdpujari.github.io/nachgezaehlt/app.html),
 load a sample, change numbers in the table and click **Run check**. That page is static, so **Read the papers**
 is off there.
 
@@ -136,7 +136,7 @@ of each set. All six give that result from the text files, from the delivery-not
 ## Pitch
 
 The 2-minute pitch is one HTML file, `pitch/index.html`, live at
-[rdpujari.github.io/innohack-helper/pitch](https://rdpujari.github.io/innohack-helper/pitch/).
+[rdpujari.github.io/nachgezaehlt/pitch](https://rdpujari.github.io/nachgezaehlt/pitch/).
 Press F for full screen, N for the speaker notes and T for the timer. The spoken script is in
 [`pitch/SCRIPT.md`](pitch/SCRIPT.md), and a PDF of the slides is in
 [`pitch/Nachgezaehlt-pitch.pdf`](pitch/Nachgezaehlt-pitch.pdf).

@@ -1,14 +1,9 @@
 # Pre-PR review
 
-Reviewed: 0b8e5f96d3431c4c7a2e0231cf73832742934504
+Reviewed: 26cccdcbca523d21b4979cc3655969b5dbff770b
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: fresh review subagent (full diff against origin/main), findings fixed by the author
+Reviewer: author (links only: innohack-helper replaced by nachgezaehlt in README, PITCH and CONTRIBUTING; no code, case or rule touched)
 
-Branch feature/price-memory: price memory per supplier, item and unit, kept only in the browser after an
-explicit click. The review found no blocker and 13 findings. All are fixed in 0b8e5f9: the memory is not used
-for an item never ordered, for an item with an agreed price on another line, or where units differ; 0 € is
-never remembered (3 new cases decided by Rohit); tick boxes point at the right line; loading, removing or
-deleting prices updates the lines; a cleared remembered price stays cleared; remembered fields have a title
-and aria-describedby; the privacy note covers loading a file; names in the memory table are not translated.
-Tested end to end in Edge, EN and DE, desktop and 390 px. `node checks/all.mjs` passes, 40 of 40 cases.
+The repo was renamed to rdpujari/nachgezaehlt; the site is now https://rdpujari.github.io/nachgezaehlt/.
+Old site links are forwarded by the rdpujari.github.io redirect repo. `node checks/all.mjs` passes.

@@ -9,8 +9,8 @@ You need [Node.js](https://nodejs.org) 22 or newer, and [Claude Code](https://cl
 review step and for reading documents without an API key.
 
 ```
-git clone https://github.com/rdpujari/innohack-helper.git
-cd innohack-helper
+git clone https://github.com/rdpujari/nachgezaehlt.git
+cd nachgezaehlt
 npm install
 npm start          # http://localhost:8787/app.html
 ```
