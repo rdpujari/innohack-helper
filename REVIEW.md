@@ -1,14 +1,19 @@
 # Pre-PR review
 
-Reviewed: 845c735f5337c61963b4e79acab60d4dea153910
+Reviewed: 8ffbacb997b8dd8200268a663c32a50acaa222fc
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: author (Prem Sangle)
+Reviewer: fresh subagent (read-only review of the full diff against main)
 
-Contact details updated: Prem's email on the product page, and the Impressum and privacy section name
-Rohit Pujari and Prem Sangle together. No case, rule, check or pipeline changed.
-`node checks/all.mjs` passes, 26 of 26.
+Branch site/pilot-mail: the pilot "Write to us" email goes to rohit.pujari@fau.de only, with subject and body
+filled in (English; German through data-href-de, swapped in i18n.js setLink). The extra "Or email" line and the
+second address are gone (index.html, impressum.html). The try-it findings drop the repeated "Butter: " prefix;
+the static HTML and its German entries match what try.js produces. `node checks/all.mjs` passes, 26 of 26.
 
 ## Findings
 
-- Checked locally in EN and DE.
+- Language swap: setLink runs on load and on every switch; the English href is kept in data-href-en before
+  any swap, so EN, DE and EN again give the right email (also tested headless).
+- Mailto: &amp; in the attribute, CRLF as %0D%0A, umlauts UTF-8 encoded; valid under RFC 6068.
+- Removing the "and" entry breaks no other text; nothing still uses .mail, "Or email" or the second address.
+- Static German findings match match.js textDe character for character, so nothing flashes on load.
