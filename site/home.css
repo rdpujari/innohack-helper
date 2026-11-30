@@ -215,6 +215,15 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
 
 .close { background: var(--pen); color: #fff; padding: 104px 0; }
 .close h2 { max-width: 15em; }
+.close .pilot { max-width: 34em; margin: 22px 0 0; font-size: 19px; color: #dfe4ff; }
+.close .mail { margin: 22px 0 0; font-size: 15px; color: #c3cbf5; }
+
+/* Impressum and privacy (impressum.html) */
+.legal { max-width: 46em; font-feature-settings: "cv11" 1; }
+.legal h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 40px; }
+.legal h2 { font-size: 24px; letter-spacing: -.02em; margin: 48px 0 12px; }
+.legal p, .legal ul { margin: 0 0 14px; color: #3b4466; }
+.legal address { font-style: normal; margin: 0 0 14px; }
 .close .btn.solid { background: #fff; border-color: #fff; color: var(--pen); }
 
 .foot { padding: 32px 0 44px; font-size: 15px; color: var(--muted); }
