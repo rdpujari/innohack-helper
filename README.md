@@ -15,7 +15,8 @@ A café's order, delivery note and invoice side by side, and the euros billed to
 [Product page](https://rdpujari.github.io/innohack-helper/) ·
 [Try the check](https://rdpujari.github.io/innohack-helper/app.html) ·
 [Pitch deck](https://rdpujari.github.io/innohack-helper/pitch/) ·
-[Pitch PDF](pitch/Nachgezaehlt-pitch.pdf)
+[Pitch PDF](pitch/Nachgezaehlt-pitch.pdf) ·
+[Auf Deutsch](https://rdpujari.github.io/innohack-helper/?lang=de)
 
 Built by Team Parkour at #INNOHACK 2026, ZOLLHOF Nuremberg.
 
@@ -44,6 +45,9 @@ and every one of them pays supplier invoices.
 
 The product page has a live check, "Try it on this invoice". Pick an example or change what the dairy billed
 for butter. The same rules split the overcharge into kilos that never arrived and a price above the agreed one.
+
+Every page is in English and German. The EN | DE switch in the header changes the language, and the choice
+carries over to the other pages.
 
 ![The check: lines from the order, the delivery note and the invoice, and the result](site/img/check.jpg)
 
@@ -164,7 +168,7 @@ cases/cases.json     26 cases, each with the answer worked out by hand and who c
 checks/              runs the cases, catches a changed answer, scans for filler, tests itself
 samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
 pitch/               the pitch deck, its spoken script and a PDF of the slides
-docs/                screenshots, slide images, the logo and the starter kit guide
+docs/                screenshots, slide images, the logo, the team avatar and the starter kit guide
 PITCH.md             the business case, how we know it works, and what it does not do yet
 ```
 
@@ -184,12 +188,8 @@ or a business rule are in [`CLAUDE.md`](CLAUDE.md).
 
 <div align="center">
 
-<a href="https://github.com/rdpujari"><img src="https://github.com/rdpujari.png?size=460" width="220" height="220" alt="Rohit Pujari"></a>
-
-<h2><a href="https://github.com/rdpujari">Rohit Pujari</a></h2>
-
-| [<img src="https://github.com/Kushal-Chandani.png?size=160" width="80" alt="Kushal Chandani"><br>Kushal Chandani](https://github.com/Kushal-Chandani) | [<img src="https://github.com/Prem-11.png?size=160" width="80" alt="Prem Sangle"><br>Prem Sangle](https://github.com/Prem-11) | Jibin |
-|:---:|:---:|:---:|
+| [<img src="https://github.com/rdpujari.png?size=280" width="140" height="140" alt="Rohit Pujari"><br>**Rohit Pujari**](https://github.com/rdpujari) | [<img src="https://github.com/Kushal-Chandani.png?size=280" width="140" height="140" alt="Kushal Chandani"><br>**Kushal Chandani**](https://github.com/Kushal-Chandani) | [<img src="https://github.com/Prem-11.png?size=280" width="140" height="140" alt="Prem Sangle"><br>**Prem Sangle**](https://github.com/Prem-11) | <img src="docs/jibin.svg" width="140" height="140" alt="Jibin"><br>**Jibin** |
+|:---:|:---:|:---:|:---:|
 
 </div>
 
