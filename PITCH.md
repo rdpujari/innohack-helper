@@ -34,7 +34,7 @@ the owner confirms the lines, and fixed rules say how much too much was billed a
 supplier is drafted; the owner sends it.
 
 - Live: product page https://rdpujari.github.io/innohack-helper/ and the tool (rules and samples, no AI) https://rdpujari.github.io/innohack-helper/app.html
-- Pitch deck: `pitch/index.html` (open in a browser, F for full screen); spoken script in `pitch/SCRIPT.md`.
+- Pitch deck: https://rdpujari.github.io/innohack-helper/pitch/ (or `pitch/index.html`; F for full screen); spoken script in `pitch/SCRIPT.md`; slides as a PDF in `pitch/Nachgezaehlt-pitch.pdf`.
 - With Claude reading: `node server/parse.mjs` on the owner's laptop, then http://localhost:8787/app.html
 
 What we add to the existing tools: the agreed price comes from the WhatsApp or phone order, and the

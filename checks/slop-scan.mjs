@@ -1,5 +1,5 @@
 // Check: the slop scan.
-// Looks through everything a customer could see (the site folder) for text that
+// Looks through everything a customer could see (the site and the pitch deck) for text that
 // looks finished but is not: filler, leftovers and unfinished markers.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -33,10 +33,13 @@ function filesIn(dir) {
 
 export function slopScan() {
   const problems = [];
-  const files = filesIn(join(root, "site")).filter((f) => /\.(html|js|css|json|md|txt)$/.test(f));
-  if (files.length === 0) {
+  const text = (f) => /\.(html|js|css|json|md|txt)$/.test(f);
+  const siteFiles = filesIn(join(root, "site")).filter(text);
+  if (siteFiles.length === 0) {
     return { files: 0, problems: ["the site folder has no pages to scan. Nothing to check means nothing was checked."] };
   }
+  // The pitch deck goes live next to the site, so it is scanned too.
+  const files = [...siteFiles, ...filesIn(join(root, "pitch")).filter(text)];
   for (const file of files) {
     readFileSync(file, "utf8")
       .split("\n")
