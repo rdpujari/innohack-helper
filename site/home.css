@@ -155,15 +155,13 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
 .sec .head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: end; margin-bottom: 56px; }
 .sec .head p { margin: 0; font-size: 18px; color: #3b4466; max-width: 30em; }
 
-.outcomes { border-top: 1px solid var(--line); }
-.outcome { display: grid; grid-template-columns: 1fr 2fr; align-items: start; gap: 56px; padding: 30px 0; border-bottom: 1px solid var(--line); }
-.outcome h3 { display: flex; align-items: center; gap: 12px; font-size: 20px; }
-.outcome h3::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
-.outcome.maths h3::before { background: #7a3fb0; }
-.outcome.ok h3::before { background: var(--green); }
-.outcome.hand h3::before { background: #e0a326; }
-.outcome ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; color: #3b4466; }
-.outcome li b { color: var(--ink); font-weight: 650; }
+.outcomes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+.outcome { padding-top: 22px; border-top: 3px solid var(--red); }
+.outcome.maths { border-top-color: #7a3fb0; }
+.outcome.ok { border-top-color: var(--green); }
+.outcome.hand { border-top-color: #e0a326; }
+.outcome h3 { margin: 0; font-size: 20px; line-height: 1.25; }
+.outcome p { margin: 10px 0 0; color: #3b4466; }
 
 /* try it: a live check of the butter line (try.js) */
 .try-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
@@ -234,7 +232,7 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
   .hero .wrap, .scene-grid, .sec .head, .faq-wrap, .facts .wrap { grid-template-columns: 1fr; }
   .scene-grid { gap: 36px; }
   .proof { grid-template-columns: 1fr 1fr; }
-  .outcome { grid-template-columns: 1fr; gap: 14px; }
+  .outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; }
   .try-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 }
 @media (max-width: 979px) {
@@ -242,6 +240,7 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
   .wires { display: none; }
 }
 @media (max-width: 640px) {
+  .outcomes { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .try-inputs { grid-template-columns: minmax(0, 1fr); }
   .try-result { padding: 28px; min-height: 0; }
   .wrap { padding: 0 18px; }
