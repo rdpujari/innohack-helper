@@ -4,8 +4,11 @@
 // match, adds up the difference and writes the letter. With reduced motion or on small or short screens
 // the scene shows its finished state. Without JS, or if anything here fails, the board stays hidden and
 // the four steps read as plain text (see home.css: the scroll track exists only under html.motion).
-import { DEMOS } from "./demo.js";
-import { checkLine, check, findings } from "./match.js";
+// Load the rules and the sample with the same fresh version as this file, so a cached old copy of
+// the rules can never be shown next to new ones.
+const version = new URL(import.meta.url).search;
+const { DEMOS } = await import(`./demo.js${version}`);
+const { checkLine, check, findings } = await import(`./match.js${version}`);
 
 const demo = DEMOS.find((d) => d.id === "overcharged");
 const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
@@ -13,12 +16,18 @@ const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
 const price = (n) => `${n.toFixed(4).replace(/0{1,2}$/, "").replace(".", ",")} €`;
 const qty = (n, unit) => `${String(n).replace(".", ",")} ${unit}`;
 
+// If anything fails, leave the page as plain text: no scroll track, no half-built board.
+function fail(err) {
+  document.documentElement.classList.remove("motion");
+  document.getElementById("board")?.classList.remove("ready");
+  console.error("Nachgezählt scene:", err);
+}
+const safely = (fn) => () => { try { fn(); } catch (err) { fail(err); } };
+
 try {
   build();
 } catch (err) {
-  // Leave the page as plain text: no scroll track, no half-built board.
-  document.documentElement.classList.remove("motion");
-  console.error("Nachgezählt scene:", err);
+  fail(err);
 }
 
 function build() {
@@ -61,7 +70,6 @@ if (rows && board && wires && calc && letter) {
     `<p>Bitte senden Sie uns eine korrigierte Rechnung. Vielen Dank.</p>`,
     `<p>Mit freundlichen Grüßen</p>`,
   ].join("");
-  board.classList.add("ready");
 
   const ns = "http://www.w3.org/2000/svg";
   const scene = document.getElementById("check");
@@ -116,18 +124,19 @@ if (rows && board && wires && calc && letter) {
     board.dataset.step = "3";
     steps.forEach((li) => li.classList.add("on"));
     if (counter) counter.textContent = euro(result.overcharge);
-    requestAnimationFrame(() => { layout(); paths.forEach((p) => (p.style.strokeDashoffset = "0")); });
+    board.classList.add("ready");
+    requestAnimationFrame(safely(() => { layout(); paths.forEach((p) => (p.style.strokeDashoffset = "0")); }));
   }
 
   let ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(() => {
+    requestAnimationFrame(safely(() => {
       ticking = false;
       const r = scene.getBoundingClientRect();
       show(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))));
-    });
+    }));
   }
 
   function start() {
@@ -135,7 +144,8 @@ if (rows && board && wires && calc && letter) {
     if (reduce.matches || !wide.matches) return finished();
     steps.forEach((li) => li.classList.remove("on"));
     document.documentElement.classList.add("motion");
-    requestAnimationFrame(() => { layout(); onScroll(); });
+    board.classList.add("ready");
+    requestAnimationFrame(safely(() => { layout(); onScroll(); }));
     addEventListener("scroll", onScroll, { passive: true });
   }
 
@@ -144,7 +154,7 @@ if (rows && board && wires && calc && letter) {
   wide.addEventListener("change", start);
   // Redraw the lines when the size changes. A finished (static) scene keeps its finished state.
   const redraw = () => { layout(); if (!document.documentElement.classList.contains("motion")) paths.forEach((p) => (p.style.strokeDashoffset = "0")); else onScroll(); };
-  addEventListener("resize", redraw);
-  document.fonts?.ready.then(redraw);
+  addEventListener("resize", safely(redraw));
+  document.fonts?.ready.then(safely(redraw));
 }
 }

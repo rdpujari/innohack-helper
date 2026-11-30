@@ -71,7 +71,8 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -.01em; }
   font-family: "Courier New", ui-monospace, monospace; font-size: 16px; }
 .slip figcaption { font-family: Inter; color: #6b5d16; }
 .slip li { padding: 3px 0; }
-.sign { display: block; margin-top: 14px; font: italic 30px News, Georgia, serif; color: var(--pen); transform: rotate(-6deg); }
+.signed { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; font-size: 14px; }
+.sign { display: inline-block; font: italic 30px News, Georgia, serif; color: var(--pen); transform: rotate(-6deg); }
 .bill { right: 0; top: 64px; width: 300px; padding: 22px 24px; background: var(--sheet); transform: rotate(-1.5deg); }
 .bill li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .bill li.sub { padding: 4px 0; border-bottom: 0; font-size: 13px; color: var(--muted); }
