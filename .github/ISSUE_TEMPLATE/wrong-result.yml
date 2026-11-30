@@ -1,0 +1,23 @@
+name: Wrong result
+description: The check gave an amount or a status that is not right.
+labels: [bug]
+body:
+  - type: textarea
+    id: lines
+    attributes:
+      label: The lines
+      description: Order, delivery note and invoice lines as you entered them. Use made-up names, no real business data.
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What the check said
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What you expected, and why
+    validations:
+      required: true
