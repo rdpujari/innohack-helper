@@ -266,11 +266,76 @@ const DE = {
     "Ihre Rechte.",
   "You can ask what data we hold about you. You can have it corrected, deleted or restricted, and get it in a common format (Art. 15 to 18 and 20 GDPR). You can object to processing based on our legitimate interest (Art. 21 GDPR). You can also complain to a data protection authority (Art. 77 GDPR). In Bavaria this is the Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.":
     "Sie können Auskunft über Ihre Daten verlangen. Sie können sie berichtigen, löschen oder einschränken lassen und in einem gängigen Format erhalten (Art. 15 bis 18 und 20 DSGVO). Sie können einer Verarbeitung widersprechen, die auf unserem berechtigten Interesse beruht (Art. 21 DSGVO). Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren (Art. 77 DSGVO). In Bayern ist das das Bayerische Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.",
+  // Price memory (app.html, impressum.html)
+  "Agreed prices in blue come from your price memory. Change one if the price was renegotiated.":
+    "Vereinbarte Preise in Blau stammen aus Ihrem Preisgedächtnis. Ändern Sie einen, wenn der Preis neu verhandelt wurde.",
+  "Remember prices for next time":
+    "Preise für das nächste Mal merken",
+  "When this supplier's next order has no price, these fill in. They are saved only in this browser, on this device.":
+    "Wenn die nächste Bestellung bei diesem Lieferanten keinen Preis nennt, werden diese eingesetzt. Sie werden nur in diesem Browser auf diesem Gerät gespeichert.",
+  "Remember ticked prices":
+    "Angekreuzte Preise merken",
+  "agreed price":
+    "vereinbarter Preis",
+  "no agreed price: tick it if this billed price is right":
+    "kein vereinbarter Preis: ankreuzen, wenn dieser berechnete Preis stimmt",
+  "Add the supplier's name above to remember its prices.":
+    "Tragen Sie oben den Lieferanten ein, um seine Preise zu merken.",
+  "Nothing ticked. Nothing was saved.":
+    "Nichts angekreuzt. Es wurde nichts gespeichert.",
+  "This browser does not allow saving. The check still works.":
+    "Dieser Browser erlaubt kein Speichern. Die Prüfung funktioniert trotzdem.",
+  "Saved 1 price for next time.":
+    "1 Preis für das nächste Mal gespeichert.",
+  "No agreed price, but you remembered one":
+    "Kein vereinbarter Preis, aber einer gemerkt",
+  "Used only for the same supplier, item and unit, shown in blue; you can change it":
+    "Nur für denselben Lieferanten, Artikel und dieselbe Einheit, blau angezeigt; Sie können ihn ändern",
+  "Compared like an agreed price":
+    "Wie ein vereinbarter Preis verglichen",
+  "Your price memory":
+    "Ihr Preisgedächtnis",
+  "Saved only in this browser, on this device. Nothing is sent. Download a file to keep a copy or to move the prices to another device.":
+    "Nur in diesem Browser auf diesem Gerät gespeichert. Nichts wird gesendet. Laden Sie eine Datei herunter, um eine Kopie zu behalten oder die Preise auf ein anderes Gerät zu übertragen.",
+  "No prices remembered yet. After a check, tick the prices and click Remember ticked prices.":
+    "Noch keine Preise gemerkt. Kreuzen Sie nach einer Prüfung die Preise an und klicken Sie auf „Angekreuzte Preise merken“.",
+  "Price":
+    "Preis",
+  "From":
+    "Aus",
+  "Download as a file":
+    "Als Datei herunterladen",
+  "Load from a file":
+    "Aus einer Datei laden",
+  "Delete all":
+    "Alle löschen",
+  "Click again to delete all":
+    "Zum Löschen erneut klicken",
+  "This file has no prices Nachgezählt can read.":
+    "Diese Datei enthält keine Preise, die Nachgezählt lesen kann.",
+  "Loaded 1 price.":
+    "1 Preis geladen.",
+  "All remembered prices were deleted.":
+    "Alle gemerkten Preise wurden gelöscht.",
+  "1 price":
+    "1 Preis",
+  "Dairy, a week later: no prices in the order":
+    "Molkerei, eine Woche später: keine Preise in der Bestellung",
+  "This order gives no prices. If you remembered the prices from the first dairy sample, they fill in, in blue. If not, run that sample, click Remember ticked prices, then load this one again.":
+    "Diese Bestellung nennt keine Preise. Wenn Sie die Preise aus dem ersten Molkerei-Beispiel gemerkt haben, werden sie blau eingesetzt. Wenn nicht, prüfen Sie zuerst dieses Beispiel, klicken Sie auf „Angekreuzte Preise merken“ und laden Sie dieses dann erneut.",
+  "Price memory.":
+    "Preisgedächtnis.",
+  "If you click \"Remember ticked prices\", those prices are saved in your browser on this device (local storage). Nothing is saved before you click. The prices are not sent to us or to anyone else. You can delete them under \"Your price memory\" on the check page, or by clearing your browser data.":
+    "Wenn Sie auf „Angekreuzte Preise merken“ klicken, werden diese Preise in Ihrem Browser auf diesem Gerät gespeichert (Local Storage). Vor dem Klick wird nichts gespeichert. Die Preise werden weder an uns noch an andere gesendet. Sie können sie auf der Prüfseite unter „Ihr Preisgedächtnis“ löschen oder indem Sie Ihre Browserdaten löschen.",
 };
 
 // Texts the scripts build with a number or a file name in them.
 const MORE_DE = " Weiteres unten prüfen.";
 const PATTERNS = [
+  [/^Saved (\d+) prices for next time\.$/, (m) => `${m[1]} Preise für das nächste Mal gespeichert.`],
+  [/^Loaded (\d+) prices\.$/, (m) => `${m[1]} Preise geladen.`],
+  [/^(\d+) prices$/, (m) => `${m[1]} Preise`],
+  [/^Remove (.+)$/, (m) => `${m[1]} entfernen`],
   [/^(.+) too much on this invoice\.( More to check below\.)?$/, (m) => `${m[1]} zu viel auf dieser Rechnung.${m[2] ? MORE_DE : ""}`],
   [/^The invoice does not add up\. Check the totals and VAT\.( More to check below\.)?$/, (m) => `Die Rechnung geht nicht auf. Prüfen Sie die Summen und die USt.${m[1] ? MORE_DE : ""}`],
   [/^(.+): add a photo \(\.jpg, \.png, \.webp, \.gif\) or a \.txt or \.xml file\.$/, (m) => `${m[1]}: Fügen Sie ein Foto (.jpg, .png, .webp, .gif) oder eine .txt- oder .xml-Datei hinzu.`],

@@ -34,6 +34,22 @@ export const DEMOS = [
     invoice: { net: 39.8, vat: 2.79, gross: 42.59 },
   },
   {
+    id: "next-week",
+    title: "Dairy, a week later: no prices in the order",
+    supplier: "Molkerei Musterhof",
+    invoiceNumber: "RE-2026-1254",
+    note: "This order gives no prices. If you remembered the prices from the first dairy sample, they fill in, in blue. If not, run that sample, click Remember ticked prices, then load this one again.",
+    orderText: "Nachricht, Mo 30.11., 17:05\nHallo, bitte für Donnerstag wie immer: 20 kg Butter und 30 l Vollmilch. Danke, Anna",
+    deliveryText: "Lieferschein LS-5604, Do 03.12.\nButter 20 kg\nVollmilch 30 l\nEmpfang quittiert: A.",
+    invoiceText:
+      "Rechnung RE-2026-1254, 04.12.2026\nButter 20 kg × 6,40 € = 128,00 €\nVollmilch 30 l × 1,15 € = 34,50 €\nNetto 162,50 €\nUSt 7 % 11,38 €\nBrutto 173,88 €",
+    lines: [
+      { item: "Butter", orderUnit: "kg", deliveryUnit: "kg", invoiceUnit: "kg", orderedQty: 20, agreedPrice: null, deliveredQty: 20, billedQty: 20, billedPrice: 6.4, vatRate: 0.07 },
+      { item: "Vollmilch", orderUnit: "l", deliveryUnit: "l", invoiceUnit: "l", orderedQty: 30, agreedPrice: null, deliveredQty: 30, billedQty: 30, billedPrice: 1.15, vatRate: 0.07 },
+    ],
+    invoice: { net: 162.5, vat: 11.38, gross: 173.88 },
+  },
+  {
     id: "units",
     title: "Vegetables: kg ordered, crates billed",
     supplier: "Gemüsehof Talblick",

@@ -103,6 +103,75 @@ export function checkLine(line, index = 0) {
   return result;
 }
 
+// Price memory: prices the owner chose to remember, per supplier, item and unit (team decision, 30 Nov 2026).
+// A remembered price is only used where the order has no agreed price, and only on an exact match apart from
+// upper and lower case and extra spaces: never a similar name, never another unit, never without a supplier.
+// The owner sees every remembered price in the lines and can change it before the check.
+const normal = (text) => (typeof text === "string" ? text.trim().replace(/\s+/g, " ").toLocaleLowerCase("de-DE") : "");
+
+export function priceKey(supplier, item, unit) {
+  const parts = [supplier, item, unit].map(normal);
+  return parts.every(Boolean) ? JSON.stringify(parts) : null;
+}
+
+// The unit an agreed price is per: the order's unit, or the invoice's when the order has none.
+const priceUnit = (line) => (normal(line.orderUnit) ? line.orderUnit : line.invoiceUnit);
+const isCredit = (line) => line.billedQty < 0 || line.billedPrice < 0;
+
+// The lines with each empty agreed price filled from the memory. A filled line carries agreedFrom
+// (when and from which invoice), so the findings and the letter can say where the price came from.
+export function recallPrices({ supplier, lines, priceMemory }) {
+  const memory = new Map();
+  for (const entry of Array.isArray(priceMemory) ? priceMemory : []) {
+    if (!entry || typeof entry !== "object") continue;
+    needNumber(`price memory: ${entry.item}`, entry.price);
+    const key = priceKey(entry.supplier, entry.item, entry.unit);
+    if (key && typeof entry.price === "number") memory.set(key, entry);
+  }
+  return lines.map((line) => {
+    if (!isMissing(line.agreedPrice) || isCredit(line)) return line;
+    const entry = memory.get(priceKey(supplier, line.item, priceUnit(line)));
+    if (!entry) return line;
+    const agreedFrom = { savedOn: entry.savedOn || null, invoiceNumber: entry.invoiceNumber || null, source: entry.source === "accepted" ? "accepted" : "agreed" };
+    return { ...line, agreedPrice: entry.price, agreedFrom };
+  });
+}
+
+// What this invoice adds to the memory when the owner clicks to remember it:
+//   - every agreed price from the order (not one that came from the memory: it keeps its first date)
+//   - a billed price without an agreed one only on the lines the owner ticked (acceptedLines, counted from 0)
+//   - never a credit line, and never an item that has two different prices on the same invoice.
+export function pricesToRemember(input) {
+  const lines = recallPrices(input);
+  const accepted = new Set(Array.isArray(input.acceptedLines) ? input.acceptedLines : []);
+  const found = new Map();
+  const clash = new Set();
+  lines.forEach((line, i) => {
+    if (line.agreedFrom || isCredit(line)) return;
+    let price = null;
+    let source = "agreed";
+    if (!isMissing(line.agreedPrice)) price = line.agreedPrice;
+    // A ticked billed price is only remembered when the invoice uses the same unit the price is kept per.
+    else if (accepted.has(i) && typeof line.billedPrice === "number" && line.billedPrice > 0 && normal(priceUnit(line)) === normal(line.invoiceUnit)) {
+      price = line.billedPrice;
+      source = "accepted";
+    }
+    if (price === null) return;
+    const key = priceKey(input.supplier, line.item, priceUnit(line));
+    if (!key) return;
+    const before = found.get(key);
+    if (before) {
+      if (before.price !== price) clash.add(key);
+      return;
+    }
+    found.set(key, {
+      supplier: input.supplier.trim(), item: line.item.trim(), unit: priceUnit(line).trim(), price,
+      savedOn: input.savedOn || null, invoiceNumber: input.invoiceNumber || null, source,
+    });
+  });
+  return [...found].filter(([key]) => !clash.has(key)).map(([, entry]) => entry);
+}
+
 // The invoice's own maths: lines add up to the net, VAT per rate adds up, net + VAT = gross.
 // This does not decide which VAT rate is right, only that the invoice adds up.
 // Returns ok: null when it cannot be checked (a line or a total could not be read).
@@ -125,17 +194,18 @@ function invoiceMaths(checked, invoice) {
   return { ok, netCents, vatCents, stated };
 }
 
-function analyse({ lines, invoice }) {
+function analyse({ lines, invoice, supplier, priceMemory }) {
   if (!Array.isArray(lines) || lines.length === 0) {
     throw new Error(`"lines" must be a list with at least one invoice line`);
   }
-  const checked = lines.map(checkLine);
+  const recalled = recallPrices({ supplier, lines, priceMemory });
+  const checked = recalled.map(checkLine);
   const maths = invoiceMaths(checked, invoice);
-  return { checked, maths };
+  return { lines: recalled, checked, maths };
 }
 
 export function check(input) {
-  const { checked, maths } = analyse(input);
+  const { lines, checked, maths } = analyse(input);
   const quantityCents = checked.reduce((sum, l) => sum + l.quantityCents, 0);
   const priceCents = checked.reduce((sum, l) => sum + l.priceCents, 0);
   const overchargeCents = quantityCents + priceCents;
@@ -153,18 +223,21 @@ export function check(input) {
     priceOvercharge: priceCents / 100,
     invoiceMathsOk: maths.ok,
     linesToCheckByHand,
+    pricesFromMemory: lines.filter((l) => l.agreedFrom).length,
+    pricesToRemember: pricesToRemember(input).map((e) => `${e.item} ${e.unit} ${e.price} ${e.source}`).join("; "),
   };
 }
 
 // Plain-language findings, for the screen and for the letter to the supplier.
 // Built only from the numbers the rules worked out, so the letter never says more than the check.
 export function findings(input) {
-  const { checked, maths } = analyse(input);
+  const { lines, checked, maths } = analyse(input);
   const euro = (c) => `${(c / 100).toFixed(2).replace(".", ",")} €`;
   const unitPrice = (e) => `${e.toFixed(4).replace(/0{1,2}$/, "").replace(".", ",")} €`;
   const qtyDe = (q) => String(q).replace(".", ",");
+  const dateDe = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split("-").reverse().join(".") : iso);
   const out = [];
-  input.lines.forEach((line, i) => {
+  lines.forEach((line, i) => {
     const r = checked[i];
     const item = line.item || `Position ${i + 1}`;
     const unit = line.invoiceUnit || line.orderUnit || "";
@@ -192,11 +265,18 @@ export function findings(input) {
       });
     }
     if (r.priceCents > 0) {
+      // A remembered price says where it came from: agreed or paid last time, with the invoice or the date.
+      const from = line.agreedFrom;
+      const ref = !from ? ["", ""]
+        : from.invoiceNumber ? [` (invoice ${from.invoiceNumber})`, ` (Rechnung ${from.invoiceNumber})`]
+        : from.savedOn ? [` (on ${dateDe(from.savedOn)})`, ` (am ${dateDe(from.savedOn)})`] : ["", ""];
+      const was = !from ? ["agreed", "vereinbart waren"]
+        : from.source === "accepted" ? ["paid last time", "zuletzt berechnet wurden"] : ["agreed last time", "zuletzt vereinbart waren"];
       out.push({
         item,
         kind: "price",
-        text: `${item}: ${unitPrice(line.billedPrice)} per ${unit} billed, ${unitPrice(line.agreedPrice)} agreed. ${euro(r.priceCents)} too much.`,
-        textDe: `${item}: ${unitPrice(line.billedPrice)} pro ${unit} berechnet, vereinbart waren ${unitPrice(line.agreedPrice)}. Differenz ${euro(r.priceCents)} netto.`,
+        text: `${item}: ${unitPrice(line.billedPrice)} per ${unit} billed, ${unitPrice(line.agreedPrice)} ${was[0]}${ref[0]}. ${euro(r.priceCents)} too much.`,
+        textDe: `${item}: ${unitPrice(line.billedPrice)} pro ${unit} berechnet, ${was[1]} ${unitPrice(line.agreedPrice)}${ref[1]}. Differenz ${euro(r.priceCents)} netto.`,
       });
     }
   });
