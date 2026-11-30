@@ -20,10 +20,10 @@
       <div class="wrap">
         <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Nachgezählt</a>
         <nav class="nav" aria-label="Page">
-          <a href="#check">How it checks</a>
+          <a href="#check">How it works</a>
+          <a href="#try">Try it</a>
           <a href="#catches">What it catches</a>
-          <a href="#trust">Why trust it</a>
-          <a href="#faq">Questions</a>
+          <a href="#faq">FAQ</a>
           <a class="btn solid small" href="app.html">Check an invoice</a>
         </nav>
       </div>
@@ -122,16 +122,35 @@
         </div>
       </section>
 
-      <section class="sec shot" aria-labelledby="shot-title">
-        <div class="wrap">
-          <div class="head">
-            <h2 id="shot-title">What you see after a check</h2>
-            <p>Wrong numbers are marked in red, with the amount to claim back underneath.</p>
+      <section class="sec try" id="try" aria-labelledby="try-title">
+        <div class="wrap try-grid">
+          <div class="try-copy">
+            <h2 id="try-title">Try it on this invoice.</h2>
+            <p>Change what the dairy billed for butter. The check runs again with the same rules as the app.</p>
+            <dl class="try-facts">
+              <div><dt>Ordered</dt><dd>20 kg at 6,10 €</dd></div>
+              <div><dt>Delivered</dt><dd>20 kg</dd></div>
+            </dl>
+            <div class="try-inputs">
+              <div class="stepper">
+                <label for="tryQty">Billed kg</label>
+                <div><button type="button" data-for="tryQty" data-step="-1" aria-label="1 kg less" disabled>−</button><input id="tryQty" inputmode="decimal" value="25" autocomplete="off" disabled /><button type="button" data-for="tryQty" data-step="1" aria-label="1 kg more" disabled>+</button></div>
+              </div>
+              <div class="stepper">
+                <label for="tryPrice">Billed price per kg (€)</label>
+                <div><button type="button" data-for="tryPrice" data-step="-0.1" aria-label="10 cents less" disabled>−</button><input id="tryPrice" inputmode="decimal" value="6,40" autocomplete="off" disabled /><button type="button" data-for="tryPrice" data-step="0.1" aria-label="10 cents more" disabled>+</button></div>
+              </div>
+            </div>
+            <a class="more" href="app.html#sample">Open the full check</a>
           </div>
-          <figure class="frame">
-            <picture><source media="(max-width: 640px)" srcset="img/check-phone.jpg" width="1112" height="474" /><img src="img/check.jpg" width="2184" height="998" loading="lazy" alt="The check in Nachgezählt: butter billed 25 kg against 20 kg delivered and 6,40 € against 6,10 € agreed, marked in red; result: 38,00 € too much on this invoice." /></picture>
-          </figure>
-          <a class="more" href="app.html#sample">Try the sample check yourself</a>
+          <div class="try-result" id="tryResult">
+            <p class="try-kicker" id="tryKicker">Billed too much</p>
+            <p class="try-amount" id="tryAmount" aria-live="polite" aria-atomic="true">38,00 €</p>
+            <ul id="tryFindings">
+              <li>Butter: 25 kg billed, 20 kg delivered. 32,00 € too much.</li>
+              <li>Butter: 6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -139,28 +158,24 @@
         <div class="wrap">
           <div class="head">
             <h2>The mistakes that cost a kitchen money.</h2>
-            <p>Every check ends in one of four results. When a line cannot be judged, it says so.</p>
+            <p>Every check ends in one of four results.</p>
           </div>
           <div class="outcomes">
             <section class="outcome bad">
               <h3>Billed too much</h3>
-              <ul>
-                <li><b>More billed than delivered.</b> 25 kg on the invoice, 20 kg on the delivery note: the extra 5 kg at the billed price.</li>
-                <li><b>A price above the agreed one.</b> 6,40 € per kg billed, 6,10 € agreed in the order: the difference on every kg delivered.</li>
-                <li><b>Items that never arrived.</b> On the invoice, missing from the delivery note: the whole line.</li>
-              </ul>
+              <p>More than arrived, a higher price than agreed, or goods that never came.</p>
             </section>
             <section class="outcome maths">
               <h3>Totals that do not add up</h3>
-              <ul><li>Lines, VAT per rate, net plus VAT. VAT may differ by 1 cent per line for rounding.</li></ul>
+              <p>Every line, the VAT and the total are added up again.</p>
             </section>
             <section class="outcome ok">
               <h3>Counted as billed</h3>
-              <ul><li>Lines that match, Pfand returns and credit lines. None of them shows up as an error.</li></ul>
+              <p>Lines that match, Pfand returns and credit lines.</p>
             </section>
             <section class="outcome hand">
               <h3>Yours to check</h3>
-              <ul><li>Kilos against crates, a missing number, no delivery note. Nothing is converted or guessed.</li></ul>
+              <p>Kilos against crates, a missing number, no delivery note. Never guessed.</p>
             </section>
           </div>
         </div>
@@ -239,10 +254,10 @@
     <footer class="foot">
       <div class="wrap">
         <a class="brand small" href="./"><span class="mark" aria-hidden="true"></span>Nachgezählt</a>
-        <nav aria-label="Footer"><a href="app.html">Check an invoice</a> <a href="#faq">Questions</a> <a href="https://github.com/rdpujari/innohack-helper">Source code and tests</a></nav>
+        <nav aria-label="Footer"><a href="app.html">Check an invoice</a> <a href="#faq">FAQ</a></nav>
       </div>
     </footer>
 
-    <script type="module">import("./landing.js?v=" + Date.now());</script>
+    <script type="module">const v = "?v=" + Date.now(); import("./landing.js" + v); import("./try.js" + v);</script>
   </body>
 </html>
