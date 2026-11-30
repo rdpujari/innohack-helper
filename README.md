@@ -1,14 +1,16 @@
 <div align="center">
 
+<img src="docs/logo.svg" width="72" height="72" alt="">
+
 # Nachgezählt
 
 **Check a supplier invoice before you pay it.**<br>
 A café's order, delivery note and invoice side by side, and the euros billed too much.
 
 [![Pipeline](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/rdpujari/innohack-helper/actions/workflows/pipeline.yml)
-[![Live site](https://img.shields.io/badge/live-rdpujari.github.io-c8321f)](https://rdpujari.github.io/innohack-helper/)
-[![Node 22+](https://img.shields.io/badge/node-22%2B-3c873a)](https://nodejs.org)
-[![MIT licence](https://img.shields.io/badge/licence-MIT-16140f)](LICENSE)
+[![Live site](https://img.shields.io/badge/live-rdpujari.github.io-2a46d1)](https://rdpujari.github.io/innohack-helper/)
+[![Node 22+](https://img.shields.io/badge/node-22%2B-121a3a)](https://nodejs.org)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-121a3a)](LICENSE)
 
 [Product page](https://rdpujari.github.io/innohack-helper/) ·
 [Try the check](https://rdpujari.github.io/innohack-helper/app.html) ·
@@ -24,9 +26,9 @@ Built by Team Parkour at #INNOHACK 2026, ZOLLHOF Nuremberg.
 ## The problem
 
 A café orders butter by chat message at an agreed price. The goods arrive with a paper delivery note, which the
-owner signs. The invoice comes a week later by email. To be sure the bill is right, someone has to put the three
-side by side: was this the agreed price, and did all of it arrive? Bigger companies pay staff to do that.
-In a small café it is evening work, so the bill usually gets paid as it is.
+owner signs. The invoice comes a week later by email. To know the bill is right, someone has to put the three
+side by side and ask two questions: was this the agreed price, and did all of it arrive? Bigger companies pay
+staff to do that. In a small café it is evening work, so the bill usually gets paid as it is.
 
 The example in this repo: 20 kg ordered at 6,10 €, 20 kg delivered, 25 kg billed at 6,40 €.
 That is 38,00 € too much on one invoice. Germany has 239.221 hospitality businesses (Destatis, 2024),
@@ -40,17 +42,20 @@ and every one of them pays supplier invoices.
 3. Fixed rules in `site/match.js` compare every line and say how much was billed too much, and why.
 4. It drafts the German letter to the supplier. You read it and send it yourself.
 
+On the product page, the section "Try it on this invoice" runs the same rules live: change what the dairy
+billed for butter and the amount updates.
+
 ![The check: lines from the order, the delivery note and the invoice, and the result](site/img/check.jpg)
 
 ## Why you can trust the numbers
 
-Claude only reads. It never sets an amount: every euro on the screen comes from `site/match.js`.
+Claude only reads. Every euro on the screen comes from `site/match.js`, never from the model.
 
-The rules are checked by 26 test cases in `cases/cases.json`. Each answer was worked out by hand by the team, or
-records a team decision (such as allowing 1 cent of VAT rounding per line).
-`node checks/all.mjs` runs them. A Claude Code hook runs the same checks after every edit, and the pipeline
-publishes the site only when all of them pass. When the rules cannot compare a line (kilograms against
-crates, a missing unit, no delivery note), the line says "check by hand" and gets no amount.
+26 test cases in `cases/cases.json` check the rules. The team worked out each answer by hand, or the case records
+a team decision (such as allowing 1 cent of VAT rounding per line). `node checks/all.mjs` runs them. A Claude
+Code hook runs the same checks after every edit, and the pipeline publishes the site only when all of them pass.
+When the rules cannot compare a line (kilograms against crates, a missing unit, no delivery note), the line says
+"check by hand" and gets no amount.
 
 ## Quick start
 
@@ -68,8 +73,8 @@ Open http://localhost:8787/app.html. Upload the three files from one folder in `
 
 Claude reads through the Claude API if `.env` (or the environment) sets `ANTHROPIC_API_KEY`, or
 `ANTHROPIC_PROFILE` with the name of a profile you signed in to with `ant auth login` (for example
-`ANTHROPIC_PROFILE=default`). Otherwise it reads through the [Claude Code](https://claude.com/claude-code) app you are logged in to. If Claude Code is not found
-on its usual path, set `CLAUDE_BIN` to the `claude` program.
+`ANTHROPIC_PROFILE=default`). Otherwise it reads through the [Claude Code](https://claude.com/claude-code) app
+you are logged in to. If Claude Code is not on its usual path, set `CLAUDE_BIN` to the `claude` program.
 
 To try only the rules, without Claude, open the [online check](https://rdpujari.github.io/innohack-helper/app.html),
 load a sample, change numbers in the table and click **Run check**. That page is static, so **Read the papers**
@@ -96,12 +101,12 @@ price. Together that is 38,00 € too much.
 
 A few rules decide what happens at the edges:
 
-- Amounts are exact: quantities are counted in thousandths and prices in ten-thousandths of a euro, and each
+- Amounts are exact. Quantities are counted in thousandths and prices in ten-thousandths of a euro, and each
   amount is rounded once, to the cent.
-- When a line cannot be compared (kilograms against crates, a missing unit, no delivery note), the line is
-  marked "check by hand" and gets no overcharge amount.
-- Invoice totals are checked too: lines against net, VAT per rate, net + VAT against gross. VAT may differ by
-  1 cent per line, because suppliers round VAT on each line.
+- When a line cannot be compared (kilograms against crates, a missing unit, no delivery note), it is marked
+  "check by hand" and gets no overcharge amount.
+- Invoice totals are checked too: lines against net, VAT per rate, and net + VAT against gross. VAT may differ
+  by 1 cent per line, because suppliers round VAT on each line.
 - Deposit returns and credits are counted as billed.
 
 ## Tests
@@ -138,7 +143,7 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 
 ## What it does not do yet
 
-- It does not connect to WhatsApp or email. You paste or upload the documents.
+- It does not connect to chat apps or email. You paste or upload the documents.
 - It does not read a ZUGFeRD PDF. Upload its XML, or paste the invoice text.
 - It checks that the VAT adds up. It does not check which VAT rate applies to an item.
 - It does not convert units. Kilograms against crates go to "check by hand".
@@ -151,13 +156,13 @@ The business case, the sources and what we have not measured yet are in [`PITCH.
 ```
 site/match.js        the rules: one line in, the overcharge out. Everything that decides money is here.
 site/app.html|js     the tool: documents, the line table, the result and the letter
-site/index.html      the product page
+site/index.html      the product page; landing.js draws the scroll scene, try.js runs the live check
 server/parse.mjs     local server: Claude reads documents into lines (no tools, structured output)
 cases/cases.json     26 cases, each with the answer worked out by hand and who confirmed it
 checks/              runs the cases, catches a changed answer, scans for filler, tests itself
 samples/             six made-up document sets (order, delivery note text and photo, invoice text and XML)
 pitch/               the pitch deck, its spoken script and a PDF of the slides
-docs/                screenshots, slide images and the starter kit guide
+docs/                screenshots, slide images, the logo and the starter kit guide
 PITCH.md             the business case, how we know it works, and what it does not do yet
 ```
 
@@ -169,12 +174,20 @@ or a business rule are in [`CLAUDE.md`](CLAUDE.md).
 
 ## Team Parkour
 
-| | | | |
-|:---:|:---:|:---:|:---:|
-| [<img src="https://github.com/rdpujari.png?size=120" width="80" alt="Rohit"><br>**Rohit**](https://github.com/rdpujari) | [<img src="https://github.com/Prem-11.png?size=120" width="80" alt="Prem"><br>**Prem Sangle**](https://github.com/Prem-11) | [<img src="https://github.com/Kushal-Chandani.png?size=120" width="80" alt="Kushal"><br>**Kushal Chandani**](https://github.com/Kushal-Chandani) | **Jibin** |
+<div align="center">
+
+<a href="https://github.com/rdpujari"><img src="https://github.com/rdpujari.png?size=460" width="220" height="220" alt="Rohit Pujari"></a>
+
+<h2><a href="https://github.com/rdpujari">Rohit Pujari</a></h2>
+
+| [<img src="https://github.com/Prem-11.png?size=160" width="80" alt="Prem Sangle"><br>Prem Sangle](https://github.com/Prem-11) | [<img src="https://github.com/Kushal-Chandani.png?size=160" width="80" alt="Kushal Chandani"><br>Kushal Chandani](https://github.com/Kushal-Chandani) | Jibin |
+|:---:|:---:|:---:|
+
+</div>
 
 ## Credits
 
 Built at #INNOHACK, ZOLLHOF Nuremberg, November 2026, on the anti-slop starter kit (its guide is in
-`docs/STARTER_KIT.md`). Fonts: Inter, JetBrains Mono, Newsreader, Unbounded and Anton, under the SIL Open Font
-License. The code is under the MIT licence, see [`LICENSE`](LICENSE).
+`docs/STARTER_KIT.md`). The site uses Inter, Unbounded and Newsreader; the pitch deck also uses Anton and
+JetBrains Mono. All fonts are under the SIL Open Font License, with the licence files next to them. The code is
+under the MIT licence, see [`LICENSE`](LICENSE).

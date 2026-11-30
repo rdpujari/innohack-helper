@@ -1,0 +1,11 @@
+name: Idea
+description: Something the check should do that it does not do yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+      description: Describe the situation in a café, a restaurant or a bakery where it would help.
+    validations:
+      required: true
