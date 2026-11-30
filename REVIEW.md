@@ -1,19 +1,29 @@
 # Pre-PR review
 
-Reviewed: 6adb92dacfa9c8793de3f125d9e1ca26cdd989a9
+Reviewed: 62a7691a95df11c12e9f3e28036b2415a880cdc5
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: fresh subagent (on e647a95), then author for the wording fixes in the last commit
+Reviewer: fresh subagents (three rounds: on 31da658, on aa15614, on aebf129), then author for the fixes in the last commit
 
-Branch docs/pro-repo: fuller README (badges, problem, trust, pitch section with slide images, team), new
-CONTRIBUTING.md and PR template, slide images in docs/pitch/ and a PDF of the deck. The pipeline now publishes
-pitch/ at /pitch/ (copied into the Pages artifact after the check job), and the slop scan reads pitch/ as well as
-site/; the empty-site guard is kept. The speaker script pitch/SCRIPT.md and the font licences become public with
-the deck. No case, expected value or rule changed. `node checks/all.mjs` passes, 26 of 26.
+Branch site/redesign: a new product page (site/index.html, home.css, landing.js) in a paper look with a
+scroll scene that joins the order, the delivery note and the invoice. Every number, row and the German letter
+in the scene come from match.js run on the dairy sample in demo.js. Scroll mode runs only on wide and tall
+screens without reduced motion; otherwise, without JS or after an error, the scene is a plain section. The tool
+page (app.html, style.css) takes the same look. The laptop server can read through an `ant auth login` profile
+(ANTHROPIC_PROFILE in .env) as well as an API key. Unbounded font added with its licence; JetBrains Mono
+removed from site/. README screenshots replaced. No case, expected value or rule changed.
+`node checks/all.mjs` passes, 26 of 26.
 
 ## Findings
-- LOW README badge "26 of 26" was static: removed (fixed).
-- LOW README said every answer was worked out by hand; two cases record team decisions: reworded (fixed).
-- LOW README overstated what basic-ci checks without BASE_REF: reworded (fixed).
-- LOW CONTRIBUTING: going live depends on Pages being on; confirmedBy rule now matches CLAUDE.md (fixed).
-- LOW README slide table showed 9 slides for an 8-slide deck: labelled (fixed).
+
+- Round 1 (FAIL, fixed in aa15614): scroll scene clipped between 980 and 1080 px; no fallback without JS;
+  invisible focus ring on blue and dark sections; hero order and invoice did not match the sample; public-demo
+  note missing; wording and contrast details.
+- Round 2 (PASS, fixed in 93938e6): rules and sample loaded without the page version; board could show after
+  a layout error; delivery note details; "It reads" band; stale "26 of 26"; e-invoice exemption.
+- Round 3 (PASS, fixed in 62a7691): a missing or expired ant sign-in surfaced the raw SDK message (with a local
+  path) as a 500; now 401 with our message, raw message only in the server console (tested with a profile name
+  that does not exist). .woff served as font/woff. Scene stays plain after a failure on window changes.
+  Unused JetBrains Mono removed.
+- Accepted: the footer link to pitch/ works on the live site only (the pipeline copies pitch/ there); the laptop
+  server serves site/ alone.
