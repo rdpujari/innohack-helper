@@ -225,7 +225,6 @@ html.motion .board[data-step="2"] .calc, html.motion .board[data-step="3"] .calc
 .close { background: var(--pen); color: #fff; padding: 104px 0; }
 .close h2 { max-width: 15em; }
 .close .pilot { max-width: 34em; margin: 22px 0 0; font-size: 19px; color: #dfe4ff; }
-.close .mail { margin: 22px 0 0; font-size: 15px; color: #c3cbf5; }
 
 /* Impressum and privacy (impressum.html) */
 .legal { max-width: 46em; font-feature-settings: "cv11" 1; }

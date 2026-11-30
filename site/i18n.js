@@ -63,8 +63,8 @@ const DE = {
   "10 cents more": "10 Cent mehr",
   "Open the full check": "Die ganze Prüfung öffnen",
   "Billed too much": "Zu viel berechnet",
-  "Butter: 25 kg billed, 20 kg delivered. 32,00 € too much.": "Butter: 25 kg berechnet, 20 kg geliefert. 32,00 € zu viel.",
-  "Butter: 6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.": "Butter: 6,40 € pro kg berechnet, 6,10 € vereinbart. 6,00 € zu viel.",
+  "25 kg billed, 20 kg delivered. 32,00 € too much.": "25 kg berechnet, laut Lieferschein 20 kg geliefert. Differenz 32,00 € netto.",
+  "6,40 € per kg billed, 6,10 € agreed. 6,00 € too much.": "6,40 € pro kg berechnet, vereinbart waren 6,10 €. Differenz 6,00 € netto.",
   "Enter whole kilos from 0 to 99": "Ganze Kilo von 0 bis 99 eingeben",
   "Enter a price from 0 to 99 €": "Einen Preis von 0 bis 99 € eingeben",
   "Nothing to claim back": "Nichts zurückzufordern",
@@ -122,7 +122,6 @@ const DE = {
   "Three months, free. We set it up with you and check your real invoices together. Restaurants and bakeries are welcome too.":
     "Drei Monate, kostenlos. Wir richten es mit Ihnen ein und prüfen Ihre echten Rechnungen gemeinsam. Restaurants und Bäckereien sind auch willkommen.",
   "Write to us": "Schreiben Sie uns",
-  "Or email rohit.pujari@fau.de or prem.pr.sangle@fau.de": "Oder per E-Mail an rohit.pujari@fau.de oder prem.pr.sangle@fau.de",
   "Impressum and privacy": "Impressum und Datenschutz",
 
   // The tool (app.html, app.js)
@@ -225,7 +224,6 @@ const DE = {
   "Information under § 5 DDG.": "Angaben gemäß § 5 DDG.",
   "Germany": "Deutschland",
   "Email": "E-Mail",
-  "and": "und",
   "Rohit Pujari and Prem Sangle": "Rohit Pujari und Prem Sangle",
   "Nachgezählt was built by Team Parkour at #INNOHACK 2026 in Nuremberg. It is a team project and not an offer of the university.":
     "Nachgezählt wurde von Team Parkour beim #INNOHACK 2026 in Nürnberg gebaut. Es ist ein Teamprojekt und kein Angebot der Universität.",
@@ -318,6 +316,12 @@ function setAttrs(el) {
 // Links to the other pages of the site carry the language along. Links elsewhere stay as they are.
 function setLink(a) {
   const raw = a.getAttribute("href");
+  // A link with data-href-de (the pilot email) has its own German address: subject and text in German.
+  if (a.dataset.hrefDe) {
+    if (!a.dataset.hrefEn) a.dataset.hrefEn = raw;
+    a.setAttribute("href", lang === "de" ? a.dataset.hrefDe : a.dataset.hrefEn);
+    return;
+  }
   if (!raw || raw.startsWith("#") || /^[a-z]+:/i.test(raw) && !raw.startsWith(location.origin)) return;
   if (lang === "en" && !raw.includes("lang=")) return;
   const url = new URL(raw, location.href);
