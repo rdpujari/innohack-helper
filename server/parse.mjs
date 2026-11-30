@@ -4,7 +4,8 @@
 // after the owner has confirmed the lines.
 //
 // Start:  node server/parse.mjs   then open http://localhost:8787
-// Reads with ANTHROPIC_API_KEY from .env (never committed, see .gitignore) when there is one.
+// Reads through the Claude API when .env (never committed, see .gitignore) or the environment sets
+// ANTHROPIC_API_KEY, or ANTHROPIC_PROFILE: the name of an `ant auth login` profile on this laptop.
 // Without a key it uses the Claude Code app on this laptop (the owner's own login), with
 // no tools, no MCP servers and no plugins: Claude can only read what it is sent.
 import http from "node:http";
@@ -24,8 +25,9 @@ const PORT = Number(process.env.PORT || 8787);
 const MODEL = "claude-opus-5-5";
 
 if (existsSync(join(root, ".env"))) process.loadEnvFile(join(root, ".env"));
-const HAS_KEY = Boolean(process.env.ANTHROPIC_API_KEY);
-const client = HAS_KEY ? new Anthropic() : null;
+// The SDK finds the key or the signed-in profile by itself; we only decide whether to use the API at all.
+const USE_API = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_PROFILE);
+const client = USE_API ? new Anthropic() : null;
 const CLAUDE_BIN =
   process.env.CLAUDE_BIN ||
   (process.platform === "win32"
@@ -95,7 +97,7 @@ async function readDocuments({ orderText, deliveryText, deliveryImage, invoiceTe
     content.push({ type: "text", text: `DELIVERY NOTE:\n${deliveryText || "(none given)"}` });
   }
   content.push({ type: "text", text: `INVOICE:\n${invoiceText || "(none given)"}` });
-  return withCreditLinesTidied(await (HAS_KEY ? readWithApi(content) : readWithClaudeCode(content)));
+  return withCreditLinesTidied(await (USE_API ? readWithApi(content) : readWithClaudeCode(content)));
 }
 
 // A credit line is taken as billed and never compared with the order or the delivery note (case "Deposit return").
@@ -245,7 +247,7 @@ function allowed(req) {
 const server = http.createServer(async (req, res) => {
   try {
     if (!allowed(req)) return send(res, 403, { error: "Not allowed" });
-    if (req.method === "GET" && req.url === "/api/status") return send(res, 200, { ai: HAS_KEY || existsSync(CLAUDE_BIN) || CLAUDE_BIN === "claude", via: HAS_KEY ? "api" : "claude-code", letter: HAS_KEY });
+    if (req.method === "GET" && req.url === "/api/status") return send(res, 200, { ai: USE_API || existsSync(CLAUDE_BIN) || CLAUDE_BIN === "claude", via: USE_API ? "api" : "claude-code", letter: USE_API });
     if (req.method === "POST" && req.url === "/api/read") return send(res, 200, await readDocuments(await body(req)));
     if (req.method === "POST" && req.url === "/api/complaint") return send(res, 200, { text: await draftComplaint(await body(req)) });
     if (req.method !== "GET") return send(res, 405, { error: "Not allowed" });
@@ -265,7 +267,7 @@ const server = http.createServer(async (req, res) => {
     const notFound = error.code === "ENOENT" || error.code === "EISDIR";
     const auth = error instanceof Anthropic.AuthenticationError;
     const status = error.status === 400 || error.status === 413 ? error.status : notFound ? 404 : auth ? 401 : 500;
-    const message = notFound ? "Not found" : auth ? "The API key in .env is missing or wrong."
+    const message = notFound ? "Not found" : auth ? "The API key or the ant sign-in in .env is missing, wrong or expired (run: ant auth login)."
       : error.code ? "Something went wrong on this laptop. Try again." : error.message;
     send(res, status, { error: message });
   }
