@@ -1,14 +1,15 @@
 # Pre-PR review
 
-Reviewed: 8fdb16678d8d0ae90f5a228cdf5204dccfe7a714
+Reviewed: ff636064763b3835f14805e98e2532af2baa98da
 Date: 2026-11-30
 Verdict: PASS
-Reviewer: author (README and one SVG avatar; no code, case or rule touched)
+Reviewer: author (README prose only; humanizer pass, no code, case or rule touched)
 
-Branch docs/readme-team: the team shows all four at 140 px in one row, in the order the owner asked (Rohit
-Pujari, Kushal Chandani, Prem Sangle, Jibin); Jibin has no GitHub account, so docs/jibin.svg is an initial on
-the site colours. Adds an "Auf Deutsch" link and a note on the EN | DE switch. `node checks/all.mjs` passes.
+Branch docs/readme-polish: all README sections read; prose fixes only. A line with no agreed price is now
+described as match.js handles it (marked, extra quantity still counts); "taken as billed" matches the site;
+"worked out or decided" covers the two VAT team decisions. Commands, paths and links unchanged.
+`node checks/all.mjs` passes.
 
 ## Findings
 
-- Rendered through the GitHub markdown API: one row, four equal cells, names under the photos.
+- No dashes or other AI tells left in the prose; numbers and names unchanged.
