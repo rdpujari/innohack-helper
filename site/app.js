@@ -201,6 +201,7 @@ function runCheck() {
     // The letter only states what was found to be wrong; lines to check by hand stay with the owner.
     byId("complaint").value = complaintNeeded ? template(found.filter((f) => f.kind !== "by hand")) : "";
     byId("letterCard").hidden = !complaintNeeded;
+    for (const id of ["sendMail", "sendWhatsApp", "downloadPdf", "copy"]) byId(id).classList.remove("chosen");
     byId("writeAi").hidden = !aiLetter || !complaintNeeded;
     showMemoryChoices(input);
     byId("resultStep").hidden = false;
@@ -387,6 +388,13 @@ byId("writeAi").addEventListener("click", writeWithClaude);
 // Nothing leaves the page by itself; the owner picks the supplier and presses send. The letter text is the
 // one in the box, so any change the owner made goes with it.
 const letterText = () => byId("complaint").value;
+// All four buttons start alike; the one the owner last used is shown as chosen (blue).
+const LETTER_BUTTONS = ["sendMail", "sendWhatsApp", "downloadPdf", "copy"];
+for (const id of LETTER_BUTTONS) {
+  byId(id).addEventListener("click", () => {
+    for (const other of LETTER_BUTTONS) byId(other).classList.toggle("chosen", other === id);
+  });
+}
 const letterSubject = () => {
   const { invoiceNumber } = party();
   return invoiceNumber ? `Reklamation zu Ihrer Rechnung ${invoiceNumber}` : "Reklamation zu Ihrer Rechnung";

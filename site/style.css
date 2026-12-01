@@ -200,6 +200,8 @@ html[lang="de"] .verdict.check-by-hand::before { content: "Von Hand prüfen"; }
 
 .letter { margin-top: 18px; }
 .letter-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.letter-actions .btn.ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.letter-actions .btn.chosen, .letter-actions .btn.chosen:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
 .letter textarea { display: block; width: calc(100% - 36px); margin: 18px 18px 8px; font: 15px/1.65 var(--sans); min-height: 260px; background: #fff; }
 .letter .muted { padding: 0 18px 16px; }
 
