@@ -273,3 +273,16 @@ html[lang="de"] .lang-current::after { content: "DE"; }
   .lang-toggle { gap: 4px; padding: 7px 8px; }
   .lang-toggle .chev { display: none; }
 }
+
+/* Phones (up to 640px): the "How the check decides" table becomes one block per rule (situation, what
+   Nachgezählt does, result), so it fits the screen instead of running off the side. The column headings
+   stay readable for screen readers. */
+@media (max-width: 640px) {
+  .rules table, .rules tbody, .rules tr, .rules td { display: block; width: auto; }
+  .rules thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rules tr { padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .rules tbody tr:last-child { border-bottom: 0; }
+  .rules td, .rules tbody tr:last-child td { padding: 0; border: 0; }
+  .rules td + td { margin-top: 4px; }
+  .rules td:last-child { margin-top: 8px; }
+}
