@@ -483,9 +483,22 @@ function choose(next) {
   apply();
 }
 
+// The globe button opens and closes the list. A choice, a click outside or Escape closes it again.
 for (const sw of document.querySelectorAll(".lang-switch")) {
   sw.hidden = false;
-  for (const b of sw.querySelectorAll("[data-lang]")) b.addEventListener("click", () => choose(b.dataset.lang));
+  const toggle = sw.querySelector(".lang-toggle");
+  const list = sw.querySelector(".lang-list");
+  const setOpen = (open) => {
+    if (!toggle || !list) return;
+    list.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle?.addEventListener("click", () => setOpen(list.hidden));
+  for (const b of sw.querySelectorAll("[data-lang]")) b.addEventListener("click", () => { choose(b.dataset.lang); setOpen(false); });
+  document.addEventListener("click", (event) => { if (!sw.contains(event.target)) setOpen(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && list && !list.hidden) { setOpen(false); toggle.focus(); }
+  });
 }
 apply();
 // The page waits hidden for German (see the small script in each page's head), so English never flashes first.
