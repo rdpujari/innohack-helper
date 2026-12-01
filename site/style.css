@@ -63,11 +63,6 @@ a { color: var(--accent); }
 .topnav a:hover { color: var(--ink); }
 
 /* Language switch: EN | DE. Shown by i18n.js; the language in use is ink and bold. */
-.lang-switch { display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--line); }
-.lang-switch[hidden] { display: none; }
-.lang-switch button { border: 0; background: none; padding: 6px 6px; border-radius: 6px; cursor: pointer; font: 600 14px Inter, system-ui, sans-serif; color: var(--muted); letter-spacing: .02em; }
-.lang-switch button:hover { color: var(--ink); }
-.lang-switch button[aria-pressed="true"] { color: var(--ink); font-weight: 800; }
 
 /* Page head and samples */
 .page-head { display: grid; gap: 22px; padding: 48px 0 8px; }
@@ -245,4 +240,33 @@ html[lang="de"] .verdict.check-by-hand::before { content: "Von Hand prüfen"; }
   .topnav { gap: 12px; }
   .topnav a { display: none; }
   .card-head { flex-wrap: wrap; }
+}
+
+/* Language picker: a globe button with the current language (EN or DE) opens a list with flags.
+   English shows the UK and US flags, German the German flag. The flags are small SVGs, because Windows
+   does not draw flag emoji. Inside the phone menu (index.html) the list is always open. i18n.js runs it. */
+.lang-switch { position: relative; display: flex; align-items: center; }
+.lang-switch[hidden] { display: none; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; color: var(--ink); font: 600 14px Inter, system-ui, sans-serif; letter-spacing: .02em; cursor: pointer; }
+.lang-toggle:hover { border-color: #b9c0d4; }
+.lang-toggle svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.lang-toggle .globe { width: 18px; height: 18px; stroke-width: 1.8; }
+.lang-toggle .chev { width: 10px; height: 10px; stroke-width: 1.6; transition: transform .2s; }
+.lang-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.lang-current::after { content: "EN"; }
+html[lang="de"] .lang-current::after { content: "DE"; }
+.lang-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; display: flex; flex-direction: column; gap: 2px; min-width: 190px;
+  padding: 6px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(18,26,58,.35); }
+.lang-list[hidden] { display: none; }
+.lang-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px; background: none;
+  color: var(--ink); font: 500 15px Inter, system-ui, sans-serif; text-align: left; cursor: pointer; }
+.lang-list button:hover { background: #eef1fb; }
+.lang-list button[aria-pressed="true"] { background: #eef1fb; font-weight: 700; }
+.lang-list button[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; color: #2a46d1; }
+.flags { display: inline-flex; gap: 3px; min-width: 45px; }
+.flags svg { width: 21px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(18,26,58,.15); }
+@media (max-width: 380px) {
+  .lang-toggle { gap: 4px; padding: 7px 8px; }
+  .lang-toggle .chev { display: none; }
 }
