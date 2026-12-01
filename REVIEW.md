@@ -1,9 +1,14 @@
 # Pre-PR review
 
-Reviewed: e028d4c1dd084598625b7f6292e4aefdb7e14b48
-Date: 2026-11-30
+Reviewed: 0053d1335522573d89275ccfd9d7b041d3acaff7
+Date: 2026-12-01
 Verdict: PASS
-Reviewer: author (one line of copy on the product page and its i18n key; same meaning and source, no code, case or rule touched)
+Reviewer: author (Prem Sangle)
 
-The KfW figure now reads "of small and medium firms say accounting rules are among the red tape that takes them
-the most time". The German text is unchanged. `node checks/all.mjs` passes.
+Mobile fixes for screens up to 480px (statistics stack, try-it price fits, app header and letter buttons fit)
+and a menu button for screens up to 1080px with the section links and the language switch.
+CSS, HTML and a small menu.js. No case, rule, check or pipeline changed. `node checks/all.mjs` passes.
+
+## Findings
+
+- Checked at 320, 360, 390, 768, 1080 and 1440 px, in EN and DE. Desktop unchanged.
