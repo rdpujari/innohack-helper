@@ -1,17 +1,15 @@
 # Pre-PR review
 
-Reviewed: dbe5fbdfe704859642c8aa6d0b753efe52d5ca79
+Reviewed: 4e03a2120aecdb2a951f60ac6a7d9873c238c31f
 Date: 2026-12-01
 Verdict: PASS
 Reviewer: author (Prem Sangle)
 
-The dispute letter can now be sent by email (mailto, subject with the invoice number), shared on WhatsApp
-(wa.me link), or downloaded as a PDF made in the browser (new letterpdf.js, no library). Copy stays and
-shows "Copied". All buttons use the letter as edited in the box; nothing is sent automatically.
-No case, rule, check or pipeline changed. `node checks/all.mjs` passes.
+"How the check decides" overflowed on phones (table about 530 px wide on a 320-414 px screen).
+On screens up to 640 px each rule is now shown as one block: situation, what Nachgezählt does, result.
+CSS only; the column headings stay available to screen readers. No case, rule, check or pipeline changed.
+`node checks/all.mjs` passes.
 
 ## Findings
 
-- Checked in EN and DE on desktop and at 320 and 390 px. The PDF opens and shows ä, ß and € correctly.
-- Buttons start neutral; the one clicked last is shown in blue. The note under the letter now says that
-  the text in the box is what gets sent and nothing goes out until the owner presses send.
+- Checked at 320, 360, 390, 414 and 768 px, in EN and DE: the table fits the card and no page is wider than the screen.
