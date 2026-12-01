@@ -199,7 +199,7 @@ html[lang="de"] .verdict.check-by-hand::before { content: "Von Hand prüfen"; }
 .findings li[data-kind="by hand"]::before { content: "?"; background: var(--hand-bg); color: var(--hand); }
 
 .letter { margin-top: 18px; }
-.letter-actions { display: flex; gap: 8px; }
+.letter-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .letter textarea { display: block; width: calc(100% - 36px); margin: 18px 18px 8px; font: 15px/1.65 var(--sans); min-height: 260px; background: #fff; }
 .letter .muted { padding: 0 18px 16px; }
 
@@ -240,6 +240,7 @@ html[lang="de"] .verdict.check-by-hand::before { content: "Von Hand prüfen"; }
   .topnav { gap: 12px; }
   .topnav a { display: none; }
   .card-head { flex-wrap: wrap; }
+  .letter-actions { justify-content: flex-start; }
 }
 
 /* Language picker: a globe button with the current language (EN or DE) opens a list with flags.

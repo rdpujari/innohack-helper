@@ -2,6 +2,7 @@
 const version = new URL(import.meta.url).search;
 const { check, checkLine, findings, recallPrices, pricesToRemember, priceKey } = await import(`./match.js${version}`);
 const { DEMOS } = await import(`./demo.js${version}`);
+const { letterPdf } = await import(`./letterpdf.js${version}`);
 
 const byId = (id) => document.getElementById(id);
 const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
@@ -382,7 +383,42 @@ byId("check").addEventListener("click", async () => {
 });
 byId("read").addEventListener("click", readWithClaude);
 byId("writeAi").addEventListener("click", writeWithClaude);
-byId("copy").addEventListener("click", () => navigator.clipboard.writeText(byId("complaint").value));
+// Sending the letter: each button only opens the owner's own app with the letter filled in, or saves a file.
+// Nothing leaves the page by itself; the owner picks the supplier and presses send. The letter text is the
+// one in the box, so any change the owner made goes with it.
+const letterText = () => byId("complaint").value;
+const letterSubject = () => {
+  const { invoiceNumber } = party();
+  return invoiceNumber ? `Reklamation zu Ihrer Rechnung ${invoiceNumber}` : "Reklamation zu Ihrer Rechnung";
+};
+byId("sendMail").addEventListener("click", () => {
+  const body = letterText().replace(/\r?\n/g, "\r\n");
+  location.href = `mailto:?subject=${encodeURIComponent(letterSubject())}&body=${encodeURIComponent(body)}`;
+});
+byId("sendWhatsApp").addEventListener("click", () => {
+  window.open(`https://wa.me/?text=${encodeURIComponent(letterText())}`, "_blank", "noopener");
+});
+byId("downloadPdf").addEventListener("click", () => {
+  const { invoiceNumber } = party();
+  const name = `Reklamation${invoiceNumber ? "-" + invoiceNumber.replace(/[^\w.-]+/g, "_") : ""}.pdf`;
+  const url = URL.createObjectURL(new Blob([letterPdf(letterText())], { type: "application/pdf" }));
+  const link = Object.assign(document.createElement("a"), { href: url, download: name });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+byId("copy").addEventListener("click", async () => {
+  const button = byId("copy");
+  try {
+    await navigator.clipboard.writeText(letterText());
+    button.textContent = "Copied";
+  } catch {
+    showError("The letter could not be copied. Select the text and copy it by hand.");
+    return;
+  }
+  setTimeout(() => { button.textContent = "Copy"; }, 2000);
+});
 
 // ---- Price memory ----
 // Prices the owner chose to remember, kept only in this browser (local storage) and never sent anywhere.
