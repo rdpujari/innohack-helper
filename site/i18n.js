@@ -10,6 +10,7 @@ const DE = {
   "Nachgezählt: pay suppliers only for what arrived": "Nachgezählt: Zahlen Sie Lieferanten nur, was angekommen ist",
   "Skip to the content": "Zum Inhalt springen",
   "Language": "Sprache",
+  "Menu": "Menü",
   "Page": "Seite",
   "Footer": "Fußzeile",
   "How it works": "So funktioniert's",
